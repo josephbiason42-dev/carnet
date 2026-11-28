@@ -6060,7 +6060,7 @@ function renderShop(){
       '<div class="sh-n"><b>'+esc(i.name)+(q>1?' <small style="display:inline">× '+q+'</small>':'')+'</b></div>'+
       '<button type="button" class="del" data-sa="del" aria-label="Retirer '+esc(i.name)+'">×</button></div>'}).join(""):'<p class="empty">Ta liste est vide. Ajoute un article ci-dessus, ou touche un de tes habituels.</p>';
   var nd=S.items.filter(function(i){return i.done}).length;
-  if(nd)$("#sh-list").insertAdjacentHTML("beforeend",'<button class="ghost sm" type="button" id="sh-rmdone" style="margin-top:12px;width:100%">Retirer les '+nd+' article'+(nd>1?"s":"")+' coché'+(nd>1?"s":"")+'</button>');
+  if(nd)$("#sh-list").insertAdjacentHTML("beforeend",'<button class="ghost sm" type="button" id="sh-rmdone" style="margin-top:12px;width:100%">'+(nd>1?'Retirer les '+nd+' articles cochés':'Retirer l\'article coché')+'</button>');
   $("#sh-cart").hidden=true;
   $("#sh-cart").innerHTML='<div><small>Dans le chariot · '+nd+' article'+(nd>1?"s":"")+'</small><b>'+eur.format(T.cart)+'</b></div><button class="primary" type="button" id="sh-done" style="padding:10px 16px">Terminer les courses</button>';
   // habituels
