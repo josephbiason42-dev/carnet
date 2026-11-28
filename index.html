@@ -1764,7 +1764,7 @@ var ui={tab:"home",month:today().slice(0,7),day:today(),finType:"out"};
 /* ---------- stockage local ---------- */
 var LS="carnet-joseph-v1";
 function loadLocal(){
-  try{var r=localStorage.getItem(LS);if(r){var p=JSON.parse(r);if(p&&typeof p==="object"){state={settings:p.settings||{},fin:p.fin||{},cal:p.cal||{},rec:Array.isArray(p.rec)?p.rec:[],finSkip:p.finSkip||{},jobs:Array.isArray(p.jobs)?p.jobs:[],act:p.act&&typeof p.act==="object"?p.act:{},body:Array.isArray(p.body)?p.body:[],p30:Array.isArray(p.p30)?p.p30:[],books:Array.isArray(p.books)?p.books:[],plan:p.plan&&typeof p.plan==="object"?p.plan:{},inbox:Array.isArray(p.inbox)?p.inbox:[],subs:Array.isArray(p.subs)?p.subs:[],credits:Array.isArray(p.credits)?p.credits:[],products:Array.isArray(p.products)?p.products:[],meds:mdNorm(p.meds),shop:shNorm(p.shop),sav:savNorm(p.sav),c1:c1Norm(p.c1)}}}}catch(e){}
+  try{var r=localStorage.getItem(LS);if(r){var p=JSON.parse(r);if(p&&typeof p==="object"){state={settings:p.settings||{},fin:p.fin||{},cal:p.cal||{},rec:Array.isArray(p.rec)?p.rec:[],finSkip:p.finSkip||{},jobs:Array.isArray(p.jobs)?p.jobs:[],act:p.act&&typeof p.act==="object"?p.act:{},body:Array.isArray(p.body)?p.body:[],p30:Array.isArray(p.p30)?p.p30:[],books:Array.isArray(p.books)?p.books:[],plan:p.plan&&typeof p.plan==="object"?p.plan:{},inbox:Array.isArray(p.inbox)?p.inbox:[],subs:Array.isArray(p.subs)?p.subs:[],credits:Array.isArray(p.credits)?p.credits:[],products:[],meds:mdNorm(p.meds),shop:shNorm(p.shop),sav:savNorm(p.sav),c1:c1Norm(p.c1)}}}}catch(e){}
 
 }
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
@@ -1797,7 +1797,6 @@ function allKeys(){
   if(state.inbox.length)k.push("inbox");
   if(state.subs.length)k.push("subs");
   if(state.credits.length)k.push("credits");
-  if(state.products.length)k.push("products");
   if(state.meds.list.length||Object.keys(state.meds.log).length)k.push("meds");
   if(state.shop.items.length||Object.keys(state.shop.cat).length||state.shop.trips.length)k.push("shop");
   if(state.sav.envs.length||state.sav.plan.length)k.push("savings");
@@ -1838,7 +1837,7 @@ function applyDoc(key,body){
   else if(key==="inbox")state.inbox=Array.isArray(body&&body.items)?body.items:[];
   else if(key==="subs")state.subs=Array.isArray(body&&body.items)?body.items:[];
   else if(key==="credits")state.credits=Array.isArray(body&&body.items)?body.items:[];
-  else if(key==="products")state.products=Array.isArray(body&&body.items)?body.items:[];
+  else if(key==="products")state.products=[];
   else if(key==="meds")state.meds=mdNorm(body);
   else if(key==="shop")state.shop=shNorm(body);
   else if(key==="savings")state.sav=savNorm(body);
@@ -3522,7 +3521,7 @@ function restoreData(p,full){
   if(Array.isArray(p.inbox))state.inbox=p.inbox;
   if(Array.isArray(p.subs))state.subs=p.subs;
   if(Array.isArray(p.credits))state.credits=p.credits;
-  if(Array.isArray(p.products))state.products=p.products;
+
   if(ok(p.meds))state.meds=mdNorm(p.meds);
   if(ok(p.shop))state.shop=shNorm(p.shop);
   if(ok(p.sav))state.sav=savNorm(p.sav);
