@@ -136,19 +136,8 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
         <div class="apps" id="apps"></div>
         <div class="res">
           <div class="big"><small>Appareils couverts</small><b id="n-app">0</b><small id="n-uv">Touchez vos appareils</small></div>
-          <div class="big"><small>Soit environ, par appareil</small><b id="per-app">—</b><small>par mois</small></div>
+          
         </div>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Choisir ses univers">
-      <div class="inner">
-        <p class="kick">Une formule simple</p>
-        <h2>Choisissez 1, 2 ou 3 univers</h2>
-        <p class="lead" style="margin-bottom:14px">Chaque univers couvre <b style="color:var(--txt)">tous</b> vos appareils de cette catégorie.</p>
-        <div class="grid g3" id="uvs"></div>
-        <div class="price"><div><div class="amt" id="amt">11,99 €<small> /mois</small></div><div class="yr" id="amt-y"></div></div><div id="amt-x" class="extra"></div></div>
-        <table class="tbl" aria-label="Tarifs"><thead><tr><th>Formule</th><th>Par mois</th><th>Par an</th></tr></thead><tbody id="tarifs"></tbody></table>
       </div>
     </section>
 
@@ -168,6 +157,44 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
       </div>
     </section>
 
+    <section class="slide" aria-label="Comment ça marche">
+      <div class="inner">
+        <p class="kick">Le jour où ça tombe en panne</p>
+        <h2>Comment ça se passe</h2>
+        <div class="steps" style="margin-top:14px">
+          <div class="step"><b class="n">1</b><div><h3>Vous signalez la panne</h3><p>Par téléphone, 7 jours sur 7, ou depuis l'application.</p></div></div>
+          <div class="step"><b class="n">2</b><div><h3>On diagnostique</h3><p>Un technicien identifie la panne, sans frais.</p></div></div>
+          <div class="step"><b class="n">3</b><div><h3>On répare</h3><p>Pièces et main-d'œuvre prises en charge, et vous suivez la réparation.</p></div></div>
+          <div class="step"><b class="n">4</b><div><h3>Irréparable ?</h3><p>Vous recevez un bon d'achat pour le remplacer.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Ce qui est inclus">
+      <div class="inner">
+        <p class="kick">Tout est compris</p>
+        <h2>Ce que vous avez avec le Club Infinity</h2>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card"><div class="ic">🔧</div><h3>Réparations illimitées</h3><p>Diagnostic, déplacement, pièces et main-d'œuvre : rien à payer.</p></div>
+          <div class="card"><div class="ic">🎁</div><h3>Irréparable ?</h3><p>Un bon d'achat pour le remplacer.</p></div>
+          <div class="card"><div class="ic">🚚</div><h3>Livraison offerte</h3><p>Sur tous vos achats, même en express.</p></div>
+          <div class="card"><div class="ic">💰</div><h3>2 % cagnottés</h3><p>À chaque achat, à réutiliser ensuite.</p></div>
+          <div class="card"><div class="ic">☎️</div><h3>Service client prioritaire</h3><p>Une ligne dédiée pour être pris en charge plus vite.</p></div>
+          <div class="card"><div class="ic">🏠</div><h3>Formule 3 univers</h3><p>Un expert passe chez vous une fois par an pour faire le bilan de vos appareils.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Choisir ses univers">
+      <div class="inner">
+        <p class="kick">Une formule simple</p>
+        <h2>Choisissez 1, 2 ou 3 univers</h2>
+        <p class="lead" style="margin-bottom:14px">Chaque univers couvre <b style="color:var(--txt)">tous</b> vos appareils de cette catégorie.</p>
+        <div class="grid g3" id="uvs"></div>
+        <div class="price"><div><div class="amt" id="amt">11,99 €<small> /mois</small></div><div class="yr" id="amt-y"></div></div><div id="amt-x" class="extra"></div><div class="big" id="per-box" style="max-width:320px" hidden><small>Pour vos <span id="per-n"></span> appareils, soit environ</small><b id="per-app">—</b><small>par appareil et par mois</small></div></div>
+        <table class="tbl" aria-label="Tarifs"><thead><tr><th>Formule</th><th>Par mois</th><th>Par an</th></tr></thead><tbody id="tarifs"></tbody></table>
+      </div>
+    </section>
 
     <section class="slide" aria-label="Cagnotte">
       <div class="inner">
@@ -188,44 +215,6 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
         <p class="note">Calcul indicatif. Les livraisons ne comptent que si vous renseignez leur nombre et leur prix.</p>
       </div>
     </section>
-    <section class="slide" aria-label="Ce qui est inclus">
-      <div class="inner">
-        <p class="kick">Tout est compris</p>
-        <h2>Ce que vous avez avec le Club Infinity</h2>
-        <div class="grid g2" style="margin-top:14px">
-          <div class="card"><div class="ic">🔧</div><h3>Réparations illimitées</h3><p>Diagnostic, déplacement, pièces et main-d'œuvre : rien à payer.</p></div>
-          <div class="card"><div class="ic">🎁</div><h3>Irréparable ?</h3><p>Un bon d'achat pour le remplacer.</p></div>
-          <div class="card"><div class="ic">🚚</div><h3>Livraison offerte</h3><p>Sur tous vos achats, même en express.</p></div>
-          <div class="card"><div class="ic">💰</div><h3>2 % cagnottés</h3><p>À chaque achat, à réutiliser ensuite.</p></div>
-          <div class="card"><div class="ic">☎️</div><h3>Service client prioritaire</h3><p>Une ligne dédiée pour être pris en charge plus vite.</p></div>
-          <div class="card"><div class="ic">🏠</div><h3>Formule 3 univers</h3><p>Un expert passe chez vous une fois par an pour faire le bilan de vos appareils.</p></div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="slide" aria-label="Appareils couverts">
-      <div class="inner">
-        <p class="kick">La liste complète</p>
-        <h2>Tous les appareils couverts</h2>
-        <input class="srch" type="search" id="el-q" placeholder="Chercher un appareil : friteuse, casque, console…" aria-label="Chercher un appareil" autocomplete="off">
-        <div class="chips" id="el-f"></div>
-        <div id="el-list"></div>
-        <p class="note">Liste des produits éligibles publiée par l'enseigne. Le rattachement exact de certaines catégories à un univers est à confirmer avec votre conseiller.</p>
-      </div>
-    </section>
-    <section class="slide" aria-label="Comment ça marche">
-      <div class="inner">
-        <p class="kick">Le jour où ça tombe en panne</p>
-        <h2>Comment ça se passe</h2>
-        <div class="steps" style="margin-top:14px">
-          <div class="step"><b class="n">1</b><div><h3>Vous signalez la panne</h3><p>Par téléphone, 7 jours sur 7, ou depuis l'application.</p></div></div>
-          <div class="step"><b class="n">2</b><div><h3>On diagnostique</h3><p>Un technicien identifie la panne, sans frais.</p></div></div>
-          <div class="step"><b class="n">3</b><div><h3>On répare</h3><p>Pièces et main-d'œuvre prises en charge, et vous suivez la réparation.</p></div></div>
-          <div class="step"><b class="n">4</b><div><h3>Irréparable ?</h3><p>Vous recevez un bon d'achat pour le remplacer.</p></div></div>
-        </div>
-      </div>
-    </section>
 
     <section class="slide" aria-label="Bon à savoir">
       <div class="inner">
@@ -240,6 +229,17 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
         </ul>
         <div class="card" style="margin-top:18px;text-align:center"><h3 style="font-size:1.4rem">Des questions ? Votre conseiller est là pour y répondre.</h3></div>
         <p class="note">Contrat d'assurance collective de dommages n° 4033. Tarifs relevés sur le site de l'enseigne en novembre 2026 (1 univers confirmé en décembre 2026), sous réserve de modification : la grille en magasin fait foi.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Appareils couverts">
+      <div class="inner">
+        <p class="kick">La liste complète</p>
+        <h2>Tous les appareils couverts</h2>
+        <input class="srch" type="search" id="el-q" placeholder="Chercher un appareil : friteuse, casque, console…" aria-label="Chercher un appareil" autocomplete="off">
+        <div class="chips" id="el-f"></div>
+        <div id="el-list"></div>
+        <p class="note">Liste des produits éligibles publiée par l'enseigne. Le rattachement exact de certaines catégories à un univers est à confirmer avec votre conseiller.</p>
       </div>
     </section>
 
@@ -290,10 +290,10 @@ function renderCount(){
   ks.forEach(function(i){need[APPS[i][2]]=true});
   var nu=Object.keys(need).length;
   $("#n-app").textContent=n;
-  if(!n){$("#n-uv").textContent="Touchez vos appareils";$("#per-app").textContent="—";return}
+  if(!n){$("#n-uv").textContent="Touchez vos appareils";$("#per-box").hidden=true;return}
   var p=PR[nu]||PR[1];
-  $("#n-uv").textContent=(nu===1?"1 seul univers suffit pour tous les couvrir":"Tous couverts avec "+nu+" univers")+" ("+eur(p)+"/mois)";
-  $("#per-app").textContent=eur(p/n);
+  $("#n-uv").textContent=nu===1?"1 seul univers suffit pour tous les couvrir":"Tous couverts avec "+nu+" univers";
+  var pp=PR[nUV()];$("#per-app").textContent=eur(pp/n);$("#per-n").textContent=n;$("#per-box").hidden=false;
 }
 $("#apps").addEventListener("click",function(e){var b=e.target.closest("[data-ap]");if(!b)return;var i=b.dataset.ap;sel[i]=!sel[i];b.setAttribute("aria-pressed",String(!!sel[i]));
   var need={};Object.keys(sel).forEach(function(k){if(sel[k])need[APPS[k][2]]=true});if(Object.keys(need).length){uvs={};Object.keys(need).forEach(function(k){uvs[k]=true});renderUV()}renderCount()});
