@@ -95,6 +95,13 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
 .final small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;opacity:.9}
 .fin-l{font-size:.95rem;margin-top:6px;line-height:1.5;opacity:.95}
 .final b{margin-left:auto;font-size:clamp(2.2rem,5vw,3rem);letter-spacing:-.02em}
+.wallet{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;box-shadow:var(--sh)}
+.w-ic{font-size:2.2rem}
+.eurin.sm2 input{font-size:1.25rem;padding:10px 40px 10px 14px;border-width:1.5px;border-color:var(--line)}
+.w-res{display:flex;flex-direction:column;flex:1;min-width:200px}
+.w-res small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;color:var(--mut)}
+.w-res b{font-size:2rem;color:var(--ok);letter-spacing:-.02em}
+.w-res span{color:var(--mut);font-size:.9rem}
 .fin3{margin-top:18px;display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
 .f1{flex:1;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px}
 .f1 small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;color:var(--mut)}
@@ -224,6 +231,11 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
           <label class="fld"><span class="lab"><span>Autre déduction</span></span><span class="eurin"><input type="text" id="cb-vn" inputmode="decimal" autocomplete="off" placeholder="ex. 20"><i>€</i></span><span class="gain" id="cb-y-r"></span></label>
         </div>
         <p class="gain" style="margin:10px 0 0">🎂 + 6,00 € de chèque anniversaire chaque année</p>
+        <div class="wallet">
+          <div class="w-ic" aria-hidden="true">👛</div>
+          <label class="fld" style="margin:0;flex:1;min-width:200px"><span class="lab"><span>Votre cagnotte actuelle</span></span><span class="eurin sm2"><input type="text" id="cb-wal" inputmode="decimal" autocomplete="off" placeholder="0"><i>€</i></span></label>
+          <div class="w-res"><small>Votre cagnotte après l'achat du jour</small><b id="cb-wal-r">—</b><span id="cb-wal-x"></span></div>
+        </div>
         <div class="fin3" id="cb-final">
           <div class="f1"><small>Vous payez</small><b id="f-pay">—</b><span id="f-pay2"></span></div>
           <div class="fop" aria-hidden="true">−</div>
@@ -287,7 +299,7 @@ function go(i){if(i<0||i>=S.length)return;S.forEach(function(s,k){s.classList.to
   $("#pv").disabled=i===0;$("#nx").textContent=i===S.length-1?"Recommencer ↺":"Suivant →";$("#cnt").textContent=(i+1)+" / "+S.length;S[i].scrollTop=0}
 $("#dots").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
 $("#pv").addEventListener("click",function(){go(cur-1)});
-$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};$("#cb-today").value="";$("#cb-vn").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
+$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};$("#cb-today").value="";$("#cb-vn").value="";$("#cb-wal").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
 document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
 var tx=null,ty=0;$("#stage").addEventListener("touchstart",function(e){if(e.target.closest("input"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("#stage").addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
@@ -334,10 +346,11 @@ function cbToday(){cb()}
 function cb(){var td=num("#cb-today"),v=num("#cb-vn"),c=td*.02+v+6,nu=nUV(),yr=PR[nu]*12,net=yr-c;
   $("#cb-today-r").textContent=td>0?"+ "+eur(td*.02)+" dans votre cagnotte":"";
   $("#cb-y-r").textContent=v>0?"− "+eur(v)+" déduits":"";
+  var w=num("#cb-wal"),wn=w+td*.02;$("#cb-wal-r").textContent=eur(wn);$("#cb-wal-x").textContent=td>0?eur(w)+" + "+eur(td*.02)+" gagnés aujourd'hui":"Saisissez l'achat du jour pour voir ce qu'il ajoute";
   $("#f-pay").textContent=eur(yr);$("#f-pay2").textContent="par an, soit "+eur(PR[nu])+"/mois ("+nu+" univers)";
   $("#f-back").textContent=eur(c);$("#f-back2").textContent="cagnotte, chèque anniversaire"+(v>0?" et déduction":"");
   $("#f-net").textContent=net>0?eur(net):"0 €";$("#f-net2").textContent=net>0?"sur l'année, déductions faites":"les déductions couvrent tout l'abonnement (+"+eur(-net)+")";}
-$("#cb-today").addEventListener("input",cb);$("#cb-vn").addEventListener("input",cb);
+$("#cb-today").addEventListener("input",cb);$("#cb-wal").addEventListener("input",cb);$("#cb-vn").addEventListener("input",cb);
 /* liste des produits éligibles */
 var EL={"em": {"Gros électroménager": ["Cave à vin", "Cave à fromage", "Cave à cigares", "Congélateur", "Cuisinière", "Piano de cuisson", "Gazinière", "Four", "Sèche-linge", "Four à pizza", "Four micro-ondes (encastrable ou non)", "Hotte aspirante", "Lave-linge", "Lave-vaisselle", "Machine à café encastrable", "Plaque de cuisson", "Réfrigérateur, réfrigérateur US"], "Cuisine et cuisson": ["Appareil à fondue", "Appareil à hot dog", "Autocuiseur", "Balance de cuisine", "Barbecue (hors gaz)", "Batteur", "Blender, blender chauffant", "Bouilloire", "Cafetière", "Centrifugeuse", "Chocolatière", "Couteau électrique", "Crêpière", "Croque-monsieur", "Distributeur de boisson", "Machine sous-vide", "Mini four", "Mixeur", "Pierre à cuire", "Pierre à griller", "Plancha (hors gaz)", "Presse-agrumes", "Raclette", "Cuiseur vapeur, multicuiseur", "Expresso, expresso broyeur", "Extracteur de jus", "Friteuse", "Gaufrier", "Grille-pain", "Grille-viande", "Hachoir", "Machine à gâteau", "Machine à glaçons", "Machine à pain", "Machine à pâte", "Machine à pop-corn", "Machine à soda", "Réchaud", "Robot (pâtissier, multifonction)", "Sorbetière", "Tajine", "Tireuse à bière", "Théière", "Trancheuse", "Wok", "Yaourtière"], "Beauté - Santé": ["Aide à la respiration", "Aide au sommeil", "Appareil de massage du visage", "Brosse à dents électrique", "Brosse nettoyante visage", "Brosse soufflante-lissante", "Ceinture abdominale", "Électrostimulation", "Épilateur", "Fer à boucler", "Jet dentaire", "Lisseur", "Luminothérapie", "Manucure - pédicure", "Masque de relaxation", "Miroir", "Oxymètre", "Pèse-personne", "Rasoir", "Sèche-ongles", "Sèche-cheveux", "Simulateur d'aube", "Stimulateur circulatoire", "Tensiomètre", "Thermomètre", "Tondeuse électrique soin du corps"], "Maison - Entretien": ["Aspirateur domestique", "Balai vapeur", "Centrale vapeur", "Centre de repassage", "Chauffage soufflant (non combiné)", "Cheminée électrique", "Défroisseur", "Fer à repasser", "Machine à coudre", "Nettoyeur vapeur", "Nettoyeur vitre", "Robot laveur", "Station météo", "Surjeteuse"], "Traitement de l'air": ["Ventilateur", "Climatiseur mobile", "Humidificateur", "Purificateur d'air", "Déshumidificateur"]}, "is": {"Image": ["Téléviseurs", "Vidéoprojecteur", "Décodeur", "Disque dur multimédia, passerelle multimédia"], "Hi-Fi": ["Amplificateur hi-fi", "Chaîne hi-fi", "Enceintes hi-fi", "Platine vinyle", "Platine CD"], "Caméra - appareil photo": ["Appareil photo", "Caméra GoPro", "Caméra 360", "Objectif photo"], "Casque audio": ["Casque Bluetooth", "Casque réducteur de bruit", "Casque TV", "Écouteurs"], "Son": ["Barre de son", "Enceintes PC", "Jeux de lumière", "Enceinte de soirée", "Station d'accueil", "Table de mixage, contrôleur USB", "Home cinéma"], "Lecteurs DVD - Blu-ray": ["Lecteur DVD / Blu-ray", "Lecteur DVD", "Lecteur portable", "Lecteur enregistreur Blu-ray"], "Lecteurs audio": ["Dictaphone", "Lecteur MP3", "Lecteur MP4", "iPod"], "Radio réveil": ["Radio", "Radio CD", "Radio-réveil"]}, "mm": {"Informatique - Tablettes": ["Ordinateur portable", "Unité centrale", "Écran PC", "Réseau : CPL, routeur Wi-Fi", "Amplificateur Wi-Fi", "Scanner", "Tablette", "Téléphone fixe", "Webcam", "Calculatrice", "Disque dur", "E-book, liseuse", "Imprimante (hors 3D)", "Netbook", "Mini-PC", "Ordinateur de bureau"], "Console - Gaming": ["Écran PC gamer", "Ordinateur gamer", "Simulateur auto", "Volant de simulation", "Casque pour console", "Casque réalité virtuelle", "Console de jeux"], "Objets connectés": ["Assistant vocal", "Thermostat connecté", "Montre connectée"], "Communication": ["GPS", "Vlog", "Téléphone fixe"]}, "x": {"Objets connectés (maison)": ["Éclairage connecté", "Sonnette connectée", "Bracelet connecté", "Caméra de surveillance"], "Puériculture": ["Babyphone", "Mixeur cuiseur bébé"]}},UVN={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"À confirmer"},ef="all";
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
