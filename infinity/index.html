@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1222">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Infinity">
+<meta name="robots" content="noindex">
+<title>Le Club Infinity, en bref</title>
+<style>
+:root{--bg:#0f1222;--s1:#181c33;--s2:#20254a;--line:rgba(255,255,255,.1);--txt:#f3f5ff;--mut:#a9b0d6;--acc:#7aa2ff;--acc2:#a78bfa;--ok:#5eead4;--warn:#fcd34d;--r:20px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow:hidden;background:radial-gradient(1200px 700px at 85% -10%,rgba(122,162,255,.18),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(167,139,250,.16),transparent 60%),var(--bg)}
+button{font:inherit;color:inherit}
+.app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.top{display:flex;align-items:center;gap:12px;padding:14px 20px 0}
+.brand{font-weight:800;letter-spacing:.02em;font-size:1rem;display:flex;align-items:center;gap:8px}
+.brand i{font-style:normal;font-size:1.3rem;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dots{margin-left:auto;display:flex;gap:6px}
+.dots button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);transition:.25s}
+.dots button[aria-current=true]{width:26px;border-radius:9px;background:var(--acc)}
+.stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:18px 24px 12px;overflow-y:auto;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s,transform .35s;display:flex;flex-direction:column}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide.prev{transform:translateX(-40px)}
+.inner{max-width:980px;width:100%;margin:auto}
+.kick{color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin:0 0 8px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--mut);margin:0 0 22px;max-width:760px}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:baseline;gap:8px;padding:14px 22px;border-radius:999px;background:var(--s1);border:1px solid var(--line);font-size:1.1rem}
+.pill b{font-size:2rem}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card p{margin:0;color:var(--mut)}
+.ic{font-size:2rem;line-height:1;margin-bottom:10px}
+.hero-ic{display:flex;gap:14px;font-size:clamp(2.2rem,5vw,3.4rem);margin:4px 0 22px}
+.hero-ic span{animation:fl 3s ease-in-out infinite}.hero-ic span:nth-child(2){animation-delay:.3s}.hero-ic span:nth-child(3){animation-delay:.6s}.hero-ic span:nth-child(4){animation-delay:.9s}.hero-ic span:nth-child(5){animation-delay:1.2s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.hero-ic span{animation:none}.slide{transition:none}}
+/* appareils */
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:6px 0 8px}
+.ap{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;background:var(--s1);border:1.5px solid var(--line);text-align:center;font-size:.92rem;transition:.15s;-webkit-tap-highlight-color:transparent}
+.ap span{font-size:1.9rem}
+.ap{position:relative}.ap[aria-pressed=true]{border-color:var(--acc);background:rgba(122,162,255,.28);box-shadow:0 0 0 2px var(--acc) inset}.ap[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#0f1222;font-weight:800;font-size:.8rem;display:grid;place-items:center}
+.ap:focus-visible,.uv:focus-visible,.nav button:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.res{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(180deg,transparent,var(--bg) 22%)}
+.res .big{padding:12px 18px;background:#1b2140}.res .big b{font-size:2rem}
+.big{flex:1;min-width:220px;background:linear-gradient(135deg,rgba(122,162,255,.18),rgba(167,139,250,.14));border:1px solid rgba(122,162,255,.35);border-radius:var(--r);padding:16px 20px}
+.big b{display:block;font-size:2.4rem;line-height:1.1}
+.big small{color:var(--mut)}
+/* univers */
+.uv{all:unset;cursor:pointer;display:block;background:var(--s1);border:1.5px solid var(--line);border-radius:var(--r);padding:18px 20px;transition:.15s;-webkit-tap-highlight-color:transparent}
+.uv[aria-pressed=true]{border-color:var(--acc);background:rgba(122,162,255,.12)}
+.uv h3{margin:0 0 4px;display:flex;align-items:center;gap:10px;font-size:1.2rem}
+.uv p{margin:0;color:var(--mut);font-size:.95rem}
+.ck{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.9rem}
+.uv[aria-pressed=true] .ck{background:var(--acc);border-color:var(--acc);color:#0f1222}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:18px}
+.price .amt{font-size:clamp(2.6rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.price .amt small{font-size:1.1rem;font-weight:600;color:var(--mut)}
+.extra{color:var(--ok);font-weight:600}
+/* calculateur */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{all:unset;cursor:pointer;padding:10px 16px;border-radius:999px;background:var(--s1);border:1.5px solid var(--line);font-size:.95rem}
+.chip[aria-pressed=true]{border-color:var(--acc);background:rgba(122,162,255,.14)}
+.rng{width:100%;accent-color:var(--acc);height:36px}
+.lab{display:flex;justify-content:space-between;color:var(--mut);font-size:.95rem}
+.bar{height:16px;border-radius:9px;background:var(--s2);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--warn),#fb923c);border-radius:9px;transition:width .4s}
+.bar.ok i{background:linear-gradient(90deg,var(--ok),var(--acc))}
+.cmp{display:grid;gap:12px}
+/* étapes */
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.step b.n{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0f1222;font-size:1.2rem}
+.step h3{margin:2px 0 4px;font-size:1.1rem}.step p{margin:0;color:var(--mut)}
+.note{color:var(--mut);font-size:.82rem;margin-top:14px}
+.honest li{margin:0 0 10px}
+.honest{padding-left:22px;font-size:1.05rem}
+.nav{display:flex;gap:10px;padding:10px 20px 16px;align-items:center}
+.nav button{cursor:pointer;border:0;border-radius:14px;padding:14px 22px;font-weight:700;font-size:1rem}
+.nav .pv{background:var(--s1);border:1px solid var(--line)}
+.nav .nx{margin-left:auto;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#0f1222}
+.nav .cnt{color:var(--mut);font-size:.9rem}
+.nav button:disabled{opacity:.35;cursor:default}
+.fs{all:unset;cursor:pointer;margin-left:10px;color:var(--mut);font-size:1.2rem;padding:6px}
+@media (max-width:640px){.slide{padding:14px 16px 10px}.nav{padding:8px 14px 12px}.nav button{padding:12px 16px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><i>∞</i> Le Club Infinity</div>
+    <div class="dots" id="dots" role="tablist" aria-label="Étapes"></div>
+    <button class="fs" type="button" id="fs" aria-label="Plein écran" title="Plein écran">⤢</button>
+  </div>
+  <main class="stage" id="stage">
+
+    <section class="slide" aria-label="Accueil">
+      <div class="inner">
+        <p class="kick">Réparation des appareils de la maison</p>
+        <h1>Un appareil tombe en panne ?<br><span class="grad">On le répare. Sans limite.</span></h1>
+        <div class="hero-ic" aria-hidden="true"><span>☕</span><span>🧺</span><span>🧹</span><span>📺</span><span>💻</span></div>
+        <p class="lead">Tous les appareils d'un même univers sont couverts : ceux d'aujourd'hui, les anciens, et même ceux achetés ailleurs.</p>
+        <div class="pill">à partir de <b>11,99 €</b>/mois</div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Vos appareils">
+      <div class="inner">
+        <p class="kick">Faisons le compte ensemble</p>
+        <h2>Lesquels avez-vous à la maison ?</h2>
+        <p class="lead" style="margin-bottom:12px">Touchez les appareils que vous possédez.</p>
+        <div class="apps" id="apps"></div>
+        <div class="res">
+          <div class="big"><small>Appareils couverts</small><b id="n-app">0</b><small id="n-uv">Touchez vos appareils</small></div>
+          <div class="big"><small>Soit environ, par appareil</small><b id="per-app">—</b><small>par mois</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Choisir ses univers">
+      <div class="inner">
+        <p class="kick">Une formule simple</p>
+        <h2>Choisissez 1, 2 ou 3 univers</h2>
+        <p class="lead" style="margin-bottom:14px">Chaque univers couvre <b style="color:var(--txt)">tous</b> vos appareils de cette catégorie.</p>
+        <div class="grid g3" id="uvs"></div>
+        <div class="price"><div class="amt" id="amt">11,99 €<small> /mois</small></div><div id="amt-x" class="extra"></div></div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Le coût d'une panne">
+      <div class="inner">
+        <p class="kick">Et si une panne arrivait ?</p>
+        <h2>Une réparation hors garantie, ça coûte combien ?</h2>
+        <p class="lead" style="margin-bottom:10px">Choisissez un appareil et sa valeur.</p>
+        <div class="chips" id="calc-apps"></div>
+        <div class="lab"><span>Valeur de l'appareil</span><b id="val-t">500 €</b></div>
+        <input class="rng" type="range" id="val" min="50" max="2500" step="10" value="500" aria-label="Valeur de l'appareil">
+        <div class="cmp">
+          <div class="card"><div class="lab"><span>Sans contrat : une réparation, en estimation</span><b id="rep-t">—</b></div><div class="bar"><i id="rep-b"></i></div></div>
+          <div class="card"><div class="lab"><span>Avec le Club Infinity : pièces, main-d'œuvre et déplacement</span><b style="color:var(--ok)">0 €</b></div><div class="bar ok"><i style="width:3%"></i></div><p style="margin-top:6px" id="eq-t"></p></div>
+        </div>
+        <p class="note">Estimation indicative : une réparation hors garantie représente souvent 20 à 50 % du prix d'un appareil neuf. Le coût réel dépend de la panne.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Ce qui est inclus">
+      <div class="inner">
+        <p class="kick">Tout est compris</p>
+        <h2>Ce que vous avez avec le Club Infinity</h2>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card"><div class="ic">🔧</div><h3>Réparations illimitées</h3><p>Diagnostic, déplacement, pièces et main-d'œuvre : rien à payer.</p></div>
+          <div class="card"><div class="ic">🎁</div><h3>Irréparable ?</h3><p>Un bon d'achat pour le remplacer.</p></div>
+          <div class="card"><div class="ic">🚚</div><h3>Livraison offerte</h3><p>Sur tous vos achats, même en express.</p></div>
+          <div class="card"><div class="ic">💰</div><h3>2 % cagnottés</h3><p>À chaque achat, à réutiliser ensuite.</p></div>
+          <div class="card"><div class="ic">☎️</div><h3>Service client prioritaire</h3><p>Une ligne dédiée pour être pris en charge plus vite.</p></div>
+          <div class="card"><div class="ic">🏠</div><h3>Formule 3 univers</h3><p>Un expert passe chez vous une fois par an pour faire le bilan de vos appareils.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Comment ça marche">
+      <div class="inner">
+        <p class="kick">Le jour où ça tombe en panne</p>
+        <h2>Comment ça se passe</h2>
+        <div class="steps" style="margin-top:14px">
+          <div class="step"><b class="n">1</b><div><h3>Vous signalez la panne</h3><p>Par téléphone, 7 jours sur 7, ou depuis l'application.</p></div></div>
+          <div class="step"><b class="n">2</b><div><h3>On diagnostique</h3><p>Un technicien identifie la panne, sans frais.</p></div></div>
+          <div class="step"><b class="n">3</b><div><h3>On répare</h3><p>Pièces et main-d'œuvre prises en charge, et vous suivez la réparation.</p></div></div>
+          <div class="step"><b class="n">4</b><div><h3>Irréparable ?</h3><p>Vous recevez un bon d'achat pour le remplacer.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Bon à savoir">
+      <div class="inner">
+        <p class="kick">En toute transparence</p>
+        <h2>Bon à savoir</h2>
+        <ul class="honest" style="margin-top:14px">
+          <li><b>C'est une assurance panne :</b> elle couvre la panne, pas la casse accidentelle ni le vol.</li>
+          <li><b>Engagement de 12 mois,</b> puis résiliable.</li>
+          <li><b>Appareils achetés ailleurs</b> après l'adhésion : une franchise s'applique.</li>
+          <li><b>Plafond</b> de 10 000 € de réparations par année d'assurance.</li>
+          <li>Toutes les conditions et exclusions sont dans la <b>notice d'information</b> remise à l'adhésion.</li>
+        </ul>
+        <div class="card" style="margin-top:18px;text-align:center"><h3 style="font-size:1.4rem">Des questions ? Votre conseiller est là pour y répondre.</h3></div>
+        <p class="note">Contrat d'assurance collective de dommages n° 4033. Tarifs relevés sur le site de l'enseigne en novembre 2026, sous réserve de modification : la grille en magasin fait foi.</p>
+      </div>
+    </section>
+
+  </main>
+  <div class="nav">
+    <button class="pv" type="button" id="pv">← Retour</button>
+    <span class="cnt" id="cnt" aria-live="polite"></span>
+    <button class="nx" type="button" id="nx">Suivant →</button>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var S=[].slice.call(document.querySelectorAll(".slide")),cur=0;
+var PR={1:11.99,2:16.99,3:21.99};
+var UV=[{k:"em",ic:"🍳",n:"Électroménager",d:"Gros et petit : lave-linge, frigo, four, machine à café, aspirateur, fer, sèche-cheveux…"},
+        {k:"mm",ic:"💻",n:"Multimédia",d:"Ordinateur portable, tablette… Norton 360 Deluxe inclus."},
+        {k:"is",ic:"📺",n:"Image & Son",d:"TV, barre de son, home cinéma…"}];
+var APPS=[["Lave-linge","🧺","em"],["Réfrigérateur","🧊","em"],["Lave-vaisselle","🍽️","em"],["Four / micro-ondes","🔥","em"],["Plaque de cuisson","♨️","em"],["Machine à café","☕","em"],["Aspirateur","🧹","em"],["Robot de cuisine","🥣","em"],["Air fryer","🍟","em"],["Bouilloire / grille-pain","🍞","em"],["Fer / centrale vapeur","👕","em"],["Sèche-cheveux / lisseur","💇","em"],["Rasoir / brosse à dents","🪥","em"],["Ventilateur / chauffage","🌀","em"],["Ordinateur portable","💻","mm"],["Tablette","📱","mm"],["Télévision","📺","is"],["Barre de son","🔊","is"]];
+var sel={},uvs={em:true};
+var eur=function(v){return v.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"};
+var eur0=function(v){return Math.round(v).toLocaleString("fr-FR")+" €"};
+/* dots */
+$("#dots").innerHTML=S.map(function(s,i){return '<button type="button" role="tab" aria-label="'+s.getAttribute("aria-label")+'" data-i="'+i+'"></button>'}).join("");
+function go(i){if(i<0||i>=S.length)return;S.forEach(function(s,k){s.classList.toggle("on",k===i);s.classList.toggle("prev",k<i);s.setAttribute("aria-hidden",String(k!==i))});
+  cur=i;[].forEach.call(document.querySelectorAll("#dots button"),function(b,k){b.setAttribute("aria-current",String(k===i))});
+  $("#pv").disabled=i===0;$("#nx").textContent=i===S.length-1?"Recommencer ↺":"Suivant →";$("#cnt").textContent=(i+1)+" / "+S.length;S[i].scrollTop=0}
+$("#dots").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
+$("#pv").addEventListener("click",function(){go(cur-1)});
+$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};renderApps();renderUV();go(0)}else go(cur+1)});
+document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
+var tx=null,ty=0;$("#stage").addEventListener("touchstart",function(e){if(e.target.closest("input"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("#stage").addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
+$("#fs").addEventListener("click",function(){var d=document.documentElement;try{if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen()}catch(e){}});
+/* univers */
+function nUV(){return Object.keys(uvs).filter(function(k){return uvs[k]}).length||1}
+function renderUV(){
+  $("#uvs").innerHTML=UV.map(function(u){return '<button type="button" class="uv" data-uv="'+u.k+'" aria-pressed="'+!!uvs[u.k]+'"><h3><span aria-hidden="true">'+u.ic+'</span>'+u.n+'<span class="ck" aria-hidden="true">'+(uvs[u.k]?"✓":"")+'</span></h3><p>'+u.d+'</p></button>'}).join("");
+  var n=nUV();$("#amt").innerHTML=eur(PR[n])+'<small> /mois</small>';
+  $("#amt-x").textContent=n===3?"+ la visite annuelle d'un expert à domicile":(n===1?"1 univers":n+" univers");
+  renderCount();
+}
+$("#uvs").addEventListener("click",function(e){var b=e.target.closest("[data-uv]");if(!b)return;var k=b.dataset.uv;uvs[k]=!uvs[k];if(!nUV()||!Object.keys(uvs).some(function(x){return uvs[x]}))uvs[k]=true;renderUV()});
+/* appareils */
+function renderApps(){$("#apps").innerHTML=APPS.map(function(a,i){return '<button type="button" class="ap" data-ap="'+i+'" aria-pressed="'+!!sel[i]+'"><span aria-hidden="true">'+a[1]+'</span>'+a[0]+'</button>'}).join("");renderCount()}
+function renderCount(){
+  var ks=Object.keys(sel).filter(function(i){return sel[i]}),n=ks.length,need={};
+  ks.forEach(function(i){need[APPS[i][2]]=true});
+  var nu=Object.keys(need).length;
+  $("#n-app").textContent=n;
+  if(!n){$("#n-uv").textContent="Touchez vos appareils";$("#per-app").textContent="—";return}
+  var p=PR[nu]||PR[1];
+  $("#n-uv").textContent=(nu===1?"1 seul univers suffit pour tous les couvrir":"Tous couverts avec "+nu+" univers")+" ("+eur(p)+"/mois)";
+  $("#per-app").textContent=eur(p/n);
+}
+$("#apps").addEventListener("click",function(e){var b=e.target.closest("[data-ap]");if(!b)return;var i=b.dataset.ap;sel[i]=!sel[i];b.setAttribute("aria-pressed",String(!!sel[i]));
+  var need={};Object.keys(sel).forEach(function(k){if(sel[k])need[APPS[k][2]]=true});if(Object.keys(need).length){uvs={};Object.keys(need).forEach(function(k){uvs[k]=true});renderUV()}renderCount()});
+/* calculateur */
+var CALC=[["Lave-linge",600],["Machine à café",600],["Aspirateur",450],["Réfrigérateur",900],["Télévision",900],["Ordinateur",900]],ci=0;
+function renderCalcChips(){$("#calc-apps").innerHTML=CALC.map(function(c,i){return '<button type="button" class="chip" data-c="'+i+'" aria-pressed="'+(i===ci)+'">'+c[0]+'</button>'}).join("")}
+$("#calc-apps").addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(!b)return;ci=+b.dataset.c;$("#val").value=CALC[ci][1];renderCalcChips();calc()});
+function calc(){var v=+$("#val").value,lo=v*.2,hi=v*.5,m=PR[1];
+  $("#val-t").textContent=eur0(v);$("#rep-t").textContent=eur0(lo)+" à "+eur0(hi);
+  $("#rep-b").style.width=Math.min(100,Math.max(8,hi/1250*100))+"%";
+  var a=Math.max(1,Math.round(lo/m)),b=Math.max(a,Math.round(hi/m));
+  $("#eq-t").textContent="Une seule réparation de ce type représente environ "+a+" à "+b+" mois d'abonnement (1 univers).";}
+$("#val").addEventListener("input",calc);
+renderApps();renderUV();renderCalcChips();calc();go(0);
+})();
+</script>
+</body>
+</html>
