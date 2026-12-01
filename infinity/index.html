@@ -95,6 +95,15 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
 .final small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;opacity:.9}
 .fin-l{font-size:.95rem;margin-top:6px;line-height:1.5;opacity:.95}
 .final b{margin-left:auto;font-size:clamp(2.2rem,5vw,3rem);letter-spacing:-.02em}
+.fin3{margin-top:18px;display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.f1{flex:1;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px}
+.f1 small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;color:var(--mut)}
+.f1 b{font-size:clamp(1.7rem,3.6vw,2.3rem);letter-spacing:-.02em}
+.f1 span{color:var(--mut);font-size:.9rem}
+.f1.hl{background:linear-gradient(135deg,#e0573b,#f4a259);border:0;color:#fff;box-shadow:0 10px 30px rgba(224,87,59,.28)}
+.f1.hl small,.f1.hl span{color:rgba(255,255,255,.9)}
+.fop{align-self:center;font-size:1.8rem;font-weight:800;color:var(--mut)}
+@media (max-width:640px){.fop{display:none}}
 .cb2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
 .gain{min-height:1.6em;color:var(--ok);font-weight:800;font-size:1.15rem}
 .today{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:6px}
@@ -214,9 +223,12 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
           <label class="fld"><span class="lab"><span>Votre achat aujourd'hui</span></span><span class="eurin"><input type="text" id="cb-today" inputmode="decimal" autocomplete="off" placeholder="ex. 599"><i>€</i></span><span class="gain" id="cb-today-r"></span></label>
           <label class="fld"><span class="lab"><span>Vos autres achats sur l'année</span></span><span class="eurin"><input type="text" id="cb-vn" inputmode="decimal" autocomplete="off" placeholder="ex. 500"><i>€</i></span><span class="gain" id="cb-y-r"></span></label>
         </div>
-        <div class="final" id="cb-final">
-          <div><small>Coût final sur un an</small><div class="fin-l" id="fin-l"></div></div>
-          <b id="fin-v">—</b>
+        <div class="fin3" id="cb-final">
+          <div class="f1"><small>Vous payez</small><b id="f-pay">—</b><span id="f-pay2"></span></div>
+          <div class="fop" aria-hidden="true">−</div>
+          <div class="f1"><small>Vous récupérez</small><b id="f-back" style="color:var(--ok)">—</b><span>dans votre cagnotte</span></div>
+          <div class="fop" aria-hidden="true">=</div>
+          <div class="f1 hl"><small>Ce qu'il vous reste à payer</small><b id="f-net">—</b><span id="f-net2"></span></div>
         </div>
         <p class="note">Calcul indicatif. L'achat du jour est cagnotté si l'adhésion est faite avant le passage en caisse (à confirmer avec votre conseiller).</p>
       </div>
@@ -322,9 +334,9 @@ function cbToday(){cb()}
 function cb(){var td=num("#cb-today"),v=num("#cb-vn"),c=(td+v)*.02,nu=nUV(),yr=PR[nu]*12,net=yr-c;
   $("#cb-today-r").textContent=td>0?"+ "+eur(td*.02)+" dans votre cagnotte":"";
   $("#cb-y-r").textContent=v>0?"+ "+eur(v*.02)+" sur l'année":"";
-  $("#fin-l").innerHTML="Abonnement "+nu+" univers : "+eur(yr)+"<br>− votre cagnotte : "+eur(c);
-  $("#fin-v").textContent=net>0?eur(net):"Rentabilisé";
-  $("#fin-l").innerHTML+=net>0?"<br>soit "+eur(net/12)+" par mois, réparations illimitées comprises":"<br><b>Gain net : "+eur(-net)+"</b>";}
+  $("#f-pay").textContent=eur(yr);$("#f-pay2").textContent="par an, soit "+eur(PR[nu])+"/mois ("+nu+" univers)";
+  $("#f-back").textContent=eur(c);
+  $("#f-net").textContent=net>0?eur(net):"0 €";$("#f-net2").textContent=net>0?"sur l'année, cagnotte déduite":"la cagnotte couvre tout l'abonnement (+"+eur(-net)+")";}
 $("#cb-today").addEventListener("input",cb);$("#cb-vn").addEventListener("input",cb);
 /* liste des produits éligibles */
 var EL={"em": {"Gros électroménager": ["Cave à vin", "Cave à fromage", "Cave à cigares", "Congélateur", "Cuisinière", "Piano de cuisson", "Gazinière", "Four", "Sèche-linge", "Four à pizza", "Four micro-ondes (encastrable ou non)", "Hotte aspirante", "Lave-linge", "Lave-vaisselle", "Machine à café encastrable", "Plaque de cuisson", "Réfrigérateur, réfrigérateur US"], "Cuisine et cuisson": ["Appareil à fondue", "Appareil à hot dog", "Autocuiseur", "Balance de cuisine", "Barbecue (hors gaz)", "Batteur", "Blender, blender chauffant", "Bouilloire", "Cafetière", "Centrifugeuse", "Chocolatière", "Couteau électrique", "Crêpière", "Croque-monsieur", "Distributeur de boisson", "Machine sous-vide", "Mini four", "Mixeur", "Pierre à cuire", "Pierre à griller", "Plancha (hors gaz)", "Presse-agrumes", "Raclette", "Cuiseur vapeur, multicuiseur", "Expresso, expresso broyeur", "Extracteur de jus", "Friteuse", "Gaufrier", "Grille-pain", "Grille-viande", "Hachoir", "Machine à gâteau", "Machine à glaçons", "Machine à pain", "Machine à pâte", "Machine à pop-corn", "Machine à soda", "Réchaud", "Robot (pâtissier, multifonction)", "Sorbetière", "Tajine", "Tireuse à bière", "Théière", "Trancheuse", "Wok", "Yaourtière"], "Beauté - Santé": ["Aide à la respiration", "Aide au sommeil", "Appareil de massage du visage", "Brosse à dents électrique", "Brosse nettoyante visage", "Brosse soufflante-lissante", "Ceinture abdominale", "Électrostimulation", "Épilateur", "Fer à boucler", "Jet dentaire", "Lisseur", "Luminothérapie", "Manucure - pédicure", "Masque de relaxation", "Miroir", "Oxymètre", "Pèse-personne", "Rasoir", "Sèche-ongles", "Sèche-cheveux", "Simulateur d'aube", "Stimulateur circulatoire", "Tensiomètre", "Thermomètre", "Tondeuse électrique soin du corps"], "Maison - Entretien": ["Aspirateur domestique", "Balai vapeur", "Centrale vapeur", "Centre de repassage", "Chauffage soufflant (non combiné)", "Cheminée électrique", "Défroisseur", "Fer à repasser", "Machine à coudre", "Nettoyeur vapeur", "Nettoyeur vitre", "Robot laveur", "Station météo", "Surjeteuse"], "Traitement de l'air": ["Ventilateur", "Climatiseur mobile", "Humidificateur", "Purificateur d'air", "Déshumidificateur"]}, "is": {"Image": ["Téléviseurs", "Vidéoprojecteur", "Décodeur", "Disque dur multimédia, passerelle multimédia"], "Hi-Fi": ["Amplificateur hi-fi", "Chaîne hi-fi", "Enceintes hi-fi", "Platine vinyle", "Platine CD"], "Caméra - appareil photo": ["Appareil photo", "Caméra GoPro", "Caméra 360", "Objectif photo"], "Casque audio": ["Casque Bluetooth", "Casque réducteur de bruit", "Casque TV", "Écouteurs"], "Son": ["Barre de son", "Enceintes PC", "Jeux de lumière", "Enceinte de soirée", "Station d'accueil", "Table de mixage, contrôleur USB", "Home cinéma"], "Lecteurs DVD - Blu-ray": ["Lecteur DVD / Blu-ray", "Lecteur DVD", "Lecteur portable", "Lecteur enregistreur Blu-ray"], "Lecteurs audio": ["Dictaphone", "Lecteur MP3", "Lecteur MP4", "iPod"], "Radio réveil": ["Radio", "Radio CD", "Radio-réveil"]}, "mm": {"Informatique - Tablettes": ["Ordinateur portable", "Unité centrale", "Écran PC", "Réseau : CPL, routeur Wi-Fi", "Amplificateur Wi-Fi", "Scanner", "Tablette", "Téléphone fixe", "Webcam", "Calculatrice", "Disque dur", "E-book, liseuse", "Imprimante (hors 3D)", "Netbook", "Mini-PC", "Ordinateur de bureau"], "Console - Gaming": ["Écran PC gamer", "Ordinateur gamer", "Simulateur auto", "Volant de simulation", "Casque pour console", "Casque réalité virtuelle", "Console de jeux"], "Objets connectés": ["Assistant vocal", "Thermostat connecté", "Montre connectée"], "Communication": ["GPS", "Vlog", "Téléphone fixe"]}, "x": {"Objets connectés (maison)": ["Éclairage connecté", "Sonnette connectée", "Bracelet connecté", "Caméra de surveillance"], "Puériculture": ["Babyphone", "Mixeur cuiseur bébé"]}},UVN={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"À confirmer"},ef="all";
