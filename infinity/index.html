@@ -223,10 +223,11 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
           <label class="fld"><span class="lab"><span>Votre achat aujourd'hui</span></span><span class="eurin"><input type="text" id="cb-today" inputmode="decimal" autocomplete="off" placeholder="ex. 599"><i>€</i></span><span class="gain" id="cb-today-r"></span></label>
           <label class="fld"><span class="lab"><span>Autre déduction</span></span><span class="eurin"><input type="text" id="cb-vn" inputmode="decimal" autocomplete="off" placeholder="ex. 20"><i>€</i></span><span class="gain" id="cb-y-r"></span></label>
         </div>
+        <p class="gain" style="margin:10px 0 0">🎂 + 6,00 € de chèque anniversaire chaque année</p>
         <div class="fin3" id="cb-final">
           <div class="f1"><small>Vous payez</small><b id="f-pay">—</b><span id="f-pay2"></span></div>
           <div class="fop" aria-hidden="true">−</div>
-          <div class="f1"><small>Vous récupérez</small><b id="f-back" style="color:var(--ok)">—</b><span id="f-back2">dans votre cagnotte</span></div>
+          <div class="f1"><small>Vous récupérez</small><b id="f-back" style="color:var(--ok)">—</b><span id="f-back2">cagnotte et chèque anniversaire</span></div>
           <div class="fop" aria-hidden="true">=</div>
           <div class="f1 hl"><small>Ce qu'il vous reste à payer</small><b id="f-net">—</b><span id="f-net2"></span></div>
         </div>
@@ -330,11 +331,11 @@ function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(
 /* cagnotte */
 function num(id){return Math.max(0,parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."))||0)}
 function cbToday(){cb()}
-function cb(){var td=num("#cb-today"),v=num("#cb-vn"),c=td*.02+v,nu=nUV(),yr=PR[nu]*12,net=yr-c;
+function cb(){var td=num("#cb-today"),v=num("#cb-vn"),c=td*.02+v+6,nu=nUV(),yr=PR[nu]*12,net=yr-c;
   $("#cb-today-r").textContent=td>0?"+ "+eur(td*.02)+" dans votre cagnotte":"";
   $("#cb-y-r").textContent=v>0?"− "+eur(v)+" déduits":"";
   $("#f-pay").textContent=eur(yr);$("#f-pay2").textContent="par an, soit "+eur(PR[nu])+"/mois ("+nu+" univers)";
-  $("#f-back").textContent=eur(c);$("#f-back2").textContent=v>0?"cagnotte et déduction":"dans votre cagnotte";
+  $("#f-back").textContent=eur(c);$("#f-back2").textContent="cagnotte, chèque anniversaire"+(v>0?" et déduction":"");
   $("#f-net").textContent=net>0?eur(net):"0 €";$("#f-net2").textContent=net>0?"sur l'année, déductions faites":"les déductions couvrent tout l'abonnement (+"+eur(-net)+")";}
 $("#cb-today").addEventListener("input",cb);$("#cb-vn").addEventListener("input",cb);
 /* liste des produits éligibles */
