@@ -95,6 +95,8 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
 .final small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;opacity:.9}
 .fin-l{font-size:.95rem;margin-top:6px;line-height:1.5;opacity:.95}
 .final b{margin-left:auto;font-size:clamp(2.2rem,5vw,3rem);letter-spacing:-.02em}
+.cb2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.gain{min-height:1.6em;color:var(--ok);font-weight:800;font-size:1.15rem}
 .today{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:6px}
 .eurin{position:relative;display:block}.eurin input{font:inherit;font-size:1.6rem;font-weight:800;padding:14px 44px 14px 16px;border-radius:16px;border:2px solid var(--acc);background:#fff;color:var(--txt);width:100%}
 .eurin i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:var(--mut);font-size:1.2rem}
@@ -207,28 +209,16 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
     <section class="slide" aria-label="Cagnotte">
       <div class="inner">
         <p class="kick">Vos achats vous rapportent</p>
-        <h2>Combien vous rapporterait la cagnotte ?</h2>
-        <p class="lead" style="margin-bottom:8px">Avec le Club Infinity, 2 % de chaque achat sont cagnottés (contre 1 % avec le Club gratuit).</p>
-        <div class="today">
-          <label class="fld" style="margin:0;flex:1;min-width:220px"><span class="lab"><span>Prix de l'appareil acheté aujourd'hui</span></span><span class="eurin"><input type="text" id="cb-today" inputmode="decimal" autocomplete="off" placeholder="ex. 599"><i>€</i></span></label>
-          <div class="big" style="flex:1;min-width:220px"><small>Dans votre cagnotte aujourd'hui</small><b id="cb-today-r" style="color:var(--ok)">—</b><small id="cb-today-x">Saisissez le prix de l'appareil</small></div>
-        </div>
-        <div class="lab" style="margin-top:18px"><span>Vos autres achats chez nous sur l'année</span><span class="eurin sm"><input type="text" id="cb-vn" inputmode="decimal" autocomplete="off" value="800" aria-label="Montant des achats sur un an"><i>€</i></span></div>
-        <input class="rng" type="range" id="cb-v" min="0" max="5000" step="50" value="800" aria-label="Montant des achats sur un an (curseur)">
-        <div class="cb-grid">
-          <label class="fld"><span class="lab"><span>Livraisons dans l'année</span></span><input type="number" id="cb-n" min="0" max="50" value="0" inputmode="numeric"></label>
-          <label class="fld"><span class="lab"><span>Prix d'une livraison (€)</span></span><input type="number" id="cb-p" min="0" max="200" step="0.5" value="0" inputmode="decimal"></label>
-        </div>
-        <div class="res" style="position:static;background:none;margin-top:12px">
-          <div class="big"><small>Cagnotte sur un an</small><b id="cb-c">16 €</b><small id="cb-c2"></small></div>
-          <div class="big"><small>Livraisons économisées</small><b id="cb-l">0 €</b><small>offertes, même en express</small></div>
-          <div class="big"><small>Gain total sur un an</small><b id="cb-t" style="color:var(--ok)">16 €</b><small id="cb-t2"></small></div>
+        <h2>2 % de vos achats reviennent dans votre cagnotte</h2>
+        <div class="cb2">
+          <label class="fld"><span class="lab"><span>Votre achat aujourd'hui</span></span><span class="eurin"><input type="text" id="cb-today" inputmode="decimal" autocomplete="off" placeholder="ex. 599"><i>€</i></span><span class="gain" id="cb-today-r"></span></label>
+          <label class="fld"><span class="lab"><span>Vos autres achats sur l'année</span></span><span class="eurin"><input type="text" id="cb-vn" inputmode="decimal" autocomplete="off" placeholder="ex. 500"><i>€</i></span><span class="gain" id="cb-y-r"></span></label>
         </div>
         <div class="final" id="cb-final">
           <div><small>Coût final sur un an</small><div class="fin-l" id="fin-l"></div></div>
           <b id="fin-v">—</b>
         </div>
-        <p class="note">Calcul indicatif : 2 % du montant TTC. Pour que l'achat du jour soit cagnotté, l'adhésion doit être faite avant le passage en caisse (à confirmer avec votre conseiller). Les livraisons ne comptent que si vous renseignez leur nombre et leur prix.</p>
+        <p class="note">Calcul indicatif. L'achat du jour est cagnotté si l'adhésion est faite avant le passage en caisse (à confirmer avec votre conseiller).</p>
       </div>
     </section>
 
@@ -285,7 +275,7 @@ function go(i){if(i<0||i>=S.length)return;S.forEach(function(s,k){s.classList.to
   $("#pv").disabled=i===0;$("#nx").textContent=i===S.length-1?"Recommencer ↺":"Suivant →";$("#cnt").textContent=(i+1)+" / "+S.length;S[i].scrollTop=0}
 $("#dots").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
 $("#pv").addEventListener("click",function(){go(cur-1)});
-$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};$("#cb-today").value="";cbToday();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
+$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};$("#cb-today").value="";$("#cb-vn").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
 document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
 var tx=null,ty=0;$("#stage").addEventListener("touchstart",function(e){if(e.target.closest("input"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("#stage").addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
@@ -327,21 +317,15 @@ $("#val").addEventListener("input",calc);
 /* tarifs annuels */
 function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(k){return '<tr'+(k===n?' class="sel"':'')+'><td>'+k+' univers'+(k===3?' + visite annuelle':'')+'</td><td>'+eur(PR[k])+'</td><td>'+eur(PR[k]*12)+'</td></tr>'}).join("");$("#amt-y").textContent="soit "+eur(PR[n]*12)+" par an"}
 /* cagnotte */
-function cbToday(){var raw=$("#cb-today").value,v=parseFloat(String(raw).replace(",","."));
-  if(!(v>0)){$("#cb-today-r").textContent="—";$("#cb-today-x").textContent="Saisissez le prix de l'appareil";return}
-  $("#cb-today-r").textContent=eur(v*.02);$("#cb-today-x").textContent="soit "+eur(v*.01)+" de plus qu'avec le Club gratuit (1 %)";}
-$("#cb-today").addEventListener("input",function(){cbToday();cb(Math.max(0,parseFloat(String($("#cb-vn").value).replace(",","."))||0))});
-$("#cb-vn").addEventListener("input",function(){var v=Math.max(0,parseFloat(String(this.value).replace(",","."))||0);$("#cb-v").value=Math.min(5000,v);cb(v)});
-function cb(ov){var td=parseFloat(String($("#cb-today").value).replace(",","."))||0,v=typeof ov==="number"?ov:+$("#cb-v").value,n=Math.max(0,+$("#cb-n").value||0),p=Math.max(0,+$("#cb-p").value||0),c=(v+td)*.02,l=n*p,t=c+l,yr=PR[nUV()]*12;
-  if(typeof ov!=="number"&&document.activeElement!==$("#cb-vn"))$("#cb-vn").value=v;$("#cb-c").textContent=eur(c);$("#cb-c2").textContent="soit "+eur(c-v*.01)+" de plus qu'avec le Club gratuit";
-  $("#cb-l").textContent=eur(l);$("#cb-t").textContent=eur(t);
-  $("#cb-t2").textContent=t>=yr?"Plus que l'abonnement annuel ("+eur(yr)+")":"Couvre "+Math.round(t/yr*100)+" % de l'abonnement annuel ("+eur(yr)+"), avant toute réparation";
-  var net=yr-t,nu=nUV();
-  $("#fin-l").innerHTML="Abonnement "+nu+" univers : "+eur(yr)+"<br>− cagnotte"+(td>0?" (achat du jour inclus)":"")+" : "+eur(c)+(l>0?"<br>− livraisons offertes : "+eur(l):"");
+function num(id){return Math.max(0,parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."))||0)}
+function cbToday(){cb()}
+function cb(){var td=num("#cb-today"),v=num("#cb-vn"),c=(td+v)*.02,nu=nUV(),yr=PR[nu]*12,net=yr-c;
+  $("#cb-today-r").textContent=td>0?"+ "+eur(td*.02)+" dans votre cagnotte":"";
+  $("#cb-y-r").textContent=v>0?"+ "+eur(v*.02)+" sur l'année":"";
+  $("#fin-l").innerHTML="Abonnement "+nu+" univers : "+eur(yr)+"<br>− votre cagnotte : "+eur(c);
   $("#fin-v").textContent=net>0?eur(net):"Rentabilisé";
-  if(net<=0)$("#fin-l").innerHTML+="<br><b>Gain net : "+eur(-net)+"</b>";
-  else $("#fin-l").innerHTML+="<br>soit "+eur(net/12)+" par mois, réparations illimitées comprises";}
-$("#cb-v").addEventListener("input",function(){cb()});["cb-n","cb-p"].forEach(function(id){$("#"+id).addEventListener("input",function(){cb(Math.max(0,parseFloat(String($("#cb-vn").value).replace(",","."))||0))})});
+  $("#fin-l").innerHTML+=net>0?"<br>soit "+eur(net/12)+" par mois, réparations illimitées comprises":"<br><b>Gain net : "+eur(-net)+"</b>";}
+$("#cb-today").addEventListener("input",cb);$("#cb-vn").addEventListener("input",cb);
 /* liste des produits éligibles */
 var EL={"em": {"Gros électroménager": ["Cave à vin", "Cave à fromage", "Cave à cigares", "Congélateur", "Cuisinière", "Piano de cuisson", "Gazinière", "Four", "Sèche-linge", "Four à pizza", "Four micro-ondes (encastrable ou non)", "Hotte aspirante", "Lave-linge", "Lave-vaisselle", "Machine à café encastrable", "Plaque de cuisson", "Réfrigérateur, réfrigérateur US"], "Cuisine et cuisson": ["Appareil à fondue", "Appareil à hot dog", "Autocuiseur", "Balance de cuisine", "Barbecue (hors gaz)", "Batteur", "Blender, blender chauffant", "Bouilloire", "Cafetière", "Centrifugeuse", "Chocolatière", "Couteau électrique", "Crêpière", "Croque-monsieur", "Distributeur de boisson", "Machine sous-vide", "Mini four", "Mixeur", "Pierre à cuire", "Pierre à griller", "Plancha (hors gaz)", "Presse-agrumes", "Raclette", "Cuiseur vapeur, multicuiseur", "Expresso, expresso broyeur", "Extracteur de jus", "Friteuse", "Gaufrier", "Grille-pain", "Grille-viande", "Hachoir", "Machine à gâteau", "Machine à glaçons", "Machine à pain", "Machine à pâte", "Machine à pop-corn", "Machine à soda", "Réchaud", "Robot (pâtissier, multifonction)", "Sorbetière", "Tajine", "Tireuse à bière", "Théière", "Trancheuse", "Wok", "Yaourtière"], "Beauté - Santé": ["Aide à la respiration", "Aide au sommeil", "Appareil de massage du visage", "Brosse à dents électrique", "Brosse nettoyante visage", "Brosse soufflante-lissante", "Ceinture abdominale", "Électrostimulation", "Épilateur", "Fer à boucler", "Jet dentaire", "Lisseur", "Luminothérapie", "Manucure - pédicure", "Masque de relaxation", "Miroir", "Oxymètre", "Pèse-personne", "Rasoir", "Sèche-ongles", "Sèche-cheveux", "Simulateur d'aube", "Stimulateur circulatoire", "Tensiomètre", "Thermomètre", "Tondeuse électrique soin du corps"], "Maison - Entretien": ["Aspirateur domestique", "Balai vapeur", "Centrale vapeur", "Centre de repassage", "Chauffage soufflant (non combiné)", "Cheminée électrique", "Défroisseur", "Fer à repasser", "Machine à coudre", "Nettoyeur vapeur", "Nettoyeur vitre", "Robot laveur", "Station météo", "Surjeteuse"], "Traitement de l'air": ["Ventilateur", "Climatiseur mobile", "Humidificateur", "Purificateur d'air", "Déshumidificateur"]}, "is": {"Image": ["Téléviseurs", "Vidéoprojecteur", "Décodeur", "Disque dur multimédia, passerelle multimédia"], "Hi-Fi": ["Amplificateur hi-fi", "Chaîne hi-fi", "Enceintes hi-fi", "Platine vinyle", "Platine CD"], "Caméra - appareil photo": ["Appareil photo", "Caméra GoPro", "Caméra 360", "Objectif photo"], "Casque audio": ["Casque Bluetooth", "Casque réducteur de bruit", "Casque TV", "Écouteurs"], "Son": ["Barre de son", "Enceintes PC", "Jeux de lumière", "Enceinte de soirée", "Station d'accueil", "Table de mixage, contrôleur USB", "Home cinéma"], "Lecteurs DVD - Blu-ray": ["Lecteur DVD / Blu-ray", "Lecteur DVD", "Lecteur portable", "Lecteur enregistreur Blu-ray"], "Lecteurs audio": ["Dictaphone", "Lecteur MP3", "Lecteur MP4", "iPod"], "Radio réveil": ["Radio", "Radio CD", "Radio-réveil"]}, "mm": {"Informatique - Tablettes": ["Ordinateur portable", "Unité centrale", "Écran PC", "Réseau : CPL, routeur Wi-Fi", "Amplificateur Wi-Fi", "Scanner", "Tablette", "Téléphone fixe", "Webcam", "Calculatrice", "Disque dur", "E-book, liseuse", "Imprimante (hors 3D)", "Netbook", "Mini-PC", "Ordinateur de bureau"], "Console - Gaming": ["Écran PC gamer", "Ordinateur gamer", "Simulateur auto", "Volant de simulation", "Casque pour console", "Casque réalité virtuelle", "Console de jeux"], "Objets connectés": ["Assistant vocal", "Thermostat connecté", "Montre connectée"], "Communication": ["GPS", "Vlog", "Téléphone fixe"]}, "x": {"Objets connectés (maison)": ["Éclairage connecté", "Sonnette connectée", "Bracelet connecté", "Caméra de surveillance"], "Puériculture": ["Babyphone", "Mixeur cuiseur bébé"]}},UVN={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"À confirmer"},ef="all";
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
