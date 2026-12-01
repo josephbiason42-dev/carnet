@@ -343,12 +343,12 @@ function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(
 /* cagnotte */
 function num(id){return Math.max(0,parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."))||0)}
 function cbToday(){cb()}
-function cb(){var td=num("#cb-today"),v=num("#cb-vn"),c=td*.02+v+6,nu=nUV(),yr=PR[nu]*12,net=yr-c;
+function cb(){var td=num("#cb-today"),v=num("#cb-vn"),w0=num("#cb-wal"),c=td*.02+v+6+w0,nu=nUV(),yr=PR[nu]*12,net=yr-c;
   $("#cb-today-r").textContent=td>0?"+ "+eur(td*.02)+" dans votre cagnotte":"";
   $("#cb-y-r").textContent=v>0?"− "+eur(v)+" déduits":"";
   var w=num("#cb-wal"),wn=w+td*.02;$("#cb-wal-r").textContent=eur(wn);$("#cb-wal-x").textContent=td>0?eur(w)+" + "+eur(td*.02)+" gagnés aujourd'hui, puis + 6,00 € à votre anniversaire":"Saisissez l'achat du jour pour voir ce qu'il ajoute";
   $("#f-pay").textContent=eur(yr);$("#f-pay2").textContent="par an, soit "+eur(PR[nu])+"/mois ("+nu+" univers)";
-  $("#f-back").textContent=eur(c);$("#f-back2").textContent="dans votre cagnotte (achat du jour et anniversaire)"+(v>0?", et déduction":"");
+  $("#f-back").textContent=eur(c);$("#f-back2").textContent="cagnotte"+(w0>0?" actuelle + gains":"")+" (achat du jour, anniversaire)"+(v>0?" et déduction":"");
   $("#f-net").textContent=net>0?eur(net):"0 €";$("#f-net2").textContent=net>0?"sur l'année, déductions faites":"les déductions couvrent tout l'abonnement (+"+eur(-net)+")";}
 $("#cb-today").addEventListener("input",cb);$("#cb-wal").addEventListener("input",cb);$("#cb-vn").addEventListener("input",cb);
 /* liste des produits éligibles */
