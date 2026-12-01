@@ -124,6 +124,12 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
 .frise li span{font-weight:700}.frise li small{color:var(--mut);font-size:.85rem}
 @media (max-width:760px){.frise{grid-template-columns:1fr 1fr}}
 .tline{margin:16px 0 0;color:var(--mut);font-size:1rem}.tline .on{color:var(--acc);font-weight:800}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;margin:6px 0 12px;box-shadow:var(--sh)}
+.tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:12px 8px;border-radius:12px;font-weight:700;font-size:1rem;color:var(--mut)}
+.tab[aria-selected=true]{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.tab[aria-selected=true] .cat-c{background:#fff;color:var(--acc)}
+.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (max-width:640px){.tab{font-size:.85rem;padding:10px 4px}}
 .uvh{margin:14px 0 6px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:8px;align-items:start}
 .cat{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
@@ -176,8 +182,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
       <div class="inner">
         <p class="kick">Faisons le compte ensemble</p>
         <h2>Lesquels avez-vous à la maison ?</h2>
-        <p class="lead" style="margin-bottom:10px">Ouvrez une catégorie et touchez les appareils que vous possédez.</p>
-        <input class="srch" type="search" id="ap-q" placeholder="Chercher un appareil…" aria-label="Chercher un appareil" autocomplete="off">
+        <div class="tabs" id="ap-tabs" role="tablist" aria-label="Univers"></div>
         <div id="apps"></div>
         <div class="res">
           <div class="big"><small>Appareils couverts</small><b id="n-app">0</b><small id="n-uv">Touchez vos appareils</small></div>
@@ -304,7 +309,7 @@ function go(i){if(i<0||i>=S.length)return;S.forEach(function(s,k){s.classList.to
   $("#pv").disabled=i===0;$("#nx").textContent=i===S.length-1?"Recommencer ↺":"Suivant →";$("#cnt").textContent=(i+1)+" / "+S.length;S[i].scrollTop=0}
 $("#dots").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
 $("#pv").addEventListener("click",function(){go(cur-1)});
-$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};openCat={};$("#ap-q").value="";uvs={em:true};ci=-1;$("#cb-today").value="";$("#pp-today").value="";$("#cb-wal").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
+$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};openCat={};apTab="em";uvs={em:true};ci=-1;$("#cb-today").value="";$("#pp-today").value="";$("#cb-wal").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
 document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
 var tx=null,ty=0;$("#stage").addEventListener("touchstart",function(e){if(e.target.closest("input"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("#stage").addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
@@ -323,38 +328,37 @@ $("#uvs").addEventListener("click",function(e){var b=e.target.closest("[data-uv]
 var CATIC={"Gros électroménager":"🧺","Cuisine et cuisson":"🍳","Beauté - Santé":"💇","Maison - Entretien":"🧹","Traitement de l'air":"🌀","Image":"📺","Hi-Fi":"🎵","Caméra - appareil photo":"📷","Casque audio":"🎧","Son":"🔊","Lecteurs DVD - Blu-ray":"💿","Lecteurs audio":"🎙️","Radio réveil":"⏰","Informatique - Tablettes":"💻","Console - Gaming":"🎮","Objets connectés":"⌚","Communication":"📡","Objets connectés (maison)":"💡","Puériculture":"🍼"};
 var UVL={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"Autres"},openCat={};
 function apKey(u,sec,x){return u+"|"+sec+"|"+x}
+var apTab="em";
 function renderApps(){
-  var q=norm(($("#ap-q")||{value:""}).value.trim()),h="";
-  ["em","is","mm","x"].forEach(function(u){
-    var secs=Object.keys(EL[u]),blk="";
-    secs.forEach(function(sec){
-      var it=EL[u][sec].filter(function(x){return !q||norm(x).indexOf(q)>=0||norm(sec).indexOf(q)>=0});if(!it.length)return;
-      var k=u+"|"+sec,ns=EL[u][sec].filter(function(x){return sel[apKey(u,sec,x)]}).length,op=q||openCat[k];
-      blk+='<div class="cat'+(op?" open":"")+'"><button type="button" class="cat-h" data-cat="'+esc(k)+'" aria-expanded="'+!!op+'"><span class="cat-ic" aria-hidden="true">'+(CATIC[sec]||"🔌")+'</span><span class="cat-n">'+esc(sec)+'</span>'+(ns?'<span class="cat-c">'+ns+'</span>':'')+'<span class="cat-ch" aria-hidden="true">›</span></button>'+
-        (op?'<div class="cat-b">'+it.map(function(x){var kk=apKey(u,sec,x);return '<button type="button" class="chip apc" data-ap="'+esc(kk)+'" aria-pressed="'+!!sel[kk]+'">'+esc(x)+'</button>'}).join("")+'</div>':'')+'</div>';
-    });
-    if(blk)h+='<div class="uvh"><span class="uvb '+u+'">'+UVL[u]+'</span></div><div class="cats">'+blk+'</div>';
+  var UV3=[["em","🍳 Électroménager"],["is","📺 Image & Son"],["mm","💻 Multimédia"]];
+  $("#ap-tabs").innerHTML=UV3.map(function(t){var n=Object.keys(sel).filter(function(k){return sel[k]&&k.split("|")[0]===t[0]}).length;return '<button type="button" role="tab" class="tab" data-tab="'+t[0]+'" aria-selected="'+(apTab===t[0])+'">'+t[1]+(n?' <span class="cat-c">'+n+'</span>':'')+'</button>'}).join("");
+  var u=apTab,h="";
+  Object.keys(EL[u]).forEach(function(sec){
+    var k=u+"|"+sec,ns=EL[u][sec].filter(function(x){return sel[apKey(u,sec,x)]}).length,op=openCat[k];
+    h+='<div class="cat'+(op?" open":"")+'"><button type="button" class="cat-h" data-cat="'+esc(k)+'" aria-expanded="'+!!op+'"><span class="cat-ic" aria-hidden="true">'+(CATIC[sec]||"🔌")+'</span><span class="cat-n">'+esc(sec)+'</span>'+(ns?'<span class="cat-c">'+ns+'</span>':'')+'<span class="cat-ch" aria-hidden="true">›</span></button>'+
+      (op?'<div class="cat-b">'+EL[u][sec].map(function(x){var kk=apKey(u,sec,x);return '<button type="button" class="chip apc" data-ap="'+esc(kk)+'" aria-pressed="'+!!sel[kk]+'">'+esc(x)+'</button>'}).join("")+'</div>':'')+'</div>';
   });
-  $("#apps").innerHTML=h||'<p class="lead">Aucun appareil trouvé.</p>';renderCount();
+  $("#apps").innerHTML='<div class="cats">'+h+'</div>';renderCount();
 }
+$("#ap-tabs").addEventListener("click",function(e){var t=e.target.closest("[data-tab]");if(!t)return;apTab=t.dataset.tab;renderApps()});
 function selNeed(){var need={};Object.keys(sel).forEach(function(k){if(sel[k]){var u=k.split("|")[0];if(u!=="x")need[u]=true}});return need}
 function renderCount(){
   var n=Object.keys(sel).filter(function(k){return sel[k]}).length,need=selNeed(),nu=Object.keys(need).length;
   $("#n-app").textContent=n;
   if(!n){$("#n-uv").textContent="Touchez vos appareils";$("#per-box").hidden=true;return}
   var UN={em:"Électroménager",mm:"Multimédia",is:"Image & Son"},names=["em","mm","is"].filter(function(k){return need[k]}).map(function(k){return UN[k]}).join(" + ");
-  $("#n-uv").textContent=nu?(nu===1?"1 univers suffit : ":nu+" univers : ")+names:"Univers à préciser avec votre conseiller";
+  $("#n-uv").textContent=(nu===1?"1 univers suffit : ":nu+" univers : ")+names;
   var pp=PR[nUV()];$("#per-app").textContent=eur(pp/n);$("#per-n").textContent=n;$("#per-box").hidden=false;
 }
 $("#apps").addEventListener("click",function(e){
   var h=e.target.closest("[data-cat]");if(h){var k=h.dataset.cat;openCat[k]=!openCat[k];renderApps();return}
   var b=e.target.closest("[data-ap]");if(!b)return;var kk=b.dataset.ap;sel[kk]=!sel[kk];b.setAttribute("aria-pressed",String(!!sel[kk]));
   var need=selNeed();if(Object.keys(need).length){uvs={};Object.keys(need).forEach(function(k){uvs[k]=true});renderUV()}
+  renderApps();return;
   var c=b.closest(".cat"),hd=c&&c.querySelector(".cat-h"),k2=hd&&hd.dataset.cat;
   if(hd){var p=k2.split("|"),ns=EL[p[0]][p.slice(1).join("|")].filter(function(x){return sel[apKey(p[0],p.slice(1).join("|"),x)]}).length,cc=hd.querySelector(".cat-c");
     if(ns){if(!cc){cc=document.createElement("span");cc.className="cat-c";hd.insertBefore(cc,hd.querySelector(".cat-ch"))}cc.textContent=ns}else if(cc)cc.remove()}
   renderCount()});
-$("#ap-q").addEventListener("input",renderApps);
 /* calculateur */
 var CALC=[["Lave-linge",600],["Machine à café",600],["Aspirateur",450],["Réfrigérateur",900],["Télévision",900],["Ordinateur",900]],ci=-1;
 function renderCalcChips(){$("#calc-apps").innerHTML=CALC.map(function(c,i){return '<button type="button" class="chip" data-c="'+i+'" aria-pressed="'+(i===ci)+'">'+c[0]+' · '+eur0(c[1])+'</button>'}).join("")}
@@ -383,18 +387,18 @@ $("#cb-today").addEventListener("input",function(){$("#pp-today").value=this.val
 function ppSync(){ci=-1;renderCalcChips();calc()}
 $("#pp-today").addEventListener("input",function(){$("#cb-today").value=this.value;ppSync();cb()});
 /* liste des produits éligibles */
-var EL={"em": {"Gros électroménager": ["Cave à vin", "Cave à fromage", "Cave à cigares", "Congélateur", "Cuisinière", "Piano de cuisson", "Gazinière", "Four", "Sèche-linge", "Four à pizza", "Four micro-ondes (encastrable ou non)", "Hotte aspirante", "Lave-linge", "Lave-vaisselle", "Machine à café encastrable", "Plaque de cuisson", "Réfrigérateur, réfrigérateur US"], "Cuisine et cuisson": ["Appareil à fondue", "Appareil à hot dog", "Autocuiseur", "Balance de cuisine", "Barbecue (hors gaz)", "Batteur", "Blender, blender chauffant", "Bouilloire", "Cafetière", "Centrifugeuse", "Chocolatière", "Couteau électrique", "Crêpière", "Croque-monsieur", "Distributeur de boisson", "Machine sous-vide", "Mini four", "Mixeur", "Pierre à cuire", "Pierre à griller", "Plancha (hors gaz)", "Presse-agrumes", "Raclette", "Cuiseur vapeur, multicuiseur", "Expresso, expresso broyeur", "Extracteur de jus", "Friteuse", "Gaufrier", "Grille-pain", "Grille-viande", "Hachoir", "Machine à gâteau", "Machine à glaçons", "Machine à pain", "Machine à pâte", "Machine à pop-corn", "Machine à soda", "Réchaud", "Robot (pâtissier, multifonction)", "Sorbetière", "Tajine", "Tireuse à bière", "Théière", "Trancheuse", "Wok", "Yaourtière"], "Beauté - Santé": ["Aide à la respiration", "Aide au sommeil", "Appareil de massage du visage", "Brosse à dents électrique", "Brosse nettoyante visage", "Brosse soufflante-lissante", "Ceinture abdominale", "Électrostimulation", "Épilateur", "Fer à boucler", "Jet dentaire", "Lisseur", "Luminothérapie", "Manucure - pédicure", "Masque de relaxation", "Miroir", "Oxymètre", "Pèse-personne", "Rasoir", "Sèche-ongles", "Sèche-cheveux", "Simulateur d'aube", "Stimulateur circulatoire", "Tensiomètre", "Thermomètre", "Tondeuse électrique soin du corps"], "Maison - Entretien": ["Aspirateur domestique", "Balai vapeur", "Centrale vapeur", "Centre de repassage", "Chauffage soufflant (non combiné)", "Cheminée électrique", "Défroisseur", "Fer à repasser", "Machine à coudre", "Nettoyeur vapeur", "Nettoyeur vitre", "Robot laveur", "Station météo", "Surjeteuse"], "Traitement de l'air": ["Ventilateur", "Climatiseur mobile", "Humidificateur", "Purificateur d'air", "Déshumidificateur"]}, "is": {"Image": ["Téléviseurs", "Vidéoprojecteur", "Décodeur", "Disque dur multimédia, passerelle multimédia"], "Hi-Fi": ["Amplificateur hi-fi", "Chaîne hi-fi", "Enceintes hi-fi", "Platine vinyle", "Platine CD"], "Caméra - appareil photo": ["Appareil photo", "Caméra GoPro", "Caméra 360", "Objectif photo"], "Casque audio": ["Casque Bluetooth", "Casque réducteur de bruit", "Casque TV", "Écouteurs"], "Son": ["Barre de son", "Enceintes PC", "Jeux de lumière", "Enceinte de soirée", "Station d'accueil", "Table de mixage, contrôleur USB", "Home cinéma"], "Lecteurs DVD - Blu-ray": ["Lecteur DVD / Blu-ray", "Lecteur DVD", "Lecteur portable", "Lecteur enregistreur Blu-ray"], "Lecteurs audio": ["Dictaphone", "Lecteur MP3", "Lecteur MP4", "iPod"], "Radio réveil": ["Radio", "Radio CD", "Radio-réveil"]}, "mm": {"Informatique - Tablettes": ["Ordinateur portable", "Unité centrale", "Écran PC", "Réseau : CPL, routeur Wi-Fi", "Amplificateur Wi-Fi", "Scanner", "Tablette", "Téléphone fixe", "Webcam", "Calculatrice", "Disque dur", "E-book, liseuse", "Imprimante (hors 3D)", "Netbook", "Mini-PC", "Ordinateur de bureau"], "Console - Gaming": ["Écran PC gamer", "Ordinateur gamer", "Simulateur auto", "Volant de simulation", "Casque pour console", "Casque réalité virtuelle", "Console de jeux"], "Objets connectés": ["Assistant vocal", "Thermostat connecté", "Montre connectée"], "Communication": ["GPS", "Vlog", "Téléphone fixe"]}, "x": {"Objets connectés (maison)": ["Éclairage connecté", "Sonnette connectée", "Bracelet connecté", "Caméra de surveillance"], "Puériculture": ["Babyphone", "Mixeur cuiseur bébé"]}},UVN={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"Autres"},ef="all";
+var EL={"em": {"Gros électroménager": ["Cave à vin", "Cave à fromage", "Cave à cigares", "Congélateur", "Cuisinière", "Piano de cuisson", "Gazinière", "Four", "Sèche-linge", "Four à pizza", "Four micro-ondes (encastrable ou non)", "Hotte aspirante", "Lave-linge", "Lave-vaisselle", "Machine à café encastrable", "Plaque de cuisson", "Réfrigérateur, réfrigérateur US"], "Cuisine et cuisson": ["Appareil à fondue", "Appareil à hot dog", "Autocuiseur", "Balance de cuisine", "Barbecue (hors gaz)", "Batteur", "Blender, blender chauffant", "Bouilloire", "Cafetière", "Centrifugeuse", "Chocolatière", "Couteau électrique", "Crêpière", "Croque-monsieur", "Distributeur de boisson", "Machine sous-vide", "Mini four", "Mixeur", "Pierre à cuire", "Pierre à griller", "Plancha (hors gaz)", "Presse-agrumes", "Raclette", "Cuiseur vapeur, multicuiseur", "Expresso, expresso broyeur", "Extracteur de jus", "Friteuse", "Gaufrier", "Grille-pain", "Grille-viande", "Hachoir", "Machine à gâteau", "Machine à glaçons", "Machine à pain", "Machine à pâte", "Machine à pop-corn", "Machine à soda", "Réchaud", "Robot (pâtissier, multifonction)", "Sorbetière", "Tajine", "Tireuse à bière", "Théière", "Trancheuse", "Wok", "Yaourtière"], "Beauté - Santé": ["Aide à la respiration", "Aide au sommeil", "Appareil de massage du visage", "Brosse à dents électrique", "Brosse nettoyante visage", "Brosse soufflante-lissante", "Ceinture abdominale", "Électrostimulation", "Épilateur", "Fer à boucler", "Jet dentaire", "Lisseur", "Luminothérapie", "Manucure - pédicure", "Masque de relaxation", "Miroir", "Oxymètre", "Pèse-personne", "Rasoir", "Sèche-ongles", "Sèche-cheveux", "Simulateur d'aube", "Stimulateur circulatoire", "Tensiomètre", "Thermomètre", "Tondeuse électrique soin du corps"], "Maison - Entretien": ["Aspirateur domestique", "Balai vapeur", "Centrale vapeur", "Centre de repassage", "Chauffage soufflant (non combiné)", "Cheminée électrique", "Défroisseur", "Fer à repasser", "Machine à coudre", "Nettoyeur vapeur", "Nettoyeur vitre", "Robot laveur", "Station météo", "Surjeteuse"], "Traitement de l'air": ["Ventilateur", "Climatiseur mobile", "Humidificateur", "Purificateur d'air", "Déshumidificateur"]}, "is": {"Image": ["Téléviseurs", "Vidéoprojecteur", "Décodeur", "Disque dur multimédia, passerelle multimédia"], "Hi-Fi": ["Amplificateur hi-fi", "Chaîne hi-fi", "Enceintes hi-fi", "Platine vinyle", "Platine CD"], "Caméra - appareil photo": ["Appareil photo", "Caméra GoPro", "Caméra 360", "Objectif photo"], "Casque audio": ["Casque Bluetooth", "Casque réducteur de bruit", "Casque TV", "Écouteurs"], "Son": ["Barre de son", "Enceintes PC", "Jeux de lumière", "Enceinte de soirée", "Station d'accueil", "Table de mixage, contrôleur USB", "Home cinéma"], "Lecteurs DVD - Blu-ray": ["Lecteur DVD / Blu-ray", "Lecteur DVD", "Lecteur portable", "Lecteur enregistreur Blu-ray"], "Lecteurs audio": ["Dictaphone", "Lecteur MP3", "Lecteur MP4", "iPod"], "Radio réveil": ["Radio", "Radio CD", "Radio-réveil"]}, "mm": {"Informatique - Tablettes": ["Ordinateur portable", "Unité centrale", "Écran PC", "Réseau : CPL, routeur Wi-Fi", "Amplificateur Wi-Fi", "Scanner", "Tablette", "Téléphone fixe", "Webcam", "Calculatrice", "Disque dur", "E-book, liseuse", "Imprimante (hors 3D)", "Netbook", "Mini-PC", "Ordinateur de bureau"], "Console - Gaming": ["Écran PC gamer", "Ordinateur gamer", "Simulateur auto", "Volant de simulation", "Casque pour console", "Casque réalité virtuelle", "Console de jeux"], "Objets connectés": ["Assistant vocal", "Thermostat connecté", "Montre connectée"], "Communication": ["GPS", "Vlog", "Téléphone fixe"]}},UVN={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"Autres"},ef="all";
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function renderEl(){
   var q=norm($("#el-q").value.trim()),h="",tot=0;
-  ["em","is","mm","x"].forEach(function(u){if(ef!=="all"&&ef!==u)return;Object.keys(EL[u]).forEach(function(sec){
+  ["em","is","mm"].forEach(function(u){if(ef!=="all"&&ef!==u)return;Object.keys(EL[u]).forEach(function(sec){
     var it=EL[u][sec].filter(function(x){return !q||norm(x).indexOf(q)>=0||norm(sec).indexOf(q)>=0});if(!it.length)return;tot+=it.length;
     h+='<div class="el-sec">'+esc(sec)+' <span class="uvb '+u+'">'+UVN[u]+'</span> <small>'+it.length+'</small></div><div class="tags">'+it.map(function(x){var t=esc(x);if(q){var i=norm(x).indexOf(q);if(i>=0)t=esc(x.slice(0,i))+'<mark>'+esc(x.slice(i,i+q.length))+'</mark>'+esc(x.slice(i+q.length))}return '<span class="tag">'+t+'</span>'}).join("")+'</div>'})});
   $("#el-list").innerHTML=h||'<p class="lead" style="margin-top:12px">Pas trouvé dans la liste : demandez à votre conseiller.</p>';
 }
-function renderElF(){var c={all:0};["em","is","mm","x"].forEach(function(u){c[u]=Object.keys(EL[u]).reduce(function(a,k){return a+EL[u][k].length},0);c.all+=c[u]});
-  $("#el-f").innerHTML=[["all","Tous"],["em","Électroménager"],["is","Image & Son"],["mm","Multimédia"],["x","Autres catégories"]].map(function(f){return '<button type="button" class="chip" data-ef="'+f[0]+'" aria-pressed="'+(ef===f[0])+'">'+f[1]+' · '+c[f[0]]+'</button>'}).join("")}
+function renderElF(){var c={all:0};["em","is","mm"].forEach(function(u){c[u]=Object.keys(EL[u]).reduce(function(a,k){return a+EL[u][k].length},0);c.all+=c[u]});
+  $("#el-f").innerHTML=[["all","Tous"],["em","Électroménager"],["is","Image & Son"],["mm","Multimédia"]].map(function(f){return '<button type="button" class="chip" data-ef="'+f[0]+'" aria-pressed="'+(ef===f[0])+'">'+f[1]+' · '+c[f[0]]+'</button>'}).join("")}
 $("#el-f").addEventListener("click",function(e){var b=e.target.closest("[data-ef]");if(!b)return;ef=b.dataset.ef;renderElF();renderEl()});
 $("#el-q").addEventListener("input",renderEl);
 renderApps();renderUV();renderCalcChips();calc();cb();renderElF();renderEl();go(0);
