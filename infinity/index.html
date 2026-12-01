@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Infinity">
 <meta name="robots" content="noindex">
-<title>Le Club Infinity, en bref</title>
+<title>Boulanger Infinity</title>
 <style>
 :root{--bg:#fff8f1;--s1:#ffffff;--s2:#f6e9dc;--line:rgba(120,72,40,.14);--txt:#2b1d14;--mut:#7a6455;--acc:#e0573b;--acc2:#f4a259;--ok:#2f9e7a;--warn:#e9a23b;--r:22px;--sh:0 6px 24px rgba(120,72,40,.08)}
 *{box-sizing:border-box}
@@ -117,6 +117,12 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
 .eurin{position:relative;display:block}.eurin input{font:inherit;font-size:1.6rem;font-weight:800;padding:14px 44px 14px 16px;border-radius:16px;border:2px solid var(--acc);background:#fff;color:var(--txt);width:100%}
 .eurin i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:var(--mut);font-size:1.2rem}
 .eurin.sm{width:150px}.eurin.sm input{font-size:1.05rem;padding:8px 32px 8px 12px;border-width:1.5px;border-color:var(--line)}.eurin.sm i{right:12px;font-size:1rem}
+.frise{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:f}
+.frise li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px;position:relative}
+.frise li b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:.95rem;margin-bottom:4px}
+.frise li span{font-weight:700}.frise li small{color:var(--mut);font-size:.85rem}
+@media (max-width:760px){.frise{grid-template-columns:1fr 1fr}}
+.tline{margin:16px 0 0;color:var(--mut);font-size:1rem}.tline .on{color:var(--acc);font-weight:800}
 .yr{color:var(--mut);font-size:1rem;margin-top:4px}
 .tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line)}
 .tbl th,.tbl td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:1rem}
@@ -139,7 +145,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
 <body>
 <div class="app">
   <div class="top">
-    <div class="brand"><i>∞</i> Le Club Infinity</div>
+    <div class="brand"><i>∞</i> Boulanger Infinity</div>
     <div class="dots" id="dots" role="tablist" aria-label="Étapes"></div>
     <button class="fs" type="button" id="fs" aria-label="Plein écran" title="Plein écran">⤢</button>
   </div>
@@ -171,42 +177,36 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
       <div class="inner">
         <p class="kick">Et si une panne arrivait ?</p>
         <h2>Une réparation hors garantie, ça coûte combien ?</h2>
-        <p class="lead" style="margin-bottom:10px">Choisissez un appareil et sa valeur.</p>
+        <label class="fld" style="max-width:420px;margin:0 0 12px"><span class="lab"><span>L'appareil que vous achetez aujourd'hui</span></span><span class="eurin"><input type="text" id="pp-today" inputmode="decimal" autocomplete="off" placeholder="ex. 599"><i>€</i></span></label>
+        <p class="lead" style="margin:0 0 8px;font-size:1rem">Ou comparez avec un autre appareil :</p>
         <div class="chips" id="calc-apps"></div>
         <div class="lab"><span>Valeur de l'appareil</span><b id="val-t">500 €</b></div>
         <input class="rng" type="range" id="val" min="50" max="2500" step="10" value="500" aria-label="Valeur de l'appareil">
         <div class="cmp">
           <div class="card"><div class="lab"><span>Sans contrat : une réparation, en estimation</span><b id="rep-t">—</b></div><div class="bar"><i id="rep-b"></i></div></div>
-          <div class="card"><div class="lab"><span>Avec le Club Infinity : pièces, main-d'œuvre et déplacement</span><b style="color:var(--ok)">0 €</b></div><div class="bar ok"><i style="width:3%"></i></div><p style="margin-top:6px" id="eq-t"></p></div>
+          <div class="card"><div class="lab"><span>Avec Boulanger Infinity : pièces, main-d'œuvre et déplacement</span><b style="color:var(--ok)">0 €</b></div><div class="bar ok"><i style="width:3%"></i></div><p style="margin-top:6px" id="eq-t"></p></div>
         </div>
         <p class="note">Estimation indicative : une réparation hors garantie représente souvent 20 à 50 % du prix d'un appareil neuf. Le coût réel dépend de la panne.</p>
       </div>
     </section>
 
-    <section class="slide" aria-label="Comment ça marche">
-      <div class="inner">
-        <p class="kick">Le jour où ça tombe en panne</p>
-        <h2>Comment ça se passe</h2>
-        <div class="steps" style="margin-top:14px">
-          <div class="step"><b class="n">1</b><div><h3>Vous signalez la panne</h3><p>Par téléphone, 7 jours sur 7, ou depuis l'application.</p></div></div>
-          <div class="step"><b class="n">2</b><div><h3>On diagnostique</h3><p>Un technicien identifie la panne, sans frais.</p></div></div>
-          <div class="step"><b class="n">3</b><div><h3>On répare</h3><p>Pièces et main-d'œuvre prises en charge, et vous suivez la réparation.</p></div></div>
-          <div class="step"><b class="n">4</b><div><h3>Irréparable ?</h3><p>Vous recevez un bon d'achat pour le remplacer.</p></div></div>
-        </div>
-      </div>
-    </section>
 
     <section class="slide" aria-label="Ce qui est inclus">
       <div class="inner">
         <p class="kick">Tout est compris</p>
-        <h2>Ce que vous avez avec le Club Infinity</h2>
+        <h2>Ce que vous avez avec Boulanger Infinity</h2>
+        <ol class="frise" aria-label="Le jour d'une panne">
+          <li><b>1</b><span>Vous signalez la panne</span><small>7j/7, par téléphone ou dans l'appli</small></li>
+          <li><b>2</b><span>Diagnostic</span><small>sans frais</small></li>
+          <li><b>3</b><span>Réparation</span><small>pièces et main-d'œuvre prises en charge</small></li>
+          <li><b>4</b><span>Irréparable ?</span><small>un bon d'achat pour le remplacer</small></li>
+        </ol>
         <div class="grid g2" style="margin-top:14px">
           <div class="card"><div class="ic">🔧</div><h3>Réparations illimitées</h3><p>Diagnostic, déplacement, pièces et main-d'œuvre : rien à payer.</p></div>
-          <div class="card"><div class="ic">🎁</div><h3>Irréparable ?</h3><p>Un bon d'achat pour le remplacer.</p></div>
           <div class="card"><div class="ic">🚚</div><h3>Livraison offerte</h3><p>Sur tous vos achats, même en express.</p></div>
-          <div class="card"><div class="ic">💰</div><h3>2 % cagnottés</h3><p>À chaque achat, à réutiliser ensuite.</p></div>
-          <div class="card"><div class="ic">☎️</div><h3>Service client prioritaire</h3><p>Une ligne dédiée pour être pris en charge plus vite.</p></div>
-          <div class="card"><div class="ic">🏠</div><h3>Formule 3 univers</h3><p>Un expert passe chez vous une fois par an pour faire le bilan de vos appareils.</p></div>
+          <div class="card"><div class="ic">💰</div><h3>2 % cagnottés</h3><p>À chaque achat, plus 6 € à votre anniversaire.</p></div>
+          <div class="card"><div class="ic">☎️</div><h3>Service client prioritaire</h3><p>Pris en charge plus vite quand vous appelez.</p></div>
+          <div class="card"><div class="ic">🏠</div><h3>Avec 3 univers</h3><p>Un expert passe chez vous une fois par an faire le bilan de vos appareils.</p></div>
         </div>
       </div>
     </section>
@@ -218,7 +218,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
         <p class="lead" style="margin-bottom:14px">Chaque univers couvre <b style="color:var(--txt)">tous</b> vos appareils de cette catégorie.</p>
         <div class="grid g3" id="uvs"></div>
         <div class="price"><div><div class="amt" id="amt">11,99 €<small> /mois</small></div><div class="yr" id="amt-y"></div></div><div id="amt-x" class="extra"></div><div class="big" id="per-box" style="max-width:320px" hidden><small>Pour vos <span id="per-n"></span> appareils, soit environ</small><b id="per-app">—</b><small>par appareil et par mois</small></div></div>
-        <table class="tbl" aria-label="Tarifs"><thead><tr><th>Formule</th><th>Par mois</th><th>Par an</th></tr></thead><tbody id="tarifs"></tbody></table>
+        <p class="tline" id="tarifs"></p>
       </div>
     </section>
 
@@ -228,20 +228,15 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
         <h2>2 % de vos achats reviennent dans votre cagnotte</h2>
         <div class="cb2">
           <label class="fld"><span class="lab"><span>Votre achat aujourd'hui</span></span><span class="eurin"><input type="text" id="cb-today" inputmode="decimal" autocomplete="off" placeholder="ex. 599"><i>€</i></span><span class="gain" id="cb-today-r"></span></label>
-          <label class="fld"><span class="lab"><span>Autre déduction</span></span><span class="eurin"><input type="text" id="cb-vn" inputmode="decimal" autocomplete="off" placeholder="ex. 20"><i>€</i></span><span class="gain" id="cb-y-r"></span></label>
+          <label class="fld"><span class="lab"><span>Votre cagnotte actuelle</span></span><span class="eurin"><input type="text" id="cb-wal" inputmode="decimal" autocomplete="off" placeholder="0"><i>€</i></span><span class="gain" id="cb-wal-r"></span></label>
         </div>
-        <p class="gain" style="margin:10px 0 0">🎂 + 6,00 € dans votre cagnotte à chaque anniversaire</p>
-        <div class="wallet">
-          <div class="w-ic" aria-hidden="true">👛</div>
-          <label class="fld" style="margin:0;flex:1;min-width:200px"><span class="lab"><span>Votre cagnotte actuelle</span></span><span class="eurin sm2"><input type="text" id="cb-wal" inputmode="decimal" autocomplete="off" placeholder="0"><i>€</i></span></label>
-          <div class="w-res"><small>Votre cagnotte après l'achat du jour</small><b id="cb-wal-r">—</b><span id="cb-wal-x"></span></div>
-        </div>
+        <p class="gain" style="margin:6px 0 0">🎂 + 6,00 € dans votre cagnotte à chaque anniversaire</p>
         <div class="fin3" id="cb-final">
           <div class="f1"><small>Vous payez</small><b id="f-pay">—</b><span id="f-pay2"></span></div>
           <div class="fop" aria-hidden="true">−</div>
-          <div class="f1"><small>Vous récupérez</small><b id="f-back" style="color:var(--ok)">—</b><span id="f-back2">dans votre cagnotte (achat du jour et anniversaire)</span></div>
+          <div class="f1"><small>Vous récupérez</small><b id="f-back" style="color:var(--ok)">—</b><span id="f-back2"></span></div>
           <div class="fop" aria-hidden="true">=</div>
-          <div class="f1 hl"><small>Ce qu'il vous reste à payer</small><b id="f-net">—</b><span id="f-net2"></span></div>
+          <div class="f1 hl"><small>Votre première année</small><b id="f-net">—</b><span id="f-net2"></span></div>
         </div>
       </div>
     </section>
@@ -258,7 +253,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
           <li>Toutes les conditions et exclusions sont dans la <b>notice d'information</b> remise à l'adhésion.</li>
         </ul>
         <div class="card" style="margin-top:18px;text-align:center"><h3 style="font-size:1.4rem">Des questions ? Votre conseiller est là pour y répondre.</h3></div>
-        <p class="note">Contrat d'assurance collective de dommages n° 4033. Tarifs relevés sur le site de l'enseigne en novembre 2026 (1 univers confirmé en décembre 2026), sous réserve de modification : la grille en magasin fait foi.</p>
+        <p class="note">Contrat d'assurance collective de dommages n° 4033. La grille tarifaire en magasin fait foi.</p>
       </div>
     </section>
 
@@ -269,7 +264,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
         <input class="srch" type="search" id="el-q" placeholder="Chercher un appareil : friteuse, casque, console…" aria-label="Chercher un appareil" autocomplete="off">
         <div class="chips" id="el-f"></div>
         <div id="el-list"></div>
-        <p class="note">Liste des produits éligibles publiée par l'enseigne. Le rattachement exact de certaines catégories à un univers est à confirmer avec votre conseiller.</p>
+        <p class="note">Liste des produits éligibles publiée par l'enseigne.</p>
       </div>
     </section>
 
@@ -299,7 +294,7 @@ function go(i){if(i<0||i>=S.length)return;S.forEach(function(s,k){s.classList.to
   $("#pv").disabled=i===0;$("#nx").textContent=i===S.length-1?"Recommencer ↺":"Suivant →";$("#cnt").textContent=(i+1)+" / "+S.length;S[i].scrollTop=0}
 $("#dots").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
 $("#pv").addEventListener("click",function(){go(cur-1)});
-$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};$("#cb-today").value="";$("#cb-vn").value="";$("#cb-wal").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
+$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};$("#cb-today").value="";$("#pp-today").value="";$("#cb-wal").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
 document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
 var tx=null,ty=0;$("#stage").addEventListener("touchstart",function(e){if(e.target.closest("input"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("#stage").addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
@@ -322,7 +317,8 @@ function renderCount(){
   $("#n-app").textContent=n;
   if(!n){$("#n-uv").textContent="Touchez vos appareils";$("#per-box").hidden=true;return}
   var p=PR[nu]||PR[1];
-  $("#n-uv").textContent=nu===1?"1 seul univers suffit pour tous les couvrir":"Tous couverts avec "+nu+" univers";
+  var UN={em:"Électroménager",mm:"Multimédia",is:"Image & Son"},names=["em","mm","is"].filter(function(k){return need[k]}).map(function(k){return UN[k]}).join(" + ");
+  $("#n-uv").textContent=(nu===1?"1 univers suffit : ":nu+" univers : ")+names;
   var pp=PR[nUV()];$("#per-app").textContent=eur(pp/n);$("#per-n").textContent=n;$("#per-box").hidden=false;
 }
 $("#apps").addEventListener("click",function(e){var b=e.target.closest("[data-ap]");if(!b)return;var i=b.dataset.ap;sel[i]=!sel[i];b.setAttribute("aria-pressed",String(!!sel[i]));
@@ -331,28 +327,29 @@ $("#apps").addEventListener("click",function(e){var b=e.target.closest("[data-ap
 var CALC=[["Lave-linge",600],["Machine à café",600],["Aspirateur",450],["Réfrigérateur",900],["Télévision",900],["Ordinateur",900]],ci=0;
 function renderCalcChips(){$("#calc-apps").innerHTML=CALC.map(function(c,i){return '<button type="button" class="chip" data-c="'+i+'" aria-pressed="'+(i===ci)+'">'+c[0]+'</button>'}).join("")}
 $("#calc-apps").addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(!b)return;ci=+b.dataset.c;$("#val").value=CALC[ci][1];renderCalcChips();calc()});
-function calc(){var v=+$("#val").value,lo=v*.2,hi=v*.5,m=PR[1];
+function calc(ov){var v=typeof ov==="number"?ov:+$("#val").value,lo=v*.2,hi=v*.5,m=PR[1];
   $("#val-t").textContent=eur0(v);$("#rep-t").textContent=eur0(lo)+" à "+eur0(hi);
   $("#rep-b").style.width=Math.min(100,Math.max(8,hi/1250*100))+"%";
   var a=Math.max(1,Math.round(lo/m)),b=Math.max(a,Math.round(hi/m));
   $("#eq-t").textContent="Une seule réparation de ce type représente environ "+a+" à "+b+" mois d'abonnement (1 univers).";}
-$("#val").addEventListener("input",calc);
+$("#val").addEventListener("input",function(){calc()});
 
 /* tarifs annuels */
-function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(k){return '<tr'+(k===n?' class="sel"':'')+'><td>'+k+' univers'+(k===3?' + visite annuelle':'')+'</td><td>'+eur(PR[k])+'</td><td>'+eur(PR[k]*12)+'</td></tr>'}).join("");$("#amt-y").textContent="soit "+eur(PR[n]*12)+" par an"}
+function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(k){return '<span'+(k===n?' class="on"':'')+'>'+k+' univers '+eur(PR[k])+'</span>'}).join(" · ");$("#amt-y").textContent="soit "+eur(PR[n]*12)+" par an"}
 /* cagnotte */
 function num(id){return Math.max(0,parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."))||0)}
 function cbToday(){cb()}
-function cb(){var td=num("#cb-today"),v=num("#cb-vn"),w0=num("#cb-wal"),c=td*.02+v+6+w0,nu=nUV(),yr=PR[nu]*12,net=yr-c;
+function cb(){var td=num("#cb-today"),w0=num("#cb-wal"),c=td*.02+6+w0,nu=nUV(),yr=PR[nu]*12,net=yr-c;
   $("#cb-today-r").textContent=td>0?"+ "+eur(td*.02)+" dans votre cagnotte":"";
-  $("#cb-y-r").textContent=v>0?"− "+eur(v)+" déduits":"";
-  var w=num("#cb-wal"),wn=w+td*.02;$("#cb-wal-r").textContent=eur(wn);$("#cb-wal-x").textContent=td>0?eur(w)+" + "+eur(td*.02)+" gagnés aujourd'hui, puis + 6,00 € à votre anniversaire":"Saisissez l'achat du jour pour voir ce qu'il ajoute";
+  $("#cb-wal-r").textContent=w0>0||td>0?"Après aujourd'hui : "+eur(w0+td*.02):"";
   $("#f-pay").textContent=eur(yr);$("#f-pay2").textContent="par an, soit "+eur(PR[nu])+"/mois ("+nu+" univers)";
-  $("#f-back").textContent=eur(c);$("#f-back2").textContent="cagnotte"+(w0>0?" actuelle + gains":"")+" (achat du jour, anniversaire)"+(v>0?" et déduction":"");
-  $("#f-net").textContent=net>0?eur(net):"0 €";$("#f-net2").textContent=net>0?"sur l'année, déductions faites":"les déductions couvrent tout l'abonnement (+"+eur(-net)+")";}
-$("#cb-today").addEventListener("input",cb);$("#cb-wal").addEventListener("input",cb);$("#cb-vn").addEventListener("input",cb);
+  $("#f-back").textContent=eur(c);$("#f-back2").textContent="cagnotte"+(w0>0?" actuelle, ":" : ")+"achat du jour et anniversaire";
+  $("#f-net").textContent=net>0?eur(net):"0 €";$("#f-net2").textContent=net>0?"à payer la 1re année, cagnotte déduite":"la cagnotte couvre la 1re année (+"+eur(-net)+")";}
+$("#cb-today").addEventListener("input",function(){$("#pp-today").value=this.value;ppSync();cb()});$("#cb-wal").addEventListener("input",cb);
+function ppSync(){var v=num("#pp-today");if(v>0){$("#val").value=Math.min(2500,Math.max(50,Math.round(v)));ci=-1;renderCalcChips();calc(v)}}
+$("#pp-today").addEventListener("input",function(){$("#cb-today").value=this.value;ppSync();cb()});
 /* liste des produits éligibles */
-var EL={"em": {"Gros électroménager": ["Cave à vin", "Cave à fromage", "Cave à cigares", "Congélateur", "Cuisinière", "Piano de cuisson", "Gazinière", "Four", "Sèche-linge", "Four à pizza", "Four micro-ondes (encastrable ou non)", "Hotte aspirante", "Lave-linge", "Lave-vaisselle", "Machine à café encastrable", "Plaque de cuisson", "Réfrigérateur, réfrigérateur US"], "Cuisine et cuisson": ["Appareil à fondue", "Appareil à hot dog", "Autocuiseur", "Balance de cuisine", "Barbecue (hors gaz)", "Batteur", "Blender, blender chauffant", "Bouilloire", "Cafetière", "Centrifugeuse", "Chocolatière", "Couteau électrique", "Crêpière", "Croque-monsieur", "Distributeur de boisson", "Machine sous-vide", "Mini four", "Mixeur", "Pierre à cuire", "Pierre à griller", "Plancha (hors gaz)", "Presse-agrumes", "Raclette", "Cuiseur vapeur, multicuiseur", "Expresso, expresso broyeur", "Extracteur de jus", "Friteuse", "Gaufrier", "Grille-pain", "Grille-viande", "Hachoir", "Machine à gâteau", "Machine à glaçons", "Machine à pain", "Machine à pâte", "Machine à pop-corn", "Machine à soda", "Réchaud", "Robot (pâtissier, multifonction)", "Sorbetière", "Tajine", "Tireuse à bière", "Théière", "Trancheuse", "Wok", "Yaourtière"], "Beauté - Santé": ["Aide à la respiration", "Aide au sommeil", "Appareil de massage du visage", "Brosse à dents électrique", "Brosse nettoyante visage", "Brosse soufflante-lissante", "Ceinture abdominale", "Électrostimulation", "Épilateur", "Fer à boucler", "Jet dentaire", "Lisseur", "Luminothérapie", "Manucure - pédicure", "Masque de relaxation", "Miroir", "Oxymètre", "Pèse-personne", "Rasoir", "Sèche-ongles", "Sèche-cheveux", "Simulateur d'aube", "Stimulateur circulatoire", "Tensiomètre", "Thermomètre", "Tondeuse électrique soin du corps"], "Maison - Entretien": ["Aspirateur domestique", "Balai vapeur", "Centrale vapeur", "Centre de repassage", "Chauffage soufflant (non combiné)", "Cheminée électrique", "Défroisseur", "Fer à repasser", "Machine à coudre", "Nettoyeur vapeur", "Nettoyeur vitre", "Robot laveur", "Station météo", "Surjeteuse"], "Traitement de l'air": ["Ventilateur", "Climatiseur mobile", "Humidificateur", "Purificateur d'air", "Déshumidificateur"]}, "is": {"Image": ["Téléviseurs", "Vidéoprojecteur", "Décodeur", "Disque dur multimédia, passerelle multimédia"], "Hi-Fi": ["Amplificateur hi-fi", "Chaîne hi-fi", "Enceintes hi-fi", "Platine vinyle", "Platine CD"], "Caméra - appareil photo": ["Appareil photo", "Caméra GoPro", "Caméra 360", "Objectif photo"], "Casque audio": ["Casque Bluetooth", "Casque réducteur de bruit", "Casque TV", "Écouteurs"], "Son": ["Barre de son", "Enceintes PC", "Jeux de lumière", "Enceinte de soirée", "Station d'accueil", "Table de mixage, contrôleur USB", "Home cinéma"], "Lecteurs DVD - Blu-ray": ["Lecteur DVD / Blu-ray", "Lecteur DVD", "Lecteur portable", "Lecteur enregistreur Blu-ray"], "Lecteurs audio": ["Dictaphone", "Lecteur MP3", "Lecteur MP4", "iPod"], "Radio réveil": ["Radio", "Radio CD", "Radio-réveil"]}, "mm": {"Informatique - Tablettes": ["Ordinateur portable", "Unité centrale", "Écran PC", "Réseau : CPL, routeur Wi-Fi", "Amplificateur Wi-Fi", "Scanner", "Tablette", "Téléphone fixe", "Webcam", "Calculatrice", "Disque dur", "E-book, liseuse", "Imprimante (hors 3D)", "Netbook", "Mini-PC", "Ordinateur de bureau"], "Console - Gaming": ["Écran PC gamer", "Ordinateur gamer", "Simulateur auto", "Volant de simulation", "Casque pour console", "Casque réalité virtuelle", "Console de jeux"], "Objets connectés": ["Assistant vocal", "Thermostat connecté", "Montre connectée"], "Communication": ["GPS", "Vlog", "Téléphone fixe"]}, "x": {"Objets connectés (maison)": ["Éclairage connecté", "Sonnette connectée", "Bracelet connecté", "Caméra de surveillance"], "Puériculture": ["Babyphone", "Mixeur cuiseur bébé"]}},UVN={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"À confirmer"},ef="all";
+var EL={"em": {"Gros électroménager": ["Cave à vin", "Cave à fromage", "Cave à cigares", "Congélateur", "Cuisinière", "Piano de cuisson", "Gazinière", "Four", "Sèche-linge", "Four à pizza", "Four micro-ondes (encastrable ou non)", "Hotte aspirante", "Lave-linge", "Lave-vaisselle", "Machine à café encastrable", "Plaque de cuisson", "Réfrigérateur, réfrigérateur US"], "Cuisine et cuisson": ["Appareil à fondue", "Appareil à hot dog", "Autocuiseur", "Balance de cuisine", "Barbecue (hors gaz)", "Batteur", "Blender, blender chauffant", "Bouilloire", "Cafetière", "Centrifugeuse", "Chocolatière", "Couteau électrique", "Crêpière", "Croque-monsieur", "Distributeur de boisson", "Machine sous-vide", "Mini four", "Mixeur", "Pierre à cuire", "Pierre à griller", "Plancha (hors gaz)", "Presse-agrumes", "Raclette", "Cuiseur vapeur, multicuiseur", "Expresso, expresso broyeur", "Extracteur de jus", "Friteuse", "Gaufrier", "Grille-pain", "Grille-viande", "Hachoir", "Machine à gâteau", "Machine à glaçons", "Machine à pain", "Machine à pâte", "Machine à pop-corn", "Machine à soda", "Réchaud", "Robot (pâtissier, multifonction)", "Sorbetière", "Tajine", "Tireuse à bière", "Théière", "Trancheuse", "Wok", "Yaourtière"], "Beauté - Santé": ["Aide à la respiration", "Aide au sommeil", "Appareil de massage du visage", "Brosse à dents électrique", "Brosse nettoyante visage", "Brosse soufflante-lissante", "Ceinture abdominale", "Électrostimulation", "Épilateur", "Fer à boucler", "Jet dentaire", "Lisseur", "Luminothérapie", "Manucure - pédicure", "Masque de relaxation", "Miroir", "Oxymètre", "Pèse-personne", "Rasoir", "Sèche-ongles", "Sèche-cheveux", "Simulateur d'aube", "Stimulateur circulatoire", "Tensiomètre", "Thermomètre", "Tondeuse électrique soin du corps"], "Maison - Entretien": ["Aspirateur domestique", "Balai vapeur", "Centrale vapeur", "Centre de repassage", "Chauffage soufflant (non combiné)", "Cheminée électrique", "Défroisseur", "Fer à repasser", "Machine à coudre", "Nettoyeur vapeur", "Nettoyeur vitre", "Robot laveur", "Station météo", "Surjeteuse"], "Traitement de l'air": ["Ventilateur", "Climatiseur mobile", "Humidificateur", "Purificateur d'air", "Déshumidificateur"]}, "is": {"Image": ["Téléviseurs", "Vidéoprojecteur", "Décodeur", "Disque dur multimédia, passerelle multimédia"], "Hi-Fi": ["Amplificateur hi-fi", "Chaîne hi-fi", "Enceintes hi-fi", "Platine vinyle", "Platine CD"], "Caméra - appareil photo": ["Appareil photo", "Caméra GoPro", "Caméra 360", "Objectif photo"], "Casque audio": ["Casque Bluetooth", "Casque réducteur de bruit", "Casque TV", "Écouteurs"], "Son": ["Barre de son", "Enceintes PC", "Jeux de lumière", "Enceinte de soirée", "Station d'accueil", "Table de mixage, contrôleur USB", "Home cinéma"], "Lecteurs DVD - Blu-ray": ["Lecteur DVD / Blu-ray", "Lecteur DVD", "Lecteur portable", "Lecteur enregistreur Blu-ray"], "Lecteurs audio": ["Dictaphone", "Lecteur MP3", "Lecteur MP4", "iPod"], "Radio réveil": ["Radio", "Radio CD", "Radio-réveil"]}, "mm": {"Informatique - Tablettes": ["Ordinateur portable", "Unité centrale", "Écran PC", "Réseau : CPL, routeur Wi-Fi", "Amplificateur Wi-Fi", "Scanner", "Tablette", "Téléphone fixe", "Webcam", "Calculatrice", "Disque dur", "E-book, liseuse", "Imprimante (hors 3D)", "Netbook", "Mini-PC", "Ordinateur de bureau"], "Console - Gaming": ["Écran PC gamer", "Ordinateur gamer", "Simulateur auto", "Volant de simulation", "Casque pour console", "Casque réalité virtuelle", "Console de jeux"], "Objets connectés": ["Assistant vocal", "Thermostat connecté", "Montre connectée"], "Communication": ["GPS", "Vlog", "Téléphone fixe"]}, "x": {"Objets connectés (maison)": ["Éclairage connecté", "Sonnette connectée", "Bracelet connecté", "Caméra de surveillance"], "Puériculture": ["Babyphone", "Mixeur cuiseur bébé"]}},UVN={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"Autres"},ef="all";
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function renderEl(){
@@ -363,7 +360,7 @@ function renderEl(){
   $("#el-list").innerHTML=h||'<p class="lead" style="margin-top:12px">Pas trouvé dans la liste : demandez à votre conseiller.</p>';
 }
 function renderElF(){var c={all:0};["em","is","mm","x"].forEach(function(u){c[u]=Object.keys(EL[u]).reduce(function(a,k){return a+EL[u][k].length},0);c.all+=c[u]});
-  $("#el-f").innerHTML=[["all","Tous"],["em","Électroménager"],["is","Image & Son"],["mm","Multimédia"],["x","À confirmer"]].map(function(f){return '<button type="button" class="chip" data-ef="'+f[0]+'" aria-pressed="'+(ef===f[0])+'">'+f[1]+' · '+c[f[0]]+'</button>'}).join("")}
+  $("#el-f").innerHTML=[["all","Tous"],["em","Électroménager"],["is","Image & Son"],["mm","Multimédia"],["x","Autres catégories"]].map(function(f){return '<button type="button" class="chip" data-ef="'+f[0]+'" aria-pressed="'+(ef===f[0])+'">'+f[1]+' · '+c[f[0]]+'</button>'}).join("")}
 $("#el-f").addEventListener("click",function(e){var b=e.target.closest("[data-ef]");if(!b)return;ef=b.dataset.ef;renderElF();renderEl()});
 $("#el-q").addEventListener("input",renderEl);
 renderApps();renderUV();renderCalcChips();calc();cb();renderElF();renderEl();go(0);
