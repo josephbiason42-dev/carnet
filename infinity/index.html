@@ -22,10 +22,10 @@ button{font:inherit;color:inherit}
 .dots button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:50%;background:rgba(120,72,40,.2);transition:.25s}
 .dots button[aria-current=true]{width:26px;border-radius:9px;background:var(--acc)}
 .stage{flex:1;position:relative;overflow:hidden}
-.slide{position:absolute;inset:0;padding:18px 24px 12px;overflow-y:auto;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s,transform .35s;display:flex;flex-direction:column}
+.slide{position:absolute;inset:0;padding:18px 24px 12px;overflow-y:auto;overflow-x:hidden;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s,transform .35s;display:flex;flex-direction:column}
 .slide.on{opacity:1;transform:none;pointer-events:auto}
 .slide.prev{transform:translateX(-40px)}
-.inner{max-width:980px;width:100%;margin:auto}
+.inner{max-width:980px;width:100%;margin:auto;min-width:0}
 .kick{color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin:0 0 8px}
 h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
 h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em}
@@ -124,6 +124,17 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
 .frise li span{font-weight:700}.frise li small{color:var(--mut);font-size:.85rem}
 @media (max-width:760px){.frise{grid-template-columns:1fr 1fr}}
 .tline{margin:16px 0 0;color:var(--mut);font-size:1rem}.tline .on{color:var(--acc);font-weight:800}
+.uvh{margin:14px 0 6px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:8px;align-items:start}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.cat.open{grid-column:1/-1}
+.cat-h{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700}
+.cat-h:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.cat-ic{font-size:1.5rem}.cat-n{flex:1}
+.cat-c{background:var(--acc);color:#fff;border-radius:999px;font-size:.8rem;padding:2px 9px}
+.cat-ch{color:var(--mut);font-size:1.3rem;transition:transform .2s}.cat.open .cat-ch{transform:rotate(90deg)}
+.cat-b{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
+.apc[aria-pressed=true]::before{content:"✓ "}
 .yr{color:var(--mut);font-size:1rem;margin-top:4px}
 .tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line)}
 .tbl th,.tbl td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:1rem}
@@ -165,8 +176,9 @@ h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-
       <div class="inner">
         <p class="kick">Faisons le compte ensemble</p>
         <h2>Lesquels avez-vous à la maison ?</h2>
-        <p class="lead" style="margin-bottom:12px">Touchez les appareils que vous possédez.</p>
-        <div class="apps" id="apps"></div>
+        <p class="lead" style="margin-bottom:10px">Ouvrez une catégorie et touchez les appareils que vous possédez.</p>
+        <input class="srch" type="search" id="ap-q" placeholder="Chercher un appareil…" aria-label="Chercher un appareil" autocomplete="off">
+        <div id="apps"></div>
         <div class="res">
           <div class="big"><small>Appareils couverts</small><b id="n-app">0</b><small id="n-uv">Touchez vos appareils</small></div>
           
@@ -282,7 +294,6 @@ var PR={1:11.99,2:16.99,3:21.99};
 var UV=[{k:"em",ic:"🍳",n:"Électroménager",d:"Gros et petit : lave-linge, frigo, four, machine à café, aspirateur, fer, sèche-cheveux…"},
         {k:"mm",ic:"💻",n:"Multimédia",d:"Ordinateur portable, tablette… Norton 360 Deluxe inclus."},
         {k:"is",ic:"📺",n:"Image & Son",d:"TV, barre de son, home cinéma…"}];
-var APPS=[["Lave-linge","🧺","em"],["Réfrigérateur","🧊","em"],["Lave-vaisselle","🍽️","em"],["Four / micro-ondes","🔥","em"],["Plaque de cuisson","♨️","em"],["Machine à café","☕","em"],["Aspirateur","🧹","em"],["Robot de cuisine","🥣","em"],["Air fryer","🍟","em"],["Bouilloire / grille-pain","🍞","em"],["Fer / centrale vapeur","👕","em"],["Sèche-cheveux / lisseur","💇","em"],["Rasoir / brosse à dents","🪥","em"],["Ventilateur / chauffage","🌀","em"],["Ordinateur portable","💻","mm"],["Tablette","📱","mm"],["Télévision","📺","is"],["Barre de son","🔊","is"]];
 var sel={},uvs={em:true};
 var eur=function(v){return v.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"};
 var eur0=function(v){return Math.round(v).toLocaleString("fr-FR")+" €"};
@@ -293,10 +304,11 @@ function go(i){if(i<0||i>=S.length)return;S.forEach(function(s,k){s.classList.to
   $("#pv").disabled=i===0;$("#nx").textContent=i===S.length-1?"Recommencer ↺":"Suivant →";$("#cnt").textContent=(i+1)+" / "+S.length;S[i].scrollTop=0}
 $("#dots").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
 $("#pv").addEventListener("click",function(){go(cur-1)});
-$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};ci=-1;$("#cb-today").value="";$("#pp-today").value="";$("#cb-wal").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
+$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};openCat={};$("#ap-q").value="";uvs={em:true};ci=-1;$("#cb-today").value="";$("#pp-today").value="";$("#cb-wal").value="";cb();$("#el-q").value="";ef="all";renderApps();renderUV();go(0)}else go(cur+1)});
 document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
 var tx=null,ty=0;$("#stage").addEventListener("touchstart",function(e){if(e.target.closest("input"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("#stage").addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
+$("#stage").addEventListener("scroll",function(){if(this.scrollLeft)this.scrollLeft=0;if(this.scrollTop)this.scrollTop=0});
 $("#fs").addEventListener("click",function(){var d=document.documentElement;try{if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen()}catch(e){}});
 /* univers */
 function nUV(){return Object.keys(uvs).filter(function(k){return uvs[k]}).length||1}
@@ -308,20 +320,41 @@ function renderUV(){
 }
 $("#uvs").addEventListener("click",function(e){var b=e.target.closest("[data-uv]");if(!b)return;var k=b.dataset.uv;uvs[k]=!uvs[k];if(!nUV()||!Object.keys(uvs).some(function(x){return uvs[x]}))uvs[k]=true;renderUV()});
 /* appareils */
-function renderApps(){$("#apps").innerHTML=APPS.map(function(a,i){return '<button type="button" class="ap" data-ap="'+i+'" aria-pressed="'+!!sel[i]+'"><span aria-hidden="true">'+a[1]+'</span>'+a[0]+'</button>'}).join("");renderCount()}
+var CATIC={"Gros électroménager":"🧺","Cuisine et cuisson":"🍳","Beauté - Santé":"💇","Maison - Entretien":"🧹","Traitement de l'air":"🌀","Image":"📺","Hi-Fi":"🎵","Caméra - appareil photo":"📷","Casque audio":"🎧","Son":"🔊","Lecteurs DVD - Blu-ray":"💿","Lecteurs audio":"🎙️","Radio réveil":"⏰","Informatique - Tablettes":"💻","Console - Gaming":"🎮","Objets connectés":"⌚","Communication":"📡","Objets connectés (maison)":"💡","Puériculture":"🍼"};
+var UVL={em:"Électroménager",is:"Image & Son",mm:"Multimédia",x:"Autres"},openCat={};
+function apKey(u,sec,x){return u+"|"+sec+"|"+x}
+function renderApps(){
+  var q=norm(($("#ap-q")||{value:""}).value.trim()),h="";
+  ["em","is","mm","x"].forEach(function(u){
+    var secs=Object.keys(EL[u]),blk="";
+    secs.forEach(function(sec){
+      var it=EL[u][sec].filter(function(x){return !q||norm(x).indexOf(q)>=0||norm(sec).indexOf(q)>=0});if(!it.length)return;
+      var k=u+"|"+sec,ns=EL[u][sec].filter(function(x){return sel[apKey(u,sec,x)]}).length,op=q||openCat[k];
+      blk+='<div class="cat'+(op?" open":"")+'"><button type="button" class="cat-h" data-cat="'+esc(k)+'" aria-expanded="'+!!op+'"><span class="cat-ic" aria-hidden="true">'+(CATIC[sec]||"🔌")+'</span><span class="cat-n">'+esc(sec)+'</span>'+(ns?'<span class="cat-c">'+ns+'</span>':'')+'<span class="cat-ch" aria-hidden="true">›</span></button>'+
+        (op?'<div class="cat-b">'+it.map(function(x){var kk=apKey(u,sec,x);return '<button type="button" class="chip apc" data-ap="'+esc(kk)+'" aria-pressed="'+!!sel[kk]+'">'+esc(x)+'</button>'}).join("")+'</div>':'')+'</div>';
+    });
+    if(blk)h+='<div class="uvh"><span class="uvb '+u+'">'+UVL[u]+'</span></div><div class="cats">'+blk+'</div>';
+  });
+  $("#apps").innerHTML=h||'<p class="lead">Aucun appareil trouvé.</p>';renderCount();
+}
+function selNeed(){var need={};Object.keys(sel).forEach(function(k){if(sel[k]){var u=k.split("|")[0];if(u!=="x")need[u]=true}});return need}
 function renderCount(){
-  var ks=Object.keys(sel).filter(function(i){return sel[i]}),n=ks.length,need={};
-  ks.forEach(function(i){need[APPS[i][2]]=true});
-  var nu=Object.keys(need).length;
+  var n=Object.keys(sel).filter(function(k){return sel[k]}).length,need=selNeed(),nu=Object.keys(need).length;
   $("#n-app").textContent=n;
   if(!n){$("#n-uv").textContent="Touchez vos appareils";$("#per-box").hidden=true;return}
-  var p=PR[nu]||PR[1];
   var UN={em:"Électroménager",mm:"Multimédia",is:"Image & Son"},names=["em","mm","is"].filter(function(k){return need[k]}).map(function(k){return UN[k]}).join(" + ");
-  $("#n-uv").textContent=(nu===1?"1 univers suffit : ":nu+" univers : ")+names;
+  $("#n-uv").textContent=nu?(nu===1?"1 univers suffit : ":nu+" univers : ")+names:"Univers à préciser avec votre conseiller";
   var pp=PR[nUV()];$("#per-app").textContent=eur(pp/n);$("#per-n").textContent=n;$("#per-box").hidden=false;
 }
-$("#apps").addEventListener("click",function(e){var b=e.target.closest("[data-ap]");if(!b)return;var i=b.dataset.ap;sel[i]=!sel[i];b.setAttribute("aria-pressed",String(!!sel[i]));
-  var need={};Object.keys(sel).forEach(function(k){if(sel[k])need[APPS[k][2]]=true});if(Object.keys(need).length){uvs={};Object.keys(need).forEach(function(k){uvs[k]=true});renderUV()}renderCount()});
+$("#apps").addEventListener("click",function(e){
+  var h=e.target.closest("[data-cat]");if(h){var k=h.dataset.cat;openCat[k]=!openCat[k];renderApps();return}
+  var b=e.target.closest("[data-ap]");if(!b)return;var kk=b.dataset.ap;sel[kk]=!sel[kk];b.setAttribute("aria-pressed",String(!!sel[kk]));
+  var need=selNeed();if(Object.keys(need).length){uvs={};Object.keys(need).forEach(function(k){uvs[k]=true});renderUV()}
+  var c=b.closest(".cat"),hd=c&&c.querySelector(".cat-h"),k2=hd&&hd.dataset.cat;
+  if(hd){var p=k2.split("|"),ns=EL[p[0]][p.slice(1).join("|")].filter(function(x){return sel[apKey(p[0],p.slice(1).join("|"),x)]}).length,cc=hd.querySelector(".cat-c");
+    if(ns){if(!cc){cc=document.createElement("span");cc.className="cat-c";hd.insertBefore(cc,hd.querySelector(".cat-ch"))}cc.textContent=ns}else if(cc)cc.remove()}
+  renderCount()});
+$("#ap-q").addEventListener("input",renderApps);
 /* calculateur */
 var CALC=[["Lave-linge",600],["Machine à café",600],["Aspirateur",450],["Réfrigérateur",900],["Télévision",900],["Ordinateur",900]],ci=-1;
 function renderCalcChips(){$("#calc-apps").innerHTML=CALC.map(function(c,i){return '<button type="button" class="chip" data-c="'+i+'" aria-pressed="'+(i===ci)+'">'+c[0]+' · '+eur0(c[1])+'</button>'}).join("")}
