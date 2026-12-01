@@ -4733,7 +4733,7 @@ function jStats(){
     if(JOPEN.indexOf(j.status)>=0)s.open++;
     if(jDue(j))s.due++;
     if(j.status==="Entretien")s.itv++;
-    if(j.date&&j.date.slice(0,7)===m&&j.status!=="A postuler")s.month++;
+    if(j.date&&j.date>=addDays(t,-30)&&j.status!=="A postuler")s.month++;
   });
   return s;
 }
@@ -4755,7 +4755,7 @@ function renderJobs(){
     '<div class="tile"><small>En cours</small><b>'+s.open+'</b></div>'+
     '<div class="tile'+(s.due?" main":"")+'"><small>À relancer</small><b class="'+(s.due?"warn":"")+'">'+s.due+'</b></div>'+
     '<div class="tile"><small>Entretiens</small><b class="good">'+s.itv+'</b></div>'+
-    '<div class="tile"><small>Envoyées ce mois-ci</small><b>'+s.month+'</b></div>';
+    '<div class="tile"><small>Envoyées sur 30 jours</small><b>'+s.month+'</b></div>';
   // à relancer
   var due=state.jobs.filter(jDue).sort(function(a,b){return jRelDate(a)<jRelDate(b)?-1:1});
   var h='<div class="phead"><h3>À relancer'+(due.length?" ("+due.length+")":"")+'</h3></div>';
