@@ -1029,6 +1029,7 @@ button.pg-trip.rt:focus-visible{outline:2px solid #9cbcff}
 .c1-tips summary{cursor:pointer;font-weight:600;font-size:.9rem}.c1-tips ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.88rem;display:flex;flex-direction:column;gap:4px}
 .c1-quote{font-style:italic;margin-top:6px}
 .sh-simple{cursor:pointer;-webkit-tap-highlight-color:transparent}.sh-simple .sh-n b{font-size:1rem}.sh-simple.done .sh-n b{text-decoration:line-through;opacity:.55}
+.jchk{flex-direction:row!important;align-items:center;gap:10px;font-weight:600}.jchk input{width:20px;height:20px;accent-color:var(--accent)}
 </style>
 </head>
 <body data-tab="home">
@@ -1337,6 +1338,7 @@ button.pg-trip.rt:focus-visible{outline:2px solid #9cbcff}
       <label class="ghost" for="j-file" style="display:inline-flex;cursor:pointer;color:var(--ink)">Choisir le fichier…</label>
     </div>
     <input type="file" id="j-file" accept=".json,application/json" hidden>
+    <div class="seg" id="j-kind" role="tablist" aria-label="Type de candidature" style="margin:0 0 12px"><button type="button" role="tab" data-kind="offre" aria-pressed="true">Offres</button><button type="button" role="tab" data-kind="spont" aria-pressed="false">Spontanées</button></div>
     <div class="tiles jtiles" id="j-stats"></div>
     <div class="panel" id="j-due"></div>
     <div class="panel">
@@ -1577,6 +1579,7 @@ button.pg-trip.rt:focus-visible{outline:2px solid #9cbcff}
           <label for="jn-date">Envoyée le<input id="jn-date" type="date"></label>
           <label for="jn-contract">Contrat<select id="jn-contract"><option>CDI</option><option>CDD</option><option>Alternance</option><option>Stage</option><option>Freelance</option><option>Intérim</option></select></label>
           <label for="jn-sector">Secteur<select id="jn-sector"><option>Marketing</option><option>Vente</option><option>Autres</option></select></label>
+          <label class="wide jchk"><input type="checkbox" id="jn-spont"> Candidature spontanée (sans offre publiée)</label>
           <label for="jn-status" class="wide">Statut<select id="jn-status"><option>Candidature envoyée</option><option>A postuler</option><option>Entretien</option></select></label>
         </div>
         <button class="primary" type="submit">Ajouter la candidature</button>
@@ -4720,7 +4723,9 @@ $("#ib-clear").addEventListener("click",function(){state.inbox=state.inbox.filte
 var JST=["A postuler","Candidature envoyée","Relancé","A relancer","Entretien","Offre","Refusé"];
 var JCLS={"A postuler":"st-a","Candidature envoyée":"st-e","Relancé":"st-rl","A relancer":"st-ar","Entretien":"st-i","Offre":"st-o","Refusé":"st-r"};
 var JOPEN=["A postuler","Candidature envoyée","Relancé","A relancer","Entretien"];
-var jui={filter:"open",q:"",open:null,limit:60};
+var jui={filter:"open",q:"",open:null,limit:60,kind:"offre"};
+function jK(j){return jui.kind==="spont"?!!j.spont:!j.spont}
+function jList(){return state.jobs.filter(jK)}
 function jRelDate(j){return j.relance||(j.date?addDays(j.date,7):"")}
 function jDue(j){
   if(j.status==="A relancer")return true;
@@ -4728,8 +4733,8 @@ function jDue(j){
   var r=jRelDate(j);return !!r&&r<=today();
 }
 function jStats(){
-  var t=today(),m=t.slice(0,7),s={open:0,due:0,itv:0,month:0,total:state.jobs.length};
-  state.jobs.forEach(function(j){
+  var t=today(),m=t.slice(0,7),L=jList(),s={open:0,due:0,itv:0,month:0,total:L.length};
+  L.forEach(function(j){
     if(JOPEN.indexOf(j.status)>=0)s.open++;
     if(jDue(j))s.due++;
     if(j.status==="Entretien")s.itv++;
@@ -4750,6 +4755,9 @@ function jShortPlace(p){
 function jPill(s){return '<span class="jpill '+(JCLS[s]||"")+'">'+esc(s)+'</span>'}
 function renderJobs(){
   if(!$("#v-job"))return;
+  var mig=false;state.jobs.forEach(function(j){if(j.spont==null&&/spontan/i.test((j.role||"")+" "+(j.notes||""))){j.spont=true;mig=true}});if(mig)persist("jobs");
+  var ns=state.jobs.filter(function(j){return j.spont}).length;
+  [].forEach.call(document.querySelectorAll("#j-kind button"),function(b){var k=b.dataset.kind;b.setAttribute("aria-pressed",String(jui.kind===k));b.textContent=(k==="spont"?"Spontanées":"Offres")+" · "+(k==="spont"?ns:state.jobs.length-ns)});
   var s=jStats();
   $("#j-stats").innerHTML=
     '<div class="tile"><small>En cours</small><b>'+s.open+'</b></div>'+
@@ -4757,7 +4765,7 @@ function renderJobs(){
     '<div class="tile"><small>Entretiens</small><b class="good">'+s.itv+'</b></div>'+
     '<div class="tile"><small>Envoyées sur 30 jours</small><b>'+s.month+'</b></div>';
   // à relancer
-  var due=state.jobs.filter(jDue).sort(function(a,b){return jRelDate(a)<jRelDate(b)?-1:1});
+  var due=jList().filter(jDue).sort(function(a,b){return jRelDate(a)<jRelDate(b)?-1:1});
   var h='<div class="phead"><h3>À relancer'+(due.length?" ("+due.length+")":"")+'</h3></div>';
   if(!due.length)h+='<p class="note">Rien à relancer pour l\'instant. Une candidature arrive ici 7 jours après l\'envoi.</p>';
   else due.slice(0,12).forEach(function(j){
@@ -4773,6 +4781,7 @@ function renderJobs(){
   $("#j-filters").innerHTML=Object.keys(F).map(function(k){return '<button type="button" class="chip'+(jui.filter===k?" on":"")+'" data-f="'+k+'">'+F[k]+'</button>'}).join("");
   var q=jui.q.trim().toLowerCase();
   var list=state.jobs.filter(function(j){
+    if(!jK(j))return false;
     if(jui.filter==="open"&&JOPEN.indexOf(j.status)<0)return false;
     if(jui.filter==="sent"&&j.status!=="Candidature envoyée")return false;
     if(jui.filter==="due"&&!jDue(j))return false;
@@ -4799,6 +4808,7 @@ function renderJobs(){
         '<label for="je-place">Lieu<input id="je-place" data-k="place" value="'+esc(j.place)+'"></label>'+
         '<label for="je-url" class="wide">Lien de l\'offre<input id="je-url" data-k="url" value="'+esc(j.url)+'" placeholder="https://…"></label>'+
         '<label for="je-mail" class="wide">Contact / mail de relance<input id="je-mail" data-k="mail" value="'+esc(j.mail)+'"></label>'+
+        '<label class="wide jchk"><input type="checkbox" data-k="spont"'+(j.spont?" checked":"")+'> Candidature spontanée</label>'+
         '<label for="je-notes" class="wide">Notes<textarea id="je-notes" data-k="notes" placeholder="Nom du recruteur, questions d\'entretien, ressenti…">'+esc(j.notes||"")+'</textarea></label>'+
         '</div><div class="btnrow" style="margin-top:10px">'+(j.url?'<a class="ghost sm" href="'+esc(j.url)+'" target="_blank" rel="noopener" style="text-decoration:none">Voir l\'offre ↗</a>':'')+
         '<button class="ghost sm" type="button" data-act="del" data-id="'+esc(j.id)+'">Supprimer</button></div></div>';
@@ -4809,6 +4819,7 @@ function renderJobs(){
   $("#j-list").innerHTML=html||'<p class="empty">Aucune candidature ici.</p>';
   $("#j-import-hint").hidden=state.jobs.length>0;
 }
+$("#j-kind").addEventListener("click",function(e){var b=e.target.closest("[data-kind]");if(!b)return;jui.kind=b.dataset.kind;jui.open=null;jui.limit=60;renderJobs()});
 $("#j-filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;jui.filter=b.dataset.f;jui.limit=60;jui.open=null;renderJobs()});
 var jqT=null;$("#j-q").addEventListener("input",function(){clearTimeout(jqT);var v=this.value;jqT=setTimeout(function(){jui.q=v;jui.limit=60;renderJobs()},200)});
 function jAct(e){
@@ -4830,6 +4841,7 @@ var jeT=null;
 $("#j-list").addEventListener("change",function(e){
   var el=e.target,box=el.closest(".jedit");if(!box||!el.dataset.k)return;
   var j=jFind(box.dataset.id);if(!j)return;
+  if(el.type==="checkbox"){j[el.dataset.k]=el.checked;persist("jobs");renderHome();renderJobs();toast(el.checked?"Rangée dans les spontanées":"Rangée dans les offres");return}
   j[el.dataset.k]=el.value.trim();
   if(el.dataset.k==="status"){j.statusAt=today();renderJobs()}
   persist("jobs");renderHome();
@@ -4837,8 +4849,10 @@ $("#j-list").addEventListener("change",function(e){
 });
 // ajout (fenêtre)
 var jnDlg=$("#jn-dialog");
-function jnOpen(){$("#jn-date").value=today();if(jnDlg.showModal)jnDlg.showModal();else jnDlg.setAttribute("open","");setTimeout(function(){$("#jn-co").focus()},30)}
+function jnOpen(){$("#jn-date").value=today();$("#jn-spont").checked=jui.kind==="spont";jnSp();if(jnDlg.showModal)jnDlg.showModal();else jnDlg.setAttribute("open","");setTimeout(function(){$("#jn-co").focus()},30)}
 function jnClose(){if(jnDlg.close)jnDlg.close();else jnDlg.removeAttribute("open")}
+function jnSp(){var sp=$("#jn-spont").checked;$("#jn-url").closest("label").hidden=sp;$("#jn-title").textContent=sp?"Nouvelle candidature spontanée":"Nouvelle candidature";$("#jn-role").placeholder=sp?"Poste visé (ex. Chargé de marketing)":"Chef de produit junior"}
+$("#jn-spont").addEventListener("change",jnSp);
 $("#jn-open").addEventListener("click",jnOpen);
 $("#jn-close").addEventListener("click",jnClose);
 jnDlg.addEventListener("click",function(e){if(e.target!==jnDlg)return;var r=jnDlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)jnClose()});
@@ -4848,7 +4862,7 @@ $("#jn-form").addEventListener("submit",function(e){
   var co=$("#jn-co").value.trim();if(!co){flash("#jn-co");return}
   var role=$("#jn-role").value.trim();if(!role){flash("#jn-role");return}
   var d=$("#jn-date").value||today(),st=$("#jn-status").value;
-  var j={id:newId(),co:co,role:role,status:st,contract:[$("#jn-contract").value],sector:$("#jn-sector").value,date:d,relance:st==="Candidature envoyée"?addDays(d,7):"",url:$("#jn-url").value.trim(),place:$("#jn-place").value.trim(),mail:"",notes:""};
+  var j={id:newId(),co:co,role:role,status:st,contract:[$("#jn-contract").value],sector:$("#jn-sector").value,date:d,relance:st==="Candidature envoyée"?addDays(d,7):"",url:$("#jn-url").value.trim(),place:$("#jn-place").value.trim(),mail:"",notes:""};if($("#jn-spont").checked){j.spont=true;j.url=""}
   state.jobs.push(j);jSave();jnClose();
   ["#jn-co","#jn-role","#jn-url","#jn-place"].forEach(function(s){$(s).value=""});
   toast(co+" ajoutée"+(j.relance?" · relance prévue le "+parseYmd(j.relance).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):""));
