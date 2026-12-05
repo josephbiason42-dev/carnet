@@ -288,8 +288,9 @@ var S=[].slice.call(document.querySelectorAll(".slide")),cur=0;
 var PR={1:11.99,2:16.99,3:21.99};
 /* offre mensualités réduites (pct:0 = désactivée) */
 var PROMO={pct:0,n:6};
-/* offre de bienvenue : montant cagnotté à l'adhésion (0 = désactivée) */
-var WELCOME=50;
+/* offre nouveaux adhérents : € cagnottés selon le nombre d'univers, jusqu'à la date de fin incluse */
+var WEL={1:50,2:70,3:90},WEL_FIN="2026-12-13";
+function wel(){var d=new Date(),t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return t<=WEL_FIN?(WEL[nUV()]||0):0}
 function pm(n){return Math.round(PR[n]*(1-PROMO.pct)*100+1e-6)/100}
 function y1(n){return PROMO.n*pm(n)+(12-PROMO.n)*PR[n]}
 var ON=function(){return PROMO.pct>0};
@@ -379,17 +380,17 @@ function calc(){var L=calcList(),tv=num("#pp-today"),v=ci>=0&&L[ci]?L[ci][1]:tv,
   $("#eq-t").textContent="Une seule réparation représente environ "+a+" à "+b+" mois d'abonnement.";}
 
 /* tarifs annuels */
-function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(k){return '<span'+(k===n?' class="on"':'')+'>'+k+' univers '+eur(PR[k])+'</span>'}).join(" · ");$("#amt-y").innerHTML="soit <b style=\"color:var(--acc)\">"+eur(y1(n)/365)+" par jour</b> · "+eur(y1(n))+" la 1re année"+(ON()?' <span style="opacity:.7">(au lieu de '+eur(PR[n]*12)+')</span>':"")+(WELCOME>0?'<br>🎁 <b style="color:var(--acc)">+ '+eur(WELCOME)+' cagnottés</b> dès l\'adhésion':"")}
+function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(k){return '<span'+(k===n?' class="on"':'')+'>'+k+' univers '+eur(PR[k])+'</span>'}).join(" · ");$("#amt-y").innerHTML="soit <b style=\"color:var(--acc)\">"+eur(y1(n)/365)+" par jour</b> · "+eur(y1(n))+" la 1re année"+(ON()?' <span style="opacity:.7">(au lieu de '+eur(PR[n]*12)+')</span>':"")+(wel()>0?'<br>🎁 <b style="color:var(--acc)">+ '+eur(wel())+' cagnottés</b> pour l\'adhésion à '+n+' univers <span style="opacity:.7">(offre jusqu\'au 13/12, créditée au 31e jour)</span>':"")}
 /* cagnotte */
 function num(id){return Math.max(0,parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."))||0)}
 function cbToday(){cb()}
-function cb(){var td=num("#cb-today"),w0=num("#cb-wal"),c=td*.02+6+w0+WELCOME,nu=nUV(),yr=y1(nu),net=yr-c;
-  $("#cb-wel").textContent=WELCOME>0?"🎁 + "+eur(WELCOME)+" cagnottés dès l'adhésion":"";$("#cb-today-r").textContent=td>0?"+ "+eur(td*.02)+" dans votre cagnotte":"";
+function cb(){var td=num("#cb-today"),w0=num("#cb-wal"),c=td*.02+6+w0+wel(),nu=nUV(),yr=y1(nu),net=yr-c;
+  $("#cb-wel").textContent=wel()>0?"🎁 + "+eur(wel())+" cagnottés pour l'adhésion à "+nu+" univers (crédités au 31e jour, valables jusqu'au 31/12/2027)":"";$("#cb-today-r").textContent=td>0?"+ "+eur(td*.02)+" dans votre cagnotte":"";
   $("#cb-wal-r").textContent=w0>0||td>0?"Après aujourd'hui : "+eur(w0+td*.02):"";
   $("#f-pay").textContent=eur(yr);$("#f-pay2").textContent=ON()?"la 1re année : "+PROMO.n+" mois à "+eur(pm(nu))+" puis "+(12-PROMO.n)+" mois à "+eur(PR[nu])+" ("+nu+" univers)":"par an, soit "+eur(PR[nu])+"/mois ("+nu+" univers)";
-  $("#f-back").textContent=eur(c);$("#f-back2").textContent="cagnotte"+(w0>0?" actuelle, ":" : ")+(WELCOME>0?"bienvenue, ":"")+"achat du jour et anniversaire";
+  $("#f-back").textContent=eur(c);$("#f-back2").textContent="cagnotte"+(w0>0?" actuelle, ":" : ")+(wel()>0?"bienvenue, ":"")+"achat du jour et anniversaire";
   var nA=Object.keys(sel).filter(function(k){return sel[k]}).length,UN={em:"Électroménager",is:"Image & Son",mm:"Multimédia"},un=["em","is","mm"].filter(function(k){return uvs[k]}).map(function(k){return UN[k]}).join(" + ");
-  $("#recap").innerHTML='<li>Formule : <b>'+un+'</b></li><li>Prix : <b>'+(ON()?eur(pm(nu))+'/mois les '+PROMO.n+' premiers mois, puis '+eur(PR[nu])+'/mois':eur(PR[nu])+'/mois')+'</b></li><li>Appareils couverts : <b>'+(nA?nA+" cochés, et tous les autres de ces univers":"tous ceux de ces univers")+'</b></li>'+(WELCOME>0||td>0?'<li>Cagnotte gagnée aujourd\'hui : <b>'+eur(WELCOME+td*.02)+'</b>'+(WELCOME>0?' (dont '+eur(WELCOME)+' offerts à l\'adhésion)':'')+'</li>':'');
+  $("#recap").innerHTML='<li>Formule : <b>'+un+'</b></li><li>Prix : <b>'+(ON()?eur(pm(nu))+'/mois les '+PROMO.n+' premiers mois, puis '+eur(PR[nu])+'/mois':eur(PR[nu])+'/mois')+'</b></li><li>Appareils couverts : <b>'+(nA?nA+" cochés, et tous les autres de ces univers":"tous ceux de ces univers")+'</b></li>'+(wel()>0||td>0?'<li>Cagnotte gagnée avec l\'adhésion : <b>'+eur(wel()+td*.02)+'</b>'+(wel()>0?' (dont '+eur(wel())+' offerts à l\'adhésion, crédités au 31e jour)':'')+'</li>':'');
   $("#f-net").textContent=net>0?eur(net):"0 €";$("#f-net2").textContent=net>0?"à payer la 1re année, cagnotte déduite":"la cagnotte couvre la 1re année (+"+eur(-net)+")";}
 $("#cb-today").addEventListener("input",function(){$("#pp-today").value=this.value;ppSync();cb()});$("#cb-wal").addEventListener("input",cb);
 function ppSync(){ci=-1;renderCalcChips();calc()}
