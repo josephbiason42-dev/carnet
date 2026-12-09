@@ -1100,6 +1100,23 @@ body{text-shadow:0 1px 2px rgba(20,24,34,.22)}
 .c-hello .hi,.c-hello p,.h-msg,.hd-lbl,.dc-sub:not(.warn),.dc-nt,.k-lbl,.note,small,.sub{color:rgba(255,255,255,.9)!important}
 .k-big.dim,.dc-h.dim{color:rgba(255,255,255,.6)!important}
 :root{--glass:rgba(40,46,60,.36)}
+/* ===== audit UX ===== */
+input[type=checkbox]{accent-color:#4f9cf5}
+.top{display:none!important} body.sync-warn .top{display:flex!important}
+.back{display:none!important}
+.ai-bar{justify-content:flex-end; margin-bottom:-6px}
+.ai-btn{color:#fff; background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.3)}
+.ai-btn:hover,.ai-btn:focus-visible{background:rgba(255,255,255,.26)}
+body{--accent:#dcecff} body[data-tab="cal"]{--accent:#ffd9bf}
+button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); text-underline-offset:3px}
+.ps{background:rgba(255,255,255,.1)}
+.pg{background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)), var(--glass)}
+.pg-b,button.pg-b,.pg-adc{background:color-mix(in srgb, var(--pc) 35%, rgba(40,46,60,.55))}
+.pl-day.free{background:linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.06)), var(--glass)}
+.pl-menu{background:linear-gradient(160deg, rgba(120,128,145,.96), rgba(70,77,92,.97)); border-color:rgba(255,255,255,.25)}
+.lc-arrow{background:rgba(255,255,255,.22); border-color:rgba(255,255,255,.35); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.btable th:first-child{background:rgba(70,77,92,.9)}
+.ghost{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.24)}
 </style>
 </head>
 <body data-tab="home">
@@ -1452,6 +1469,7 @@ body{text-shadow:0 1px 2px rgba(20,24,34,.22)}
       <div class="wp-grid" id="wp-grid"></div>
       <div class="btnrow" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><label class="ghost" for="wp-file" style="cursor:pointer">Choisir une photo…</label><input type="file" id="wp-file" accept="image/*" hidden><button class="ghost" type="button" id="wp-rm" hidden>Retirer la photo</button></div>
       <p class="note" style="margin-top:8px">La photo reste sur cet appareil.</p>
+      <label class="check" for="calm-mode" style="margin-top:12px"><input type="checkbox" id="calm-mode"> Fond fixe (économise la batterie et évite que l'ordinateur chauffe)</label>
     </div>
     <div class="panel">
       <h3>Synchronisation</h3>
@@ -1461,7 +1479,7 @@ body{text-shadow:0 1px 2px rgba(20,24,34,.22)}
       <h3>Modules affichés</h3>
       <p class="note" style="margin-bottom:10px">Décoche ceux que tu n'utilises pas : ils disparaissent de l'accueil et de la navigation. Tes données sont gardées.</p>
       <div id="mods-box" style="display:grid;gap:10px"></div>
-      <label class="check" for="calm-mode" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><input type="checkbox" id="calm-mode"> Fond fixe (économise la batterie et évite que l'ordinateur chauffe)</label>
+
     </div>
     <div class="panel">
       <h3>Personnaliser</h3>
@@ -2065,6 +2083,7 @@ function renderSync(){
   else if(sync.state==="error"){txt="Synchro en erreur · voir Réglages"}
   else txt="Connexion…";
   el.className=cls;el.querySelector("span").textContent=txt;
+  document.body.classList.toggle("sync-warn",!!(hasCfg()&&session&&(sync.state==="offline"||sync.state==="error")));
   var hs=$("#status-home");if(hs){hs.className=cls;hs.querySelector("span").textContent=txt}
   if(typeof renderBackups==="function"&&$("#bk-box"))renderBackups();
   var box=$("#sync-box");if(!box)return;
@@ -3112,6 +3131,7 @@ function renderDef(){
   if(document.activeElement!==a)a.value=ac!=null?ac:"";
   if(document.activeElement!==b)b.value=state.settings.bmr||"";
   var bmr=+state.settings.bmr||0;
+  if(document.activeElement!==b)b.closest("label").hidden=!!bmr;
   if(!bmr){box.innerHTML='<p class="note" style="margin-top:10px">Renseigne ton BMR (ton métabolisme de base, en kcal par jour) pour calculer ton déficit.</p>';return}
   var x=dayDef(ui.day),t=dayTotal(ui.day),act=ac||0;
   var h='<div class="def-calc"><span>BMR '+intf.format(bmr)+'</span><span>+ actives '+intf.format(act)+'</span><span>− mangé '+intf.format(t.kcal)+'</span></div>';
@@ -3342,7 +3362,7 @@ function renderBody(){
   var goal=+state.settings.weightGoal||0;
   var tiles=[["w","Poids"],["fat","Masse grasse"],["mus","Masse musculaire"],["waist","Tour de taille"]].map(function(k){
     var f=BF.filter(function(x){return x[0]===k[0]})[0],L=bodyLast(k[0]);
-    if(!L)return '<div class="tile"><small>'+k[1]+'</small><b>—</b></div>';
+    if(!L)return k[0]==="w"?'<div class="tile"><small>'+k[1]+'</small><b>—</b></div>':'';
     var prev=bodyPrev(k[0],L.i,L.list);
     var un=f[2]||((k[0]==="fat"||k[0]==="mus")?compUnit():"");
     return '<div class="tile"><small>'+k[1]+'</small><b>'+nf1.format(L.v)+(un?' <span class="u">'+un+'</span>':'')+'</b><span class="def-sub">'+(prev!=null?deltaHTML(L.v-prev,f[3],f[2])+' depuis la précédente':'première mesure')+'</span></div>';
@@ -3577,7 +3597,7 @@ function renderModel(){
     '<span><b>'+(cur.fat!=null?nf1.format(G.fatP)+" %":"—")+'</b> masse grasse'+(cur.fat!=null&&u==="kg"?' ('+nf1.format(cur.fat)+' kg)':'')+'</span>'+
     '<span><b>'+(cur.mus!=null?nf1.format(G.musP)+" %":"—")+'</b> masse musculaire'+(cur.mus!=null&&u==="kg"?' ('+nf1.format(cur.mus)+' kg)':'')+'</span>'+
     (cmp?'<span class="bm-legend"><i></i>contour orange : '+esc(parseYmd(cmpLbl).toLocaleDateString("fr-FR",{day:"numeric",month:"short"}))+'</span>':'')+'</div>';
-  box.innerHTML=modelSVG(cur,cmp)+chips+'<p class="note" style="margin-top:8px">Silhouette indicative : la largeur de chaque zone est calculée à partir de tes tours (cm). La masse grasse fait ressortir le ventre de profil et les abdominaux apparaissent sous ~20 %, la masse musculaire marque les pectoraux et les épaules.</p>';
+  box.innerHTML=modelSVG(cur,cmp)+chips+'<details class="note" style="margin-top:8px"><summary style="cursor:pointer">Comment est calculée la silhouette ?</summary>Silhouette indicative : la largeur de chaque zone est calculée à partir de tes tours (cm). La masse grasse fait ressortir le ventre de profil et les abdominaux apparaissent sous ~20 %, la masse musculaire marque les pectoraux et les épaules.</details>';
 }
 $("#bm-date").addEventListener("change",function(){bmui.date=this.value;renderModel()});
 $("#bm-cmp").addEventListener("change",function(){bmui.cmp=this.value;renderModel()});
@@ -4206,10 +4226,13 @@ function plContract(){return +state.settings.contractH||25}
 function durTxt(m){m=Math.max(0,Math.round(m));var h=Math.floor(m/60),r=m%60;return h?(h+" h"+(r?" "+pad(r):"")):r+" min"}
 function wdShort(d){return cap(parseYmd(d).toLocaleDateString("fr-FR",{weekday:"short"}).replace(".",""))}
 function plRange(days){
-  var lo=8*60,hi=21*60,cm=plCommute();
+  var lo=1e9,hi=-1,cm=plCommute();
   days.forEach(function(d){dayItemsP(d).forEach(function(b){var s0=tmin(b.start);if(s0==null)return;var e0=tmin(b.end)||s0+45;if(b.t==="work"){s0-=cm;e0+=cm}lo=Math.min(lo,s0);hi=Math.max(hi,e0)});
     ["go","back"].forEach(function(dir){var e=navKey()&&trKey(d,dir)?trCache()[trKey(d,dir)]:null,p=trPick(e);if(p){lo=Math.min(lo,navT(p.dep).m);hi=Math.max(hi,navT(p.arr).m)}})});
-  return [Math.max(5*60,Math.floor(lo/60)*60),Math.min(24*60,Math.ceil(hi/60)*60)];
+  if(hi<0){lo=8*60;hi=21*60}
+  // la grille suit le contenu de la semaine (au moins 6 h affichées)
+  lo=Math.floor(lo/60)*60;hi=Math.ceil(hi/60)*60;if(hi-lo<360){hi=Math.min(24*60,lo+360)}
+  return [Math.max(5*60,lo),Math.min(24*60,hi)];
 }
 function plLanes(it){
   var cols=[];it.forEach(function(b){var a=tmin(b.start)||0,e=tmin(b.end)||a+45;b._s=a;b._e=Math.max(e,a+20);var k=0;while(cols[k]!=null&&cols[k]>a)k++;cols[k]=b._e;b._l=k});
@@ -4733,7 +4756,7 @@ function helloBrief(){
   var R=rav();if(R&&R.perDay<10&&end>=0)out.push({go:"fin",c:"#ffb38a",t:"Reste à vivre serré : "+eur.format(Math.max(0,R.perDay))+" par jour jusqu'à la fin du mois"});
   subsDue().forEach(function(o){out.push({go:"fin:subs",c:"#ffb38a",t:o.x.name+" "+(o.x.cycle==="year"?"se renouvelle":"est prélevé")+" "+inDays(o.d)+" ("+eur.format(o.x.amount)+")"})});
   // pesée
-  var WMb=state.settings.bodyMode==="waist",bl=bodyLast(WMb?"waist":"w");if(bl){var since=Math.round((parseYmd(td)-parseYmd(bl.list[bl.i].date))/864e5);if(since>=7)out.push({go:"body",c:"#9cbcff",t:(WMb?"Tour de taille : dernière mesure il y a ":"Pesée : la dernière date d'il y a ")+since+" jours"})}
+  var WMb=state.settings.bodyMode==="waist",bl=bodyLast(WMb?"waist":"w");if(bl){var since=Math.round((parseYmd(td)-parseYmd(bl.list[bl.i].date))/864e5);if(since>=7)out.push({go:"body",c:"#9cbcff",t:(WMb?"Tour de taille : dernière mesure il y a ":"Pesée : dernière il y a ")+since+" jours"})}
   else if(WMb)out.push({go:"body",c:"#9cbcff",t:"Mesure ton tour de taille pour commencer le suivi"});
   // calories
   if(nowH>=14&&!dayItems(td).length&&(state.settings.kcalGoal||Object.keys(state.cal).length))out.push({go:"cal",c:"#ff8a4c",t:"Aucun repas noté aujourd'hui"});
