@@ -1089,6 +1089,11 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,.7); box-s
 .wp-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:10px}
 .wp{all:unset; box-sizing:border-box; cursor:pointer; aspect-ratio:3/4; border-radius:16px; background-size:cover; background-position:center; border:2px solid rgba(255,255,255,.25); display:flex; align-items:flex-end; padding:8px; font-size:.74rem; font-weight:700; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .wp[aria-pressed="true"]{border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.hday{margin:12px 0 4px; padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); cursor:pointer; position:relative; z-index:1}
+.hday:hover{background:rgba(255,255,255,.18)}
+.hd-lbl{font-size:.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em} .hd-lbl .warn{color:#ffc58a}
+.hday .dc-main{margin-top:4px} .hday .dc-h{font-size:1.7rem}
+.c-hello{min-height:0}
 </style>
 </head>
 <body data-tab="home">
@@ -1105,7 +1110,6 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,.7); box-s
   <section class="view on" id="v-home" aria-label="Accueil">
     <div class="hgrid">
       <div class="card c-hello" id="card-hello"></div>
-      <button class="card c-date" type="button" id="card-date" data-go="plan" aria-label="Ouvrir le planning"></button>
       <button class="card c-fin" type="button" id="card-fin" data-go="fin" aria-label="Ouvrir les finances"></button>
       <button class="card c-cal" type="button" id="card-cal" data-go="cal" aria-label="Ouvrir les calories"></button>
       <button class="card c-job" type="button" id="card-job" data-go="job" aria-label="Ouvrir les candidatures"></button>
@@ -4573,7 +4577,7 @@ function fillPlanCfg(){
   $("#plc-days").innerHTML=N.map(function(n,i){return '<label>'+n+'<select data-sd="'+i+'" aria-label="Sport le '+n+'">'+O.map(function(o){return '<option value="'+o[0]+'"'+((c.days[i]||"")===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label>'}).join("");
 }
 /* ---------- personnalisation de l'accueil (glisser-déposer) ---------- */
-var HCARDS=[["hello","Bonjour","l"],["date","Aujourd'hui","s"],["fin","Finances","l"],["cal","Calories","s"],["job","Candidatures","l"],["body","Pesée","s"],["p30","Projet 30","l"],["lib","Lecture","s"],["rev","Bilan du mois","s"],["meds","Médicaments","s"]];
+var HCARDS=[["hello","Ma journée","l"],["fin","Finances","l"],["cal","Calories","s"],["job","Candidatures","l"],["body","Pesée","s"],["p30","Projet 30","l"],["lib","Lecture","s"],["rev","Bilan du mois","s"],["meds","Médicaments","s"]];
 var HSIZE={s:"Petite",l:"Grande",f:"Pleine largeur"},HNEXT={s:"l",l:"f",f:"s"};
 var hEdit=false,hDrag=null,hSuppress=false;
 function homeCfg(){
@@ -4747,14 +4751,9 @@ function inboxOpen(){return state.inbox.filter(function(x){return !x.done})}
 function renderHello(){
   var el=$("#card-hello");if(!el)return;
   if(!$("#hello-dyn")){
-    el.innerHTML='<div id="hello-wave"></div><span class="k-chip" id="clock"></span><div id="hello-dyn"></div>'+
-      '<form id="cap-form" class="cap" novalidate><input id="cap-in" placeholder="Une idée, une observation, une tâche ?" maxlength="300" autocomplete="off" aria-label="Capture rapide"><button type="submit" class="cap-go" aria-label="Enregistrer">↵</button></form>';
-    $("#cap-form").addEventListener("submit",function(e){
-      e.preventDefault();var v=$("#cap-in").value.trim();if(!v){$("#cap-in").focus();return}
-      state.inbox.unshift({id:newId(),text:v,date:today(),done:false});persist("inbox");$("#cap-in").value="";renderHello();toast("Noté dans ta boîte de réception.");
-    });
+    el.innerHTML='<span class="k-chip" id="clock"></span><div id="hello-dyn"></div>';
     el.addEventListener("click",function(e){
-      if(hEdit)return;var b=e.target.closest("[data-go]");if(b){if(b.dataset.go==="review")rvOpen();else setTab(b.dataset.go);return}
+      if(hEdit)return;var b=e.target.closest("[data-go]");if(b){if(b.dataset.go==="review")rvOpen();else if(b.dataset.go==="inbox")ibOpen();else setTab(b.dataset.go);return}
       if(e.target.closest("#nq-home")){nqOpen(null,null);return}
       if(e.target.closest("#inbox-link"))ibOpen();
       if(e.target.closest("#ai-home"))aiOpen("all");
@@ -4764,13 +4763,14 @@ function renderHello(){
   var name=myName(),msg=helloMessage(),br=helloBrief().filter(function(x){return modOn(String(x.go).split(":")[0])}),ib=inboxOpen().length;
   $("#clock").textContent=hhmm();
   var h=name?'<div class="hi">'+greet()+',</div><h2>'+esc(name)+'</h2><p class="h-msg">'+esc(msg.t)+'</p>':'<div class="hi">'+greet()+' !</div><h2>Bienvenue</h2><p class="h-msg">Commence par les réglages : ton prénom et les modules que tu veux utiliser.</p><button type="button" class="ghost" data-go="set" style="margin:4px 0 10px">Ouvrir les réglages →</button>';
-  var lim=helloAll?br.length:4;
-  if(br.length){h+='<div class="brief">'+br.slice(0,lim).map(function(x){return '<button type="button" class="br-i" data-go="'+x.go+'"><i style="background:'+x.c+'"></i><span>'+esc(x.t)+'</span><b aria-hidden="true">›</b></button>'}).join("")+(br.length>4?'<button type="button" class="ib-link" id="brief-more" style="color:var(--muted);margin-top:2px">'+(helloAll?"Réduire":"+ "+(br.length-4)+" autre"+(br.length-4>1?"s":""))+'</button>':'')+'</div>'}
+  var D0h=pday(today());if(!(D0h&&D0h.kind))br=br.filter(function(x){return !/horaires/i.test(x.t)});
+  if(ib)br.push({go:"inbox",c:"#c4b5ff",t:ib+" note"+(ib>1?"s":"")+" dans ta boîte de réception"});
+  h+='<div class="hday" id="hello-day" data-go="plan" role="button" tabindex="0" aria-label="Ouvrir le planning"></div>';
+  var lim=helloAll?br.length:3;
+  if(br.length){h+='<div class="brief">'+br.slice(0,lim).map(function(x){return '<button type="button" class="br-i" data-go="'+x.go+'"><i style="background:'+x.c+'"></i><span>'+esc(x.t)+'</span><b aria-hidden="true">›</b></button>'}).join("")+(br.length>3?'<button type="button" class="ib-link" id="brief-more" style="color:var(--muted);margin-top:2px">'+(helloAll?"Réduire":"+ "+(br.length-3)+" autre"+(br.length-3>1?"s":""))+'</button>':'')+'</div>'}
   else h+='<div class="brief"><div class="br-ok">Tout est en ordre ✓</div></div>';
-  h+='<div class="h-sub"><div class="status" id="status-home"><i></i><span></span></div><span style="display:flex;gap:14px;align-items:center"><button type="button" class="ib-link" id="ai-home" style="color:#c4b5ff">✦ Conseil</button>'+(state.books.some(function(b){return b.status==="En cours"})?'<button type="button" class="ib-link" id="nq-home">✎ Note de lecture</button>':'')+''+(ib?'<button type="button" class="ib-link" id="inbox-link">Boîte de réception · '+ib+'</button>':'')+'</span></div>';
   $("#hello-dyn").innerHTML=h;
-  $("#hello-wave").innerHTML=waveHTML();
-  var st=$("#status"),hs=$("#status-home");if(st&&hs){hs.className=st.className;hs.querySelector("span").textContent=st.querySelector("span").textContent}
+  renderDateCard();
 }
 // boîte de réception
 var ibDlg=$("#ib-dialog");
@@ -5002,7 +5002,7 @@ function ringSVG(kcal,goal){
     '<text class="ring-sub" x="85" y="108" text-anchor="middle">'+(goal?"sur "+intf.format(goal)+" kcal":"kcal aujourd'hui")+'</text></svg>';
 }
 function renderDateCard(){
-  var el=$("#card-date");if(!el)return;
+  var el=$("#hello-day");if(!el)return;
   var now=new Date(),td=today(),D0=pday(td),its=dayItemsP(td),nm=now.getHours()*60+now.getMinutes(),cm=plCommute();
   var kind=D0&&D0.kind,chip=kind?(kind==="work"?"Travail":kind==="off"?"Repos":"Congé"):"À saisir",main="",sub="",prog=-1,alert=false;
   if(kind==="work"&&D0.start&&D0.end){
@@ -5018,10 +5018,10 @@ function renderDateCard(){
   if(nx)nxt='<div class="dc-next"><span class="pl-dot '+PT[nx.b.t].c+'"></span><span class="dc-nl">'+esc(nx.b.label||PT[nx.b.t].n)+'</span><span class="dc-nt">'+(nx.i===0?"":relDay(nx.i,nx.d)+" ")+esc(nx.b.start)+'</span></div>';
   var w=monday(td),strip=wdays(w).map(function(d){var D=pday(d),k=D&&D.kind,sp=D&&(D.blocks||[]).some(function(b){return b.t==="sport"}),spd=D&&(D.blocks||[]).some(function(b){return b.t==="sport"&&b.done});
     return '<span class="dw'+(d===td?" now":"")+(d<td?" past":"")+(k==="work"?" w":k?" o":"")+'"><small>'+wdShort(d).charAt(0)+'</small><i></i><em class="'+(spd?"done":sp?"on":"")+'"></em></span>'}).join("");
-  el.innerHTML='<div class="k-title">Aujourd\'hui<span class="k-chip'+(alert?" warn":"")+'">'+chip+'</span></div>'+
+  el.innerHTML='<div class="hd-lbl">Aujourd\'hui · <span class="'+(alert?"warn":"")+'">'+chip+'</span></div>'+
     '<div class="dc-main">'+main+'</div>'+
     '<div class="dc-sub'+(alert?" warn":"")+'">'+sub+'</div>'+(prog>=0?'<div class="dc-prog"><i style="width:'+(prog*100).toFixed(0)+'%"></i></div>':'')+
-    nxt+'<div class="dc-week">'+strip+'</div><span class="k-open">Ouvrir →</span>';
+    nxt;
 }
 function renderHome(){
   var m=today().slice(0,7),C=finCalc(m),name=myName();
@@ -5090,7 +5090,7 @@ function renderHome(){
   if(typeof applyHome==="function"&&hEdit)applyHome();
   var st=$("#status"),hs=$("#status-home");if(st&&hs){hs.className=st.className;hs.querySelector("span").textContent=st.querySelector("span").textContent}
 }
-setInterval(function(){var c=$("#clock");if(c)c.textContent=hhmm();if(!document.hidden&&ui.tab==="home"&&document.activeElement!==$("#cap-in"))renderHello();if(!document.hidden&&ui.tab==="home")renderDateCard();if(!document.hidden&&ui.tab==="plan"&&!document.querySelector("dialog[open]"))renderPlan()},60000);
+setInterval(function(){var c=$("#clock");if(c)c.textContent=hhmm();if(!document.hidden&&ui.tab==="home"&&!document.querySelector("dialog[open]"))renderHello();if(!document.hidden&&ui.tab==="plan"&&!document.querySelector("dialog[open]"))renderPlan()},60000);
 document.querySelectorAll("button.card").forEach(function(c){
   c.addEventListener("click",function(){navTo(c.dataset.go,c)});
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
