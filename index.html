@@ -1127,6 +1127,38 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
 .pr-b.ok{background:rgba(134,239,172,.25); border-color:rgba(167,243,196,.6)}
 .pr-b:hover{background:rgba(255,255,255,.28)}
 #fp-sav > .panel:first-child,#fp-cred > .panel:first-child,#fp-subs > .panel:first-child{margin-top:4px}
+/* ===== finances v2 ===== */
+#prel-p{display:none!important}
+@media (min-width:761px){#fp-month{display:block!important}}
+.fin-fab{display:none!important}
+.fx-head{display:flex; align-items:center; gap:10px; margin-bottom:12px} .fx-head .stepper{flex:1; margin:0}
+.fx-add{width:auto!important; padding:10px 16px!important; border-radius:999px!important; font-size:.92rem!important; white-space:nowrap}
+.fx-top{display:grid; gap:12px} @media (min-width:900px){.fx-top{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); align-items:stretch}}
+.fx-kpis{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px}
+.fx-k{min-width:0} .fx-k small{display:block; font-size:.74rem; font-weight:600} .fx-k b{display:block; font-size:1.25rem; font-weight:800; letter-spacing:-.02em; margin:2px 0; white-space:nowrap} .fx-k span{font-size:.74rem; color:var(--muted)}
+.fx-tl{margin-top:16px} .fx-bar{position:relative; height:8px; border-radius:9px; background:rgba(255,255,255,.16)} .fx-bar > span{position:absolute; left:0; top:0; bottom:0; border-radius:9px; background:linear-gradient(90deg,#86efac,#4f9cf5)}
+.fx-dot{position:absolute; top:50%; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; border:2px solid rgba(255,255,255,.9); background:rgba(255,255,255,.35)}
+.fx-dot.ok{background:#86efac} .fx-dot.late{background:#ffb070} .fx-dot.sk{opacity:.35}
+.fx-tll{display:flex; justify-content:space-between; font-size:.72rem; margin-top:6px; color:var(--muted)}
+.fx-cardsx{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.fx-c{border-radius:16px; padding:12px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); min-width:0}
+.fx-c.sv{background:rgba(134,239,172,.2)} .fx-c small{display:block; font-size:.72rem; font-weight:600} .fx-c b{display:block; font-size:1rem; font-weight:800; margin:4px 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .fx-c span{font-size:.7rem}
+.fx-filters{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:4px 0 12px} .fx-filters .chips{display:flex; gap:6px; flex-wrap:wrap} .fx-filters .fsearch{flex:1; min-width:160px; margin:0}
+.fx-n{display:inline-grid; place-items:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:rgba(255,255,255,.28); font-size:.7rem; margin-left:4px}
+.fx-md{display:grid; gap:12px} @media (min-width:900px){.fx-md{grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start} .fx-det{position:sticky; top:20px}}
+.fx-row{all:unset; box-sizing:border-box; width:100%; display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:10px; padding:10px 8px; border-radius:14px; cursor:pointer}
+.fx-row:hover{background:rgba(255,255,255,.1)} .fx-row.on{background:rgba(255,255,255,.22); box-shadow:0 0 0 1px rgba(255,255,255,.3) inset} .fx-row.mute{opacity:.6}
+.fx-row .ci{width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:color-mix(in srgb, var(--cc) 35%, rgba(255,255,255,.1))}
+.fx-l{min-width:0; display:flex; flex-direction:column} .fx-l b{font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .fx-l small{font-size:.76rem}
+.fx-a{font-weight:800; white-space:nowrap}
+.fx-pill{font-size:.7rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); white-space:nowrap}
+.fx-pill.ok{background:rgba(134,239,172,.25); border-color:rgba(167,243,196,.55)} .fx-pill.warn{background:rgba(255,170,90,.35); border-color:rgba(255,200,150,.65)} .fx-pill.mute{opacity:.7}
+@media (max-width:420px){.fx-row .fx-pill{display:none} .fx-kpis{gap:6px} .fx-k b{font-size:1.05rem}}
+.fx-inline{margin:4px 0 10px; padding:14px; border-radius:16px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2)}
+.fx-dh{display:flex; justify-content:space-between; align-items:flex-start; gap:10px} .fx-dh small{font-size:.76rem; font-weight:600} .fx-dbig{font-size:1.9rem; font-weight:800; letter-spacing:-.02em} .fx-dl{display:block; font-weight:700}
+.fx-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px} .fx-cards > div{padding:10px; border-radius:12px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); min-width:0} .fx-cards small{display:block; font-size:.7rem} .fx-cards b{display:block; font-size:.85rem; margin-top:3px}
+.fx-acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px} .fx-acts .primary{width:auto; padding:8px 16px}
+#bud-p > summary{list-style:none; cursor:pointer} #bud-p > summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body data-tab="home">
@@ -1221,29 +1253,39 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       <button type="button" data-p="charges" aria-pressed="false">Charges</button>
     </div>
     <div id="fp-month">
-    <div class="stepper">
-      <button id="m-prev" aria-label="Mois précédent">‹</button>
-      <h2 id="m-label">Mois</h2>
-      <button id="m-next" aria-label="Mois suivant">›</button>
+    <div class="fx-head">
+      <div class="stepper">
+        <button id="m-prev" aria-label="Mois précédent">‹</button>
+        <h2 id="m-label">Mois</h2>
+        <button id="m-next" aria-label="Mois suivant">›</button>
+      </div>
+      <button class="primary fx-add" type="button" id="fx-add">+ Ajouter</button>
     </div>
+    <div class="fx-top">
     <div class="panel" id="fin-hero"><div id="fh-top"></div>
       <details id="fin-det"><summary class="link" style="cursor:pointer;color:var(--accent);font:600 .85rem var(--body);margin-top:12px">Détail du prévisionnel</summary><div id="fin-forecast" style="margin-top:10px"></div></details></div>
+    <div class="panel fx-res" id="fx-res"></div>
+    </div>
     <div id="bank" hidden></div>
     <div class="tiles" id="fin-tiles" hidden></div>
     <p class="note" id="fin-note" hidden></p>
-    <div class="panel">
-      <div class="phead"><h3>Budgets</h3><button class="link" type="button" id="b-toggle" aria-expanded="false">Fixer mes budgets</button></div>
+    <div id="prel-p" hidden><span id="prel-chip"></span><div id="prel-list"></div></div>
+    <div class="fx-filters"><div class="chips" id="fx-chips"></div><span id="fin-fchip"></span>
+      <div class="fsearch"><input id="fin-q" type="search" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher une opération"></div></div>
+    <div class="fx-md">
+      <div class="panel" id="fin-ops"><div class="phead"><h3 id="fin-lh">Opérations du mois</h3><span class="k-chip" id="fx-count"></span></div><div id="fin-list"></div></div>
+      <div class="panel fx-det" id="fx-det"></div>
+    </div>
+    <details class="panel" id="bud-p">
+      <summary class="phead"><h3>Budgets</h3><button class="link" type="button" id="b-toggle" aria-expanded="false">Fixer mes budgets</button></summary>
       <p class="note" id="b-total" style="margin-bottom:8px"></p>
       <div id="fin-cats"></div>
       <div id="b-edit" hidden>
         <p class="note" style="margin-top:12px">Montant maximum par mois pour chaque catégorie. Laisse vide pour ne pas budgéter.</p>
         <div class="bgrid" id="b-inputs"></div>
       </div>
-    </div>
-    <div class="panel" id="prel-p"><div class="phead"><h3>Prélèvements du mois</h3><span class="k-chip" id="prel-chip"></span></div><div id="prel-list"></div></div>
-    <div class="panel" id="fin-ops"><div class="phead"><h3 id="fin-lh">Opérations du mois</h3><span id="fin-fchip"></span></div>
-      <div class="fsearch"><input id="fin-q" type="search" placeholder="Rechercher dans toutes les opérations…" autocomplete="off" aria-label="Rechercher une opération"></div>
-      <div id="fin-list"></div></div>
+    </details>
+
     <button type="button" class="fin-fab" id="fin-fab" aria-label="Ajouter une opération">+</button>
     </div>
     <div id="fp-sav" hidden>
@@ -2414,7 +2456,7 @@ function renderFin(){
   $("#m-label").textContent=monthLabel(ui.month);
   renderHome();
   var C=finCalc(ui.month),items=C.items,inc=C.inc,out=C.out,byCat=C.byCat,bal=C.bal;
-  renderFinHero(C);renderPrel();
+  renderFinHero(C);renderPrel();renderRes();
   $("#fin-tiles").innerHTML=
     '<div class="tile"><small>Entrées</small><b class="good">'+eur.format(inc)+'</b></div>'+
     '<div class="tile"><small>Sorties</small><b class="bad">'+eur.format(out)+'</b></div>'+
@@ -2491,13 +2533,14 @@ function renderOps(){
     })});
     res.sort(function(a,b){return a.x.date<b.x.date?1:a.x.date>b.x.date?-1:0});
     var tout=0,tin=0;res.forEach(function(r){if(r.x.type==="in")tin+=r.x.amount;else tout+=r.x.amount});
-    $("#fin-lh").textContent="Recherche";
+    $("#fin-lh").textContent="Recherche";$("#fx-det").hidden=true;
     html='<p class="note" style="margin-bottom:6px">'+res.length+' opération'+(res.length>1?"s":"")+(tout?' · '+eur.format(tout)+' dépensés':'')+(tin?' · '+eur.format(tin)+' reçus':'')+'</p>';
     var last="";
     res.slice(0,300).forEach(function(r){if(r.m!==last){html+='<div class="day">'+esc(monthLabel(r.m))+'</div>';last=r.m}html+=opRow(r.x,r.m,true)});
     $("#fin-list").innerHTML=res.length?html:'<p class="empty">Aucune opération ne correspond.</p>';
     return;
   }
+  $("#fx-det").hidden=window.innerWidth<900;renderFx();return;
   $("#fin-lh").textContent=ui.finCat?"Opérations":"Opérations du mois";
   $("#fin-fchip").innerHTML=ui.finCat?'<span class="fchip">'+catIc(ui.finCat)+' '+esc(ui.finCat)+'<button type="button" id="fin-fclear" aria-label="Retirer le filtre">×</button></span>':'';
   var items=(state.fin[ui.month]||[]).filter(function(x){return !ui.finCat||x.cat===ui.finCat});
@@ -2590,7 +2633,7 @@ function prelSrc(r){
 function prelKind(r){return r.sub?"Abonnement":r.env?"Épargne":r.credit?"Crédit":r.type==="in"?"Revenu":"Récurrent"}
 function renderPrel(){
   var el=$("#prel-list");if(!el)return;var m=ui.month,t=today(),L=prelItems(m);
-  $("#prel-p").hidden=!L.length;if(!L.length){el.innerHTML="";return}
+  if(!L.length){el.innerHTML="";return}
   var todo=L.filter(function(x){return !x.op&&!x.skip}),late=todo.filter(function(x){return x.date<=t}).length;
   $("#prel-chip").textContent=todo.length?(late?late+" à vérifier":todo.length+" à venir"):"Tout est passé ✓";
   $("#prel-chip").className="k-chip"+(late?" warn":"");
@@ -2638,6 +2681,73 @@ function renderCHead(){
   el.innerHTML='<div class="phead"><h3>Mes charges fixes</h3></div><div class="tiles"><div class="tile"><small>Sorties par mois</small><b>'+eur.format(out)+'</b></div><div class="tile"><small>Revenus fixes</small><b class="good">'+eur.format(inc)+'</b></div></div>'+
     '<p class="note" style="margin-top:10px">'+n+' prélèvement'+(n>1?"s":"")+' : abonnements, crédits, épargne et autres récurrents, réunis ici. Chaque mois, tu les confirmes dans Mois → « Prélèvements du mois ».</p>';
 }
+
+/* ---------- finances : liste unifiée + détail ---------- */
+ui.fxF="all";ui.fxSel=null;
+function fxItems(m){
+  var t=today(),L=[];
+  (state.fin[m]||[]).forEach(function(x){if(ui.finCat&&x.cat!==ui.finCat)return;L.push({k:"op",id:x.id,date:x.date,label:x.label||x.cat,amount:x.amount,type:x.type,cat:x.cat,st:"done",op:x})});
+  prelItems(m).forEach(function(x){if(x.op)return;if(ui.finCat&&x.r.cat!==ui.finCat)return;L.push({k:"pr",id:x.id,date:x.date,label:x.r.label,amount:x.amount,type:x.r.type,cat:x.r.cat,st:x.skip?"skip":x.date<=t?"late":"todo",pr:x})});
+  return L;
+}
+function fxSrc(it){var r=it.k==="pr"?it.pr.r:null;if(r)return prelKind(r);var x=it.op;if(!x.rec)return "Opération";var pi=allRec().filter(function(r){return r.id===x.rec})[0];return pi?prelKind(pi):"Récurrent"}
+var FXST={done:["Passé","ok"],todo:["À venir",""],late:["À vérifier","warn"],skip:["Pas ce mois","mute"]};
+function fxPill(st){var p=FXST[st];return '<span class="fx-pill '+p[1]+'">'+p[0]+'</span>'}
+function fxWhen(d){var n=Math.round((parseYmd(d)-parseYmd(today()))/864e5);return n===0?"aujourd'hui":n===1?"demain":n===-1?"hier":n>1&&n<8?"dans "+n+" j":parseYmd(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}
+function fxRow(it){
+  var on=ui.fxSel===it.id;
+  return '<button type="button" class="fx-row'+(on?" on":"")+(it.st==="skip"?" mute":"")+'" data-fx="'+esc(it.id)+'" aria-expanded="'+on+'"><span class="ci" style="--cc:'+catCol(it.cat)+'" aria-hidden="true">'+catIc(it.cat)+'</span>'+
+    '<span class="fx-l"><b>'+esc(it.label)+'</b><small>'+esc(fxWhen(it.date))+' · '+esc(fxSrc(it))+'</small></span>'+fxPill(it.st)+
+    '<span class="fx-a'+(it.type==="in"?" good":"")+'">'+(it.type==="in"?"+ ":"− ")+eur.format(it.amount)+'</span></button>';
+}
+function fxDetail(it){
+  if(!it)return '<p class="empty">Touche une ligne pour voir le détail.</p>';
+  var acts="";
+  if(it.k==="pr")acts=it.st==="skip"?'<button class="ghost sm" type="button" data-fa="undo">Rétablir</button>':'<button class="primary sm" type="button" data-fa="ok">✓ Passé</button><button class="ghost sm" type="button" data-fa="adj">Ajuster</button><button class="ghost sm" type="button" data-fa="skip">Pas ce mois</button>';
+  else acts='<button class="primary sm" type="button" data-fa="edit">Modifier</button>'+(it.op.rec?'<button class="ghost sm" type="button" data-fa="unpost">Pas encore passé</button>':'');
+  return '<div class="fx-dh"><div><small>'+esc(fxSrc(it))+'</small><div class="fx-dbig'+(it.type==="in"?" good":"")+'">'+(it.type==="in"?"+ ":"− ")+eur.format(it.amount)+'</div><b class="fx-dl">'+esc(it.label)+'</b></div>'+fxPill(it.st)+'</div>'+
+    '<div class="fx-cards"><div><small>Date</small><b>'+esc(parseYmd(it.date).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long"}))+'</b></div><div><small>Catégorie</small><b>'+catIc(it.cat)+' '+esc(it.cat)+'</b></div><div><small>Statut</small><b>'+FXST[it.st][0]+'</b></div></div>'+
+    '<div class="fx-acts">'+acts+'</div>';
+}
+function renderFx(){
+  var m=ui.month,L=fxItems(m),t=today();
+  var cnt={all:L.length,todo:L.filter(function(x){return x.st==="todo"||x.st==="late"}).length,done:L.filter(function(x){return x.st==="done"}).length,out:L.filter(function(x){return x.type!=="in"}).length,inc:L.filter(function(x){return x.type==="in"}).length};
+  var F=[["all","Tout"],["todo","À venir"],["done","Passés"],["out","Dépenses"],["inc","Revenus"]];
+  $("#fx-chips").innerHTML=F.map(function(f){return '<button type="button" class="chip'+(ui.fxF===f[0]?" on":"")+'" data-ff="'+f[0]+'">'+f[1]+(cnt[f[0]]?' <span class="fx-n">'+cnt[f[0]]+'</span>':'')+'</button>'}).join("");
+  var V=L.filter(function(x){return ui.fxF==="all"||(ui.fxF==="todo"?(x.st==="todo"||x.st==="late"):ui.fxF==="done"?x.st==="done":ui.fxF==="out"?x.type!=="in":x.type==="in")});
+  var late=V.filter(function(x){return x.st==="late"}).sort(function(a,b){return a.date<b.date?-1:1}),
+      todo=V.filter(function(x){return x.st==="todo"}).sort(function(a,b){return a.date<b.date?-1:1}),
+      done=V.filter(function(x){return x.st==="done"||x.st==="skip"}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+  var sel=L.filter(function(x){return x.id===ui.fxSel})[0];if(!sel)ui.fxSel=null;
+  var wide=window.innerWidth>=900,h="";
+  [["À vérifier",late],["À venir",todo],["Passé",done]].forEach(function(g){if(!g[1].length)return;h+='<div class="day">'+g[0]+'</div>';g[1].forEach(function(it){h+=fxRow(it);if(!wide&&it.id===ui.fxSel)h+='<div class="fx-inline">'+fxDetail(it)+'</div>'})});
+  $("#fx-count").textContent=V.length+" ligne"+(V.length>1?"s":"");
+  $("#fin-lh").textContent=ui.finCat?"Opérations · "+ui.finCat:"Opérations du mois";
+  $("#fin-fchip").innerHTML=ui.finCat?'<span class="fchip">'+catIc(ui.finCat)+' '+esc(ui.finCat)+'<button type="button" id="fin-fclear" aria-label="Retirer le filtre">×</button></span>':'';
+  $("#fin-list").innerHTML=h||'<p class="empty">Rien ici pour l\'instant. Touche « + Ajouter » pour une opération.</p>';
+  var det=$("#fx-det");det.hidden=!wide;if(wide)det.innerHTML='<div class="phead"><h3>Détail</h3></div>'+fxDetail(sel);
+}
+function fxAct(a){
+  var m=ui.month,it=fxItems(m).filter(function(x){return x.id===ui.fxSel})[0];if(!it)return;
+  if(it.k==="pr"){var map={ok:"ok",skip:"skip",undo:"undo",adj:"adj"};var b=document.createElement("button");b.dataset.pr=map[a];b.dataset.id=it.id;var w=$("#prel-list");w.appendChild(b);b.click();b.remove();return}
+  if(a==="edit")feOpen(m,it.id);
+  else if(a==="unpost"){state.fin[m]=(state.fin[m]||[]).filter(function(o){return o.id!==it.id});persist("fin-"+m);renderFin();toast("Remis en attente")}
+}
+$("#fin-list").addEventListener("click",function(e){var r=e.target.closest("[data-fx]");if(r){ui.fxSel=ui.fxSel===r.dataset.fx?null:r.dataset.fx;renderFx();return}var a=e.target.closest("[data-fa]");if(a)fxAct(a.dataset.fa)},true);
+$("#fx-det").addEventListener("click",function(e){var a=e.target.closest("[data-fa]");if(a)fxAct(a.dataset.fa)});
+$("#fx-chips").addEventListener("click",function(e){var b=e.target.closest("[data-ff]");if(!b)return;ui.fxF=b.dataset.ff;renderFx()});
+$("#fx-add").addEventListener("click",function(){$("#fin-fab").click()});
+$("#b-toggle").addEventListener("click",function(e){e.preventDefault();$("#bud-p").open=true});
+window.addEventListener("resize",function(){if(ui.tab==="fin")renderFx()});
+function renderRes(){
+  var el=$("#fx-res");if(!el)return;var sv=0;state.sav.envs.forEach(function(e){sv+=envBal(e)});var cr=credTotal(),fx=0;
+  allRec().forEach(function(r){if(r.type!=="in")fx+=r.every==="year"?r.amount/12:r.amount});
+  el.innerHTML='<div class="phead"><h3>Mes réserves</h3><button class="link" type="button" id="fx-go-ch">Charges →</button></div><div class="fx-cardsx">'+
+    '<div class="fx-c sv"><small>Épargne</small><b>'+eur.format(sv)+'</b><span>'+state.sav.envs.length+' enveloppe'+(state.sav.envs.length>1?"s":"")+'</span></div>'+
+    '<div class="fx-c cr"><small>Crédits restants</small><b>'+eur.format(cr)+'</b><span>'+state.credits.length+' crédit'+(state.credits.length>1?"s":"")+'</span></div>'+
+    '<div class="fx-c ch"><small>Charges fixes</small><b>'+eur.format(fx)+'</b><span>par mois</span></div></div>';
+}
+$("#fx-res").addEventListener("click",function(e){if(e.target.id==="fx-go-ch")setFinPane("charges")});
 /* ---------- épargne ---------- */
 function envBal(e){
   var bal=+e.balance||0,t=today();
@@ -6081,8 +6191,14 @@ function renderFinHero(C){
       (bi?'<div class="fh-sub">Saisi le '+esc(parseYmd(bi.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}))+(bi.n?' · '+bi.n+' opération'+(bi.n>1?"s":"")+' depuis':'')+'</div>':'<div class="fh-sub">Saisis le solde affiché par ta banque pour un suivi exact.</div>')+
       '</div><button class="link" type="button" id="fh-edit">'+(bi?"Mettre à jour":"Saisir")+'</button></div>';
     if(fhEdit||!bi)h+='<form class="bank-form" id="fh-form" novalidate'+(!fhEdit&&!bi?' hidden':'')+'><input id="fh-amount" inputmode="decimal" placeholder="Solde affiché par ta banque" autocomplete="off" aria-label="Solde réel en euros"><button class="primary" type="submit" style="padding:9px 14px">OK</button></form>';
-    h+='<div class="fh-minis"><div class="fh-mini"><small>Fin de mois ('+daysIn(m)+' '+esc(monthLabel(m).split(" ")[0].toLowerCase())+')</small><b class="'+(hasF?(end<0?"bad":"good"):"")+'">'+(hasF?eur.format(end):"—")+'</b></div>'+
-      '<div class="fh-mini'+(R&&R.perDay<10?" low":"")+'"><small>Reste à vivre · '+(R?R.days+" j":"")+'</small><b class="'+(R&&R.perDay<0?"bad":"")+'">'+(R?eur.format(R.perDay).replace(/,\d\d(\s| | )/,"$1")+'<span style="font-size:.8rem;font-weight:600;color:var(--muted)"> /jour</span>':"—")+'</b></div></div>';
+    var pr=prelItems(m),todo=pr.filter(function(x){return !x.op&&!x.skip}),tOut=0;todo.forEach(function(x){if(x.r.type!=="in")tOut+=x.amount});
+    h+='<div class="fx-kpis"><div class="fx-k"><small>Reste à prélever</small><b>'+(todo.length?"− "+eur.format(tOut):"0 €")+'</b><span>'+todo.length+' prélèvement'+(todo.length>1?"s":"")+' en attente</span></div>'+
+      '<div class="fx-k"><small>Fin de mois prévue</small><b class="'+(hasF?(end<0?"bad":"good"):"")+'">'+(hasF?eur.format(end):"—")+'</b><span>le '+daysIn(m)+' '+esc(monthLabel(m).split(" ")[0].toLowerCase())+'</span></div>'+
+      '<div class="fx-k'+(R&&R.perDay<10?" low":"")+'"><small>Reste à vivre</small><b class="'+(R&&R.perDay<0?"bad":"")+'">'+(R?eur.format(R.perDay).replace(/,\d\d(\s| | )/,"$1"):"—")+'</b><span>'+(R?"par jour · "+R.days+" j":"saisis ton solde")+'</span></div></div>';
+    // frise du mois
+    var N=daysIn(m),td=+today().slice(8),dots=pr.map(function(x){var dd=+x.date.slice(8),c=x.op?"ok":x.skip?"sk":x.date<=today()?"late":"todo";return '<i class="fx-dot '+c+'" style="left:'+((dd-.5)/N*100).toFixed(1)+'%" title="'+esc(x.r.label+" · "+fd(x.date))+'"></i>'}).join("");
+    h+='<div class="fx-tl"><div class="fx-bar"><span style="width:'+(td/N*100).toFixed(1)+'%"></span>'+dots+'</div><div class="fx-tll"><span>1</span><span>Aujourd\'hui · '+td+'</span><span>'+N+'</span></div></div>';
+
   }else if(m<cur){
     h='<div class="fh-sub">Bilan de '+esc(monthLabel(m).toLowerCase())+'</div><div class="fh-big'+(C.bal<0?" neg":"")+'">'+(C.bal>=0?"+ ":"− ")+eur.format(Math.abs(C.bal))+'</div><div class="fh-sub">Mois terminé : entrées moins dépenses</div>'+
       '<div class="fh-minis"><div class="fh-mini"><small>Entrées</small><b class="good">'+eur.format(C.inc)+'</b></div><div class="fh-mini"><small>Dépenses</small><b>'+eur.format(C.out)+'</b></div></div>';
