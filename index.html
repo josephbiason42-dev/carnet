@@ -1117,6 +1117,16 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
 .lc-arrow{background:rgba(255,255,255,.22); border-color:rgba(255,255,255,.35); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
 .btable th:first-child{background:rgba(70,77,92,.9)}
 .ghost{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.24)}
+.pr-row{display:flex; justify-content:space-between; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); align-items:flex-start}
+.pr-row:last-child{border-bottom:0} .pr-row.done{opacity:.72}
+.pr-l{min-width:0; display:flex; flex-direction:column; gap:2px} .pr-l b{font-weight:700} .pr-l small{font-size:.78rem}
+.pr-st.ok{color:#a7f3c4!important} .pr-st.warn{color:#ffd0a8!important; font-weight:700}
+.pr-r{display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex:none} .pr-r .num{font-weight:700}
+.pr-acts{display:flex; gap:6px}
+.pr-b{all:unset; cursor:pointer; font:700 .76rem var(--body); padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); color:#fff}
+.pr-b.ok{background:rgba(134,239,172,.25); border-color:rgba(167,243,196,.6)}
+.pr-b:hover{background:rgba(255,255,255,.28)}
+#fp-sav > .panel:first-child,#fp-cred > .panel:first-child,#fp-subs > .panel:first-child{margin-top:4px}
 </style>
 </head>
 <body data-tab="home">
@@ -1208,9 +1218,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
     <button class="back" type="button" data-go="home">← Accueil</button>
     <div class="seg fnav" id="fnav" role="group" aria-label="Rubriques des finances">
       <button type="button" data-p="month" aria-pressed="true">Mois</button>
-      <button type="button" data-p="sav" aria-pressed="false">Épargne</button>
-      <button type="button" data-p="cred" aria-pressed="false">Crédits</button>
-      <button type="button" data-p="subs" aria-pressed="false" aria-label="Abonnements"><span class="fn-l">Abonnements</span><span class="fn-s">Abos</span></button>
+      <button type="button" data-p="charges" aria-pressed="false">Charges</button>
     </div>
     <div id="fp-month">
     <div class="stepper">
@@ -1232,11 +1240,30 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
         <div class="bgrid" id="b-inputs"></div>
       </div>
     </div>
+    <div class="panel" id="prel-p"><div class="phead"><h3>Prélèvements du mois</h3><span class="k-chip" id="prel-chip"></span></div><div id="prel-list"></div></div>
     <div class="panel" id="fin-ops"><div class="phead"><h3 id="fin-lh">Opérations du mois</h3><span id="fin-fchip"></span></div>
       <div class="fsearch"><input id="fin-q" type="search" placeholder="Rechercher dans toutes les opérations…" autocomplete="off" aria-label="Rechercher une opération"></div>
       <div id="fin-list"></div></div>
-    <details class="panel" id="rec-panel">
-      <summary><h3>Dépenses et revenus récurrents</h3></summary>
+    <button type="button" class="fin-fab" id="fin-fab" aria-label="Ajouter une opération">+</button>
+    </div>
+    <div id="fp-sav" hidden>
+      <div class="panel" id="sv-goal"></div>
+      <div class="panel"><div class="phead"><h3>Mes enveloppes</h3><button class="plus" type="button" id="sv-add" aria-label="Ajouter une enveloppe" style="width:34px;height:34px;font-size:1.3rem">+</button></div><div id="sv-envs"></div></div>
+      <div class="panel" id="sv-plan-p"><div class="phead"><h3>Plan investissement</h3><label class="link" for="sv-file" style="cursor:pointer;color:var(--accent);font:600 .88rem var(--body)">Importer</label></div><div id="sv-plan"></div>
+        <input type="file" id="sv-file" accept=".json,application/json" hidden></div>
+    </div>
+    <div id="fp-cred" hidden>
+      <div class="panel" id="cr-head"></div>
+      <div class="panel"><div class="phead"><h3>Mes crédits</h3><span style="display:flex;align-items:center;gap:14px"><label class="link" for="cr-file" style="cursor:pointer;color:var(--accent);font:600 .88rem var(--body)">Importer</label><input type="file" id="cr-file" accept=".json,application/json" hidden><button class="plus" type="button" id="cr-add" aria-label="Ajouter un crédit" style="width:34px;height:34px;font-size:1.3rem">+</button></span></div><div id="cr-list"></div></div>
+    </div>
+    <div id="fp-chead" class="panel" hidden></div>
+    <div id="fp-subs" hidden>
+      <div class="panel" id="su-head"></div>
+      <div class="panel"><div class="phead"><h3>Mes abonnements</h3><button class="plus" type="button" id="su-add" aria-label="Ajouter un abonnement" style="width:34px;height:34px;font-size:1.3rem">+</button></div><div id="su-list"></div></div>
+    </div>
+    <div id="fp-rec" hidden>
+    <details class="panel" id="rec-panel" open>
+      <summary><h3>Autres récurrents (loyer, salaire…)</h3></summary>
       <p class="note" id="rec-total" style="margin-bottom:8px"></p>
       <div id="rec-list"></div>
       <form id="rec-form" novalidate style="display:flex;flex-direction:column;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
@@ -1251,24 +1278,9 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
           <label for="r-cat" class="wide">Catégorie<select id="r-cat"></select></label>
         </div>
         <button class="primary" type="submit" id="r-submit">Ajouter la dépense récurrente</button>
-        <p class="note">Elle s'ajoute toute seule à tes opérations chaque mois, le jour indiqué.</p>
+        <p class="note">Chaque mois, elle apparaît dans « Prélèvements du mois » : tu confirmes quand elle est vraiment passée.</p>
       </form>
     </details>
-    <button type="button" class="fin-fab" id="fin-fab" aria-label="Ajouter une opération">+</button>
-    </div>
-    <div id="fp-sav" hidden>
-      <div class="panel" id="sv-goal"></div>
-      <div class="panel"><div class="phead"><h3>Mes enveloppes</h3><button class="plus" type="button" id="sv-add" aria-label="Ajouter une enveloppe" style="width:34px;height:34px;font-size:1.3rem">+</button></div><div id="sv-envs"></div></div>
-      <div class="panel" id="sv-plan-p"><div class="phead"><h3>Plan investissement</h3><label class="link" for="sv-file" style="cursor:pointer;color:var(--accent);font:600 .88rem var(--body)">Importer</label></div><div id="sv-plan"></div>
-        <input type="file" id="sv-file" accept=".json,application/json" hidden></div>
-    </div>
-    <div id="fp-cred" hidden>
-      <div class="panel" id="cr-head"></div>
-      <div class="panel"><div class="phead"><h3>Mes crédits</h3><span style="display:flex;align-items:center;gap:14px"><label class="link" for="cr-file" style="cursor:pointer;color:var(--accent);font:600 .88rem var(--body)">Importer</label><input type="file" id="cr-file" accept=".json,application/json" hidden><button class="plus" type="button" id="cr-add" aria-label="Ajouter un crédit" style="width:34px;height:34px;font-size:1.3rem">+</button></span></div><div id="cr-list"></div></div>
-    </div>
-    <div id="fp-subs" hidden>
-      <div class="panel" id="su-head"></div>
-      <div class="panel"><div class="phead"><h3>Mes abonnements</h3><button class="plus" type="button" id="su-add" aria-label="Ajouter un abonnement" style="width:34px;height:34px;font-size:1.3rem">+</button></div><div id="su-list"></div></div>
     </div>
   </section>
 
@@ -1679,6 +1691,19 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
         <p class="note">La relance est programmée automatiquement 7 jours après l'envoi.</p>
       </form>
 </dialog>
+<dialog class="modal" id="pa-dialog" aria-labelledby="pa-h">
+  <div class="phead"><h3 id="pa-h">Ajuster le prélèvement</h3><button class="mclose" type="button" id="pa-close" aria-label="Fermer">×</button></div>
+  <form id="pa-form" novalidate style="display:flex;flex-direction:column;gap:12px">
+    <div class="grid">
+      <label for="pa-date">Date réelle<input id="pa-date" type="date"></label>
+      <label for="pa-amt">Montant (€)<input id="pa-amt" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="seg" id="pa-scope"><button type="button" data-v="once" aria-pressed="true">Ce mois seulement</button><button type="button" data-v="all" aria-pressed="false">Tous les mois</button></div>
+    <p class="note" id="pa-note"></p>
+    <button class="primary" type="submit">Enregistrer</button>
+    <button class="ghost" type="button" id="pa-reset" hidden>Revenir à la date habituelle</button>
+  </form>
+</dialog>
 <dialog class="modal" id="fe-dialog" aria-labelledby="fe-h">
   <div class="phead"><h3 id="fe-h">Modifier l'opération</h3><button class="mclose" type="button" id="fe-close" aria-label="Fermer">×</button></div>
   <form id="fe-form" novalidate style="display:flex;flex-direction:column;gap:12px">
@@ -1854,13 +1879,13 @@ var CATS={
   in:["Salaire","Aides","Ventes","Remboursement","Autre"]
 };
 
-var state={settings:{},fin:{},cal:{},act:{},rec:[],finSkip:{},jobs:[],body:[],p30:[],books:[],plan:{},inbox:[],subs:[],credits:[],products:[],meds:{list:[],log:{}},shop:{items:[],cat:{},store:"",trips:[]},sav:{envs:[],plan:[],goal:100000},c1:{start:"2026-11-16",bias:[],vocab:[],reviewed:""}};
+var state={settings:{},fin:{},cal:{},act:{},rec:[],finSkip:{},finMove:{},jobs:[],body:[],p30:[],books:[],plan:{},inbox:[],subs:[],credits:[],products:[],meds:{list:[],log:{}},shop:{items:[],cat:{},store:"",trips:[]},sav:{envs:[],plan:[],goal:100000},c1:{start:"2026-11-16",bias:[],vocab:[],reviewed:""}};
 var ui={tab:"home",month:today().slice(0,7),day:today(),finType:"out"};
 
 /* ---------- stockage local ---------- */
 var LS="carnet-joseph-v1";
 function loadLocal(){
-  try{var r=localStorage.getItem(LS);if(r){var p=JSON.parse(r);if(p&&typeof p==="object"){state={settings:p.settings||{},fin:p.fin||{},cal:p.cal||{},rec:Array.isArray(p.rec)?p.rec:[],finSkip:p.finSkip||{},jobs:Array.isArray(p.jobs)?p.jobs:[],act:p.act&&typeof p.act==="object"?p.act:{},body:Array.isArray(p.body)?p.body:[],p30:Array.isArray(p.p30)?p.p30:[],books:Array.isArray(p.books)?p.books:[],plan:p.plan&&typeof p.plan==="object"?p.plan:{},inbox:Array.isArray(p.inbox)?p.inbox:[],subs:Array.isArray(p.subs)?p.subs:[],credits:Array.isArray(p.credits)?p.credits:[],products:[],meds:mdNorm(p.meds),shop:shNorm(p.shop),sav:savNorm(p.sav),c1:c1Norm(p.c1)}}}}catch(e){}
+  try{var r=localStorage.getItem(LS);if(r){var p=JSON.parse(r);if(p&&typeof p==="object"){state={settings:p.settings||{},fin:p.fin||{},cal:p.cal||{},rec:Array.isArray(p.rec)?p.rec:[],finSkip:p.finSkip||{},finMove:p.finMove||{},jobs:Array.isArray(p.jobs)?p.jobs:[],act:p.act&&typeof p.act==="object"?p.act:{},body:Array.isArray(p.body)?p.body:[],p30:Array.isArray(p.p30)?p.p30:[],books:Array.isArray(p.books)?p.books:[],plan:p.plan&&typeof p.plan==="object"?p.plan:{},inbox:Array.isArray(p.inbox)?p.inbox:[],subs:Array.isArray(p.subs)?p.subs:[],credits:Array.isArray(p.credits)?p.credits:[],products:[],meds:mdNorm(p.meds),shop:shNorm(p.shop),sav:savNorm(p.sav),c1:c1Norm(p.c1)}}}}catch(e){}
 
 }
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
@@ -1919,7 +1944,7 @@ function bodyFor(key){
   if(key==="shop")return {items:state.shop.items,cat:state.shop.cat,store:state.shop.store,trips:state.shop.trips};
   if(key==="savings")return {envs:state.sav.envs,plan:state.sav.plan,goal:state.sav.goal};
   var b={items:(state[key.slice(0,3)][key.slice(4)]||[])};
-  if(key.slice(0,3)==="fin"){var sk=state.finSkip[key.slice(4)];if(sk&&sk.length)b.skipped=sk}
+  if(key.slice(0,3)==="fin"){var sk=state.finSkip[key.slice(4)];if(sk&&sk.length)b.skipped=sk;var mv=(state.finMove||{})[key.slice(4)];if(mv&&Object.keys(mv).length)b.moved=mv}
   if(key.slice(0,3)==="cal"){var ac=state.act[key.slice(4)];if(ac&&Object.keys(ac).length)b.active=ac}
   return b;
 }
@@ -1941,6 +1966,7 @@ function applyDoc(key,body){
   else if(key==="plan")state.plan=body&&body.days&&typeof body.days==="object"?body.days:{};
   else if(/^(fin|cal)-\d{4}-\d{2}$/.test(key)){state[key.slice(0,3)][key.slice(4)]=Array.isArray(body&&body.items)?body.items:[];
     if(key.slice(0,3)==="cal"){if(body&&body.active&&typeof body.active==="object")state.act[key.slice(4)]=body.active;else delete state.act[key.slice(4)]}
+    if(key.slice(0,3)==="fin"){state.finMove=state.finMove||{};if(body&&body.moved&&typeof body.moved==="object")state.finMove[key.slice(4)]=body.moved;else delete state.finMove[key.slice(4)];}
     if(key.slice(0,3)==="fin"){if(Array.isArray(body&&body.skipped))state.finSkip[key.slice(4)]=body.skipped;else delete state.finSkip[key.slice(4)]}
   }
 }
@@ -2218,7 +2244,8 @@ function delFin(m,id){
 /* ---------- récurrentes ---------- */
 var recType="out";
 function daysIn(m){var p=m.split("-").map(Number);return new Date(p[0],p[1],0).getDate()}
-function recDate(r,m){return m+"-"+pad(Math.min(r.day,daysIn(m)))}
+function recDate(r,m){var mv=(state.finMove||{})[m],o=mv&&mv[recOpId(r,m)];if(o&&o.date)return o.date;return m+"-"+pad(Math.min(r.day,daysIn(m)))}
+function recAmt(r,m){var mv=(state.finMove||{})[m],o=mv&&mv[recOpId(r,m)];return o&&o.amount>0?o.amount:r.amount}
 function recOpId(r,m){return "r-"+r.id+"-"+m}
 function recApplies(r,m){return r.start<=m&&(r.every!=="year"||+m.slice(5)===+r.month)}
 function subRecs(){return state.subs.map(function(x){return {id:x.id,label:x.name,amount:x.amount,type:"out",cat:x.cat||"Abonnements",day:x.day,start:x.start,every:x.cycle==="year"?"year":"month",month:x.month,sub:x.id}})}
@@ -2229,6 +2256,8 @@ function recPosted(r,m){
   return (state.fin[m]||[]).some(function(x){return x.id===id})||((state.finSkip[m]||[]).indexOf(id)>=0);
 }
 function applyRecurring(){
+  // Les prélèvements ne passent plus tout seuls : ils attendent ta confirmation dans « Prélèvements du mois ».
+  return;
   var t=today(),cur=t.slice(0,7),touched={};
   allRec().forEach(function(r){
     for(var k=-2;k<=0;k++){
@@ -2247,7 +2276,7 @@ function pendingRec(m){
   // récurrentes pas encore passées pour ce mois (mois en cours ou futur)
   if(m<today().slice(0,7))return [];
   return allRec().filter(function(r){return recApplies(r,m)&&!recPosted(r,m)})
-    .map(function(r){return {r:r,date:recDate(r,m)}})
+    .map(function(r){return {r:Object.assign({},r,{amount:recAmt(r,m)}),date:recDate(r,m)}})
     .sort(function(a,b){return a.date<b.date?-1:1});
 }
 function fillRecCats(){
@@ -2385,7 +2414,7 @@ function renderFin(){
   $("#m-label").textContent=monthLabel(ui.month);
   renderHome();
   var C=finCalc(ui.month),items=C.items,inc=C.inc,out=C.out,byCat=C.byCat,bal=C.bal;
-  renderFinHero(C);
+  renderFinHero(C);renderPrel();
   $("#fin-tiles").innerHTML=
     '<div class="tile"><small>Entrées</small><b class="good">'+eur.format(inc)+'</b></div>'+
     '<div class="tile"><small>Sorties</small><b class="bad">'+eur.format(out)+'</b></div>'+
@@ -2538,9 +2567,77 @@ ui.finPane="month";
 function setFinPane(p){
   ui.finPane=p;
   document.querySelectorAll("#fnav button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===p?"true":"false")});
-  $("#fp-month").hidden=p!=="month";$("#fp-sav").hidden=p!=="sav";$("#fp-subs").hidden=p!=="subs";$("#fp-cred").hidden=p!=="cred";
+  if(p!=="month")p="charges";ui.finPane=p;
+  document.querySelectorAll("#fnav button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===p?"true":"false")});
+  var ch=p==="charges";$("#fp-month").hidden=ch;["#fp-chead","#fp-subs","#fp-cred","#fp-sav","#fp-rec"].forEach(function(x){$(x).hidden=!ch});
+  if(ch){var prev=$("#fp-month");["#fp-chead","#fp-subs","#fp-cred","#fp-sav","#fp-rec"].forEach(function(x){var n=$(x);prev.parentNode.insertBefore(n,prev.nextSibling);prev=n});renderCHead()}
 }
 $("#fnav").addEventListener("click",function(e){var b=e.target.closest("button[data-p]");if(b)setFinPane(b.dataset.p)});
+
+/* ---------- prélèvements du mois (confirmation manuelle) ---------- */
+function prelItems(m){
+  return allRec().filter(function(r){return recApplies(r,m)}).map(function(r){
+    var id=recOpId(r,m),op=(state.fin[m]||[]).filter(function(x){return x.id===id})[0],sk=(state.finSkip[m]||[]).indexOf(id)>=0;
+    return {r:r,id:id,op:op,skip:sk,date:op?op.date:recDate(r,m),amount:op?op.amount:recAmt(r,m)};
+  }).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+}
+function prelSrc(r){
+  if(r.sub)return {list:state.subs,key:"subs",id:r.sub,day:"day",amt:"amount"};
+  if(r.env)return {list:state.sav.envs,key:"savings",id:r.env,day:"day",amt:"monthly"};
+  if(r.credit)return {list:state.credits,key:"credits",id:r.credit,day:"day",amt:"monthly"};
+  return {list:state.rec,key:"recurring",id:r.id,day:"day",amt:"amount"};
+}
+function prelKind(r){return r.sub?"Abonnement":r.env?"Épargne":r.credit?"Crédit":r.type==="in"?"Revenu":"Récurrent"}
+function renderPrel(){
+  var el=$("#prel-list");if(!el)return;var m=ui.month,t=today(),L=prelItems(m);
+  $("#prel-p").hidden=!L.length;if(!L.length){el.innerHTML="";return}
+  var todo=L.filter(function(x){return !x.op&&!x.skip}),late=todo.filter(function(x){return x.date<=t}).length;
+  $("#prel-chip").textContent=todo.length?(late?late+" à vérifier":todo.length+" à venir"):"Tout est passé ✓";
+  $("#prel-chip").className="k-chip"+(late?" warn":"");
+  el.innerHTML=L.map(function(x){
+    var st=x.op?'<span class="pr-st ok">✓ Passé le '+esc(fd(x.date))+'</span>':x.skip?'<span class="pr-st">Pas ce mois</span>':x.date<=t?'<span class="pr-st warn">Prévu le '+esc(fd(x.date))+' · passé ?</span>':'<span class="pr-st">Prévu le '+esc(fd(x.date))+'</span>';
+    var acts=x.op||x.skip?'<button type="button" class="pr-b" data-pr="undo" data-id="'+x.id+'">Annuler</button>':
+      '<button type="button" class="pr-b ok" data-pr="ok" data-id="'+x.id+'" aria-label="Confirmer le prélèvement">✓ Passé</button><button type="button" class="pr-b" data-pr="adj" data-id="'+x.id+'">Ajuster</button><button type="button" class="pr-b" data-pr="skip" data-id="'+x.id+'" aria-label="Pas ce mois">✕</button>';
+    return '<div class="pr-row'+(x.op||x.skip?" done":"")+'"><div class="pr-l"><b>'+esc(x.r.label)+'</b><small>'+prelKind(x.r)+' · '+st+'</small></div><div class="pr-r"><span class="num'+(x.r.type==="in"?" good":"")+'">'+(x.r.type==="in"?"+ ":"− ")+eur.format(x.amount)+'</span><div class="pr-acts">'+acts+'</div></div></div>';
+  }).join("");
+}
+function prelFind(id){var m=ui.month;return prelItems(m).filter(function(x){return x.id===id})[0]}
+$("#prel-list").addEventListener("click",function(e){
+  var b=e.target.closest("[data-pr]");if(!b)return;var m=ui.month,x=prelFind(b.dataset.id);if(!x)return;var a=b.dataset.pr;
+  if(a==="ok"){var d=x.date>today()?today():x.date;(state.fin[m]=state.fin[m]||[]).push({id:x.id,date:d,label:x.r.label,amount:x.amount,type:x.r.type,cat:x.r.cat,rec:x.r.id});
+    persist("fin-"+m);renderFin();toast(x.r.label+" : passé",function(){state.fin[m]=state.fin[m].filter(function(o){return o.id!==x.id});persist("fin-"+m);renderFin()})}
+  else if(a==="skip"){(state.finSkip[m]=state.finSkip[m]||[]).push(x.id);persist("fin-"+m);renderFin();toast(x.r.label+" : pas ce mois",function(){state.finSkip[m]=state.finSkip[m].filter(function(i){return i!==x.id});persist("fin-"+m);renderFin()})}
+  else if(a==="undo"){state.fin[m]=(state.fin[m]||[]).filter(function(o){return o.id!==x.id});if(state.finSkip[m])state.finSkip[m]=state.finSkip[m].filter(function(i){return i!==x.id});persist("fin-"+m);renderFin()}
+  else if(a==="adj")paOpen(x);
+});
+var paDlg=$("#pa-dialog"),paCur=null,paScope="once";
+function paSetScope(v){paScope=v;[].forEach.call(document.querySelectorAll("#pa-scope button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v))});
+  $("#pa-note").textContent=v==="all"?"La date (jour du mois) et le montant changent pour ce mois et les suivants.":"Seulement pour "+monthLabel(ui.month).toLowerCase()+". Le mois prochain reprend la date habituelle."}
+function paOpen(x){paCur=x;$("#pa-h").textContent=x.r.label;$("#pa-date").value=x.date;$("#pa-amt").value=String(x.amount).replace(".",",");
+  var mv=(state.finMove[ui.month]||{})[x.id];$("#pa-reset").hidden=!mv;paSetScope("once");if(paDlg.showModal)paDlg.showModal();else paDlg.setAttribute("open","")}
+$("#pa-close").addEventListener("click",function(){paDlg.close()});
+$("#pa-scope").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b)paSetScope(b.dataset.v)});
+$("#pa-reset").addEventListener("click",function(){var m=ui.month;if(state.finMove[m]){delete state.finMove[m][paCur.id];if(!Object.keys(state.finMove[m]).length)delete state.finMove[m]}persist("fin-"+m);paDlg.close();renderFin()});
+$("#pa-form").addEventListener("submit",function(e){
+  e.preventDefault();var x=paCur,m=ui.month,d=$("#pa-date").value,amt=parseFloat(String($("#pa-amt").value).replace(/\s/g,"").replace(",","."));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){flash("#pa-date");return}if(!(amt>0)){flash("#pa-amt");return}
+  if(paScope==="all"){
+    var S=prelSrc(x.r),it=S.list.filter(function(o){return o.id===S.id})[0];
+    if(it){it[S.day]=+d.slice(8);it[S.amt]=amt;persist(S.key)}
+    if(state.finMove[m])delete state.finMove[m][x.id];
+    if(d.slice(0,7)!==m){state.finMove[m]=state.finMove[m]||{};state.finMove[m][x.id]={date:d}}
+  }else{state.finMove[m]=state.finMove[m]||{};state.finMove[m][x.id]={date:d,amount:amt}}
+  if(state.finMove[m]&&!Object.keys(state.finMove[m]).length)delete state.finMove[m];
+  persist("fin-"+m);paDlg.close();renderFin();
+  if(typeof renderSubs==="function")renderSubs();if(typeof renderCred==="function")renderCred();if(typeof renderSav==="function")renderSav();
+  toast(paScope==="all"?"Modifié pour tous les mois":"Modifié pour ce mois");
+});
+function renderCHead(){
+  var el=$("#fp-chead");if(!el)return;var out=0,inc=0,n=0;
+  allRec().forEach(function(r){var mo=r.every==="year"?r.amount/12:r.amount;if(r.type==="in")inc+=mo;else{out+=mo;n++}});
+  el.innerHTML='<div class="phead"><h3>Mes charges fixes</h3></div><div class="tiles"><div class="tile"><small>Sorties par mois</small><b>'+eur.format(out)+'</b></div><div class="tile"><small>Revenus fixes</small><b class="good">'+eur.format(inc)+'</b></div></div>'+
+    '<p class="note" style="margin-top:10px">'+n+' prélèvement'+(n>1?"s":"")+' : abonnements, crédits, épargne et autres récurrents, réunis ici. Chaque mois, tu les confirmes dans Mois → « Prélèvements du mois ».</p>';
+}
 /* ---------- épargne ---------- */
 function envBal(e){
   var bal=+e.balance||0,t=today();
@@ -3602,12 +3699,12 @@ function renderModel(){
 $("#bm-date").addEventListener("change",function(){bmui.date=this.value;renderModel()});
 $("#bm-cmp").addEventListener("change",function(){bmui.cmp=this.value;renderModel()});
 /* ---------- sauvegardes ---------- */
-function snapData(){return {app:"carnet-joseph",v:3,exported:today(),settings:state.settings,fin:state.fin,cal:state.cal,rec:state.rec,finSkip:state.finSkip,jobs:state.jobs,act:state.act,body:state.body,p30:state.p30,books:state.books,plan:state.plan,inbox:state.inbox,subs:state.subs,credits:state.credits,products:state.products,meds:state.meds,shop:state.shop,sav:state.sav,c1:state.c1}}
+function snapData(){return {app:"carnet-joseph",v:3,exported:today(),settings:state.settings,fin:state.fin,cal:state.cal,rec:state.rec,finSkip:state.finSkip,finMove:state.finMove,jobs:state.jobs,act:state.act,body:state.body,p30:state.p30,books:state.books,plan:state.plan,inbox:state.inbox,subs:state.subs,credits:state.credits,products:state.products,meds:state.meds,shop:state.shop,sav:state.sav,c1:state.c1}}
 function restoreData(p,full){
   var ok=function(o){return o&&typeof o==="object"};
   if(!ok(p)||(!p.fin&&!p.cal&&!p.jobs&&!p.body&&!p.p30&&!p.books&&!p.plan&&!p.subs&&!p.sav&&!p.credits&&!p.products&&!p.meds&&!p.shop&&!p.c1))return false;
   var before=allKeys();
-  if(full)state={settings:{},fin:{},cal:{},act:{},rec:[],finSkip:{},jobs:[],body:[],p30:[],books:[],plan:{},inbox:[],subs:[],credits:[],products:[],meds:{list:[],log:{}},shop:{items:[],cat:{},store:"",trips:[]},sav:{envs:[],plan:[],goal:100000},c1:{start:"2026-11-16",bias:[],vocab:[],reviewed:""}};
+  if(full)state={settings:{},fin:{},cal:{},act:{},rec:[],finSkip:{},finMove:{},jobs:[],body:[],p30:[],books:[],plan:{},inbox:[],subs:[],credits:[],products:[],meds:{list:[],log:{}},shop:{items:[],cat:{},store:"",trips:[]},sav:{envs:[],plan:[],goal:100000},c1:{start:"2026-11-16",bias:[],vocab:[],reviewed:""}};
   if(ok(p.settings))state.settings=Object.assign({},p.settings);
   if(Array.isArray(p.rec))state.rec=p.rec;
   if(Array.isArray(p.jobs))state.jobs=p.jobs;
@@ -3625,6 +3722,7 @@ function restoreData(p,full){
   if(ok(p.sav))state.sav=savNorm(p.sav);
   if(ok(p.c1))state.c1=c1Norm(p.c1);
   if(ok(p.finSkip))state.finSkip=p.finSkip;
+  if(ok(p.finMove))state.finMove=p.finMove;
   ["fin","cal"].forEach(function(k){if(ok(p[k]))Object.keys(p[k]).forEach(function(m){if(/^\d{4}-\d{2}$/.test(m)&&Array.isArray(p[k][m]))state[k][m]=p[k][m]})});
   var keys=allKeys();before.forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)});
   keys.forEach(persist);
@@ -4754,6 +4852,8 @@ function helloBrief(){
   var over=Object.keys(C.bud).filter(function(c){return (C.byCat[c]||0)>C.bud[c]});
   if(over.length)out.push({go:"fin",c:"#ffb38a",t:"Budget dépassé : "+over.slice(0,2).join(", ")});
   var R=rav();if(R&&R.perDay<10&&end>=0)out.push({go:"fin",c:"#ffb38a",t:"Reste à vivre serré : "+eur.format(Math.max(0,R.perDay))+" par jour jusqu'à la fin du mois"});
+  var pl=prelItems(td.slice(0,7)).filter(function(x){return !x.op&&!x.skip&&x.date<=td});
+  if(pl.length)out.push({go:"fin",c:"#ffb38a",t:pl.length+" prélèvement"+(pl.length>1?"s":"")+" à vérifier ("+pl.slice(0,2).map(function(x){return x.r.label}).join(", ")+(pl.length>2?"…":"")+")"});
   subsDue().forEach(function(o){out.push({go:"fin:subs",c:"#ffb38a",t:o.x.name+" "+(o.x.cycle==="year"?"se renouvelle":"est prélevé")+" "+inDays(o.d)+" ("+eur.format(o.x.amount)+")"})});
   // pesée
   var WMb=state.settings.bodyMode==="waist",bl=bodyLast(WMb?"waist":"w");if(bl){var since=Math.round((parseYmd(td)-parseYmd(bl.list[bl.i].date))/864e5);if(since>=7)out.push({go:"body",c:"#9cbcff",t:(WMb?"Tour de taille : dernière mesure il y a ":"Pesée : dernière il y a ")+since+" jours"})}
