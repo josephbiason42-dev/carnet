@@ -1985,6 +1985,7 @@ function bodyFor(key){
   if(key==="meds")return {list:state.meds.list,log:state.meds.log};
   if(key==="shop")return {items:state.shop.items,cat:state.shop.cat,store:state.shop.store,trips:state.shop.trips};
   if(key==="savings")return {envs:state.sav.envs,plan:state.sav.plan,goal:state.sav.goal};
+  if(!/^(fin|cal)-\d{4}-\d{2}$/.test(key))return null;
   var b={items:(state[key.slice(0,3)][key.slice(4)]||[])};
   if(key.slice(0,3)==="fin"){var sk=state.finSkip[key.slice(4)];if(sk&&sk.length)b.skipped=sk;var mv=(state.finMove||{})[key.slice(4)];if(mv&&Object.keys(mv).length)b.moved=mv}
   if(key.slice(0,3)==="cal"){var ac=state.act[key.slice(4)];if(ac&&Object.keys(ac).length)b.active=ac}
@@ -2116,7 +2117,10 @@ function pull(){
       sync.firstPull=false;lsSet("carnet-synced-once",true);
     }
     var changed=false;
+    var known=["settings","recurring","jobs","body","p30","books","c1","plan","inbox","subs","credits","products","meds","shop","savings"];
     Object.keys(remote).forEach(function(k){
+      // un document inconnu (ajouté à la main en ligne) ne doit jamais bloquer la synchro
+      if(known.indexOf(k)<0&&!/^(fin|cal)-\d{4}-\d{2}$/.test(k))return;
       if(k==="settings"&&dirty[k]){var mg=mergeSettings(remote[k],state.settings,setBase());if(JSON.stringify(mg)!==JSON.stringify(state.settings)){state.settings=mg;changed=true}return}
       if(dirty[k])return;
       if(k==="settings")setBaseSave(remote[k]);
