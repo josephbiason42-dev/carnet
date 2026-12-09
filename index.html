@@ -1030,6 +1030,50 @@ button.pg-trip.rt:focus-visible{outline:2px solid #9cbcff}
 .c1-quote{font-style:italic;margin-top:6px}
 .sh-simple{cursor:pointer;-webkit-tap-highlight-color:transparent}.sh-simple .sh-n b{font-size:1rem}.sh-simple.done .sh-n b{text-decoration:line-through;opacity:.55}
 .jchk{flex-direction:row!important;align-items:center;gap:10px;font-weight:600}.jchk input{width:20px;height:20px;accent-color:var(--accent)}
+
+/* ================= thème verre sombre · accent bleu (inspiré Fixora) ================= */
+:root{--ink:#f1f3f7; --muted:#8a90a0; --line:rgba(255,255,255,.08); --soft:rgba(255,255,255,.04);
+  --fin:#3b82f6; --blue2:#3b82f6; --good:#34d399; --glass:rgba(22,24,30,.62); --glass2:rgba(14,15,19,.72)}
+html{background:#0b0c0f}
+body[data-sky] #sky,#sky{--sk0:#0a0b0e}
+#sky .sk1{--sk1:rgba(255,170,90,.10)} #sky .sk2{--sk2:rgba(59,130,246,.10)} #sky .sk3{--sk3:rgba(255,190,120,.06)}
+#sky b{opacity:.9}
+@media (min-width:761px){
+  body::after{background:linear-gradient(160deg, rgba(20,22,27,.92), rgba(10,11,14,.95)); border-color:rgba(255,255,255,.07);
+    box-shadow:0 50px 110px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.5)}
+  .side{background:linear-gradient(180deg, rgba(24,26,32,.9), rgba(14,15,19,.92)); border-color:rgba(255,255,255,.07)}
+}
+.side{-webkit-backdrop-filter:blur(22px) saturate(140%); backdrop-filter:blur(22px) saturate(140%)}
+.panel,.card,.modal{-webkit-backdrop-filter:blur(18px) saturate(130%); backdrop-filter:blur(18px) saturate(130%)}
+.panel{background:linear-gradient(165deg, rgba(36,38,45,.62), rgba(16,17,21,.72)); border:1px solid var(--line); border-radius:18px;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 24px 48px -30px rgba(0,0,0,.95)}
+.card{background:radial-gradient(380px circle at var(--mx,90%) var(--my,-20%), rgba(59,130,246,.09), transparent 55%), linear-gradient(165deg, rgba(38,40,47,.6), rgba(16,17,21,.74));
+  border:1px solid var(--line); border-radius:18px; box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 26px 50px -34px rgba(0,0,0,1)}
+button.card:hover,button.card:focus-visible{border-color:rgba(255,255,255,.15); box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 30px 60px -30px rgba(0,0,0,1), 0 0 28px -12px rgba(59,130,246,.45)}
+.tile{background:linear-gradient(165deg, rgba(40,42,50,.55), rgba(18,19,23,.6)); border:1px solid var(--line); border-radius:14px}
+.tile b{font-weight:700; letter-spacing:-.01em}
+.k-title{color:#e3e6ec}
+.k-chip{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08); color:#b8bdc8}
+/* navigation : onglet actif bleu lumineux */
+.sbtn{color:#8b909c}
+.sbtn:hover,.sbtn:focus-visible{color:#eef0f4; background:rgba(255,255,255,.06)}
+.sbtn.on{color:#fff; background:linear-gradient(135deg, rgba(59,130,246,.55), rgba(37,99,235,.35)); box-shadow:0 0 0 1px rgba(96,165,250,.45) inset, 0 8px 24px -8px rgba(59,130,246,.75)}
+/* segments et filtres */
+.seg{background:rgba(0,0,0,.35); border:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:rgba(59,130,246,.22); color:#dbe7ff; box-shadow:0 0 0 1px rgba(96,165,250,.4) inset}
+.chip{background:rgba(255,255,255,.035); border-color:rgba(255,255,255,.08); color:#c6cad3}
+.chip.on{background:rgba(59,130,246,.2); border-color:rgba(96,165,250,.55); color:#dbe7ff}
+/* boutons */
+button.primary{background:linear-gradient(180deg, #4f8ff7, #2563eb); color:#fff; box-shadow:0 1px 0 rgba(255,255,255,.25) inset, 0 10px 26px -8px rgba(37,99,235,.8)}
+button.primary:hover{filter:brightness(1.08)}
+input,select,textarea{background:rgba(0,0,0,.32); border-color:rgba(255,255,255,.08)}
+input:focus,select:focus,textarea:focus{border-color:rgba(96,165,250,.6); box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.modal{background:linear-gradient(165deg, rgba(30,32,38,.94), rgba(14,15,19,.96)); border-color:rgba(255,255,255,.09); border-radius:20px}
+.fh-mini,.ff-card,.rv-card{background:rgba(0,0,0,.25)}
+/* pastilles de statut teintées */
+.jpill{border-width:1px; padding:3px 11px; background:color-mix(in srgb, currentColor 13%, transparent); border-color:color-mix(in srgb, currentColor 45%, transparent)}
+.st-a{color:#fbbf24} .st-e{color:#60a5fa} .st-i{color:#34d399} .st-o{color:#34d399} .st-ar{color:#f59e0b} .st-rl{color:#a78bfa} .st-r{color:#7b8291}
+.good{color:#34d399}
 </style>
 </head>
 <body data-tab="home">
