@@ -1032,7 +1032,7 @@ button.pg-trip.rt:focus-visible{outline:2px solid #9cbcff}
 .jchk{flex-direction:row!important;align-items:center;gap:10px;font-weight:600}.jchk input{width:20px;height:20px;accent-color:var(--accent)}
 
 /* ================= thème clair transparent + fond d'écran ================= */
-:root{--ink:#fbfcfe; --muted:rgba(250,251,253,.74); --line:rgba(255,255,255,.22); --soft:rgba(255,255,255,.1);
+:root{--ink:#ffffff; --muted:rgba(255,255,255,.9); --line:rgba(255,255,255,.22); --soft:rgba(255,255,255,.1);
   --fin:#4f9cf5; --blue2:#4f9cf5; --surface:rgba(255,255,255,.16); --good:#86efac; --bad:#fca5a5;
   --glass:rgba(44,50,64,.3); --glass-b:rgba(255,255,255,.26)}
 html{background:#c9cfdb}
@@ -1094,6 +1094,12 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,.7); box-s
 .hd-lbl{font-size:.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em} .hd-lbl .warn{color:#ffc58a}
 .hday .dc-main{margin-top:4px} .hday .dc-h{font-size:1.7rem}
 .c-hello{min-height:0}
+/* texte plus opaque */
+.k-chip.warn{background:rgba(255,170,90,.32)!important; border-color:rgba(255,200,150,.6)!important; color:#fff!important}
+body{text-shadow:0 1px 2px rgba(20,24,34,.22)}
+.c-hello .hi,.c-hello p,.h-msg,.hd-lbl,.dc-sub:not(.warn),.dc-nt,.k-lbl,.note,small,.sub{color:rgba(255,255,255,.9)!important}
+.k-big.dim,.dc-h.dim{color:rgba(255,255,255,.6)!important}
+:root{--glass:rgba(40,46,60,.36)}
 </style>
 </head>
 <body data-tab="home">
@@ -4686,15 +4692,7 @@ function helloMessage(){
   var now=new Date(),h=now.getHours(),dow=now.getDay(),td=today(),D=pday(td),its=dayItemsP(td),nowM=h*60+now.getMinutes();
   var fmtB=function(b){return (b.t==="work"?"Travail":(b.label||PT[b.t].n))+" "+(b.start||"")+(b.end&&b.t==="work"?"–"+b.end:"")};
   if(dow===0&&h>=10&&!pday(addDays(monday(td),7)))return {t:"C'est dimanche : prépare ta semaine (horaires, pesée, bilan).",k:"sun"};
-  if(h<12){
-    if(its.length)return {t:"Ta journée : "+its.slice(0,3).map(fmtB).join(" · ")+(its.length>3?"…":""),k:"am"};
-    if(D&&(D.kind==="off"||D.kind==="leave"))return {t:"Jour de repos. Rien de prévu pour l'instant.",k:"am"};
-    return {t:"Bonne journée. Saisis tes horaires pour voir ton programme ici.",k:"am"};
-  }
-  if(h<18){
-    var nx=its.filter(function(b){return tmin(b.start)!=null&&tmin(b.start)>nowM&&!b.done})[0];
-    if(nx)return {t:"Prochain : "+fmtB(nx)+".",k:"pm"};
-  }
+  // le planning du jour est déjà affiché dans le bloc « Aujourd'hui » : pas de doublon ici
   // soir : mini-bilan
   var parts=[],blocks=(D&&D.blocks)||[];
   var sp=blocks.filter(function(b){return b.t==="sport"});
@@ -4704,9 +4702,7 @@ function helloMessage(){
   var x=dayDef(td);if(x)parts.push((x.def>=0?"déficit ":"surplus ")+intf.format(Math.abs(x.def))+" kcal");
   var sent=state.jobs.filter(function(j){return j.date===td}).length;if(sent)parts.push(sent+" candidature"+(sent>1?"s":"")+" envoyée"+(sent>1?"s":""));
   if(h>=18&&parts.length)return {t:"Ta journée : "+parts.join(" · ")+".",k:"eve"};
-  var nx2=its.filter(function(b){return tmin(b.start)!=null&&tmin(b.start)>nowM&&!b.done})[0];
-  if(nx2)return {t:"Prochain : "+fmtB(nx2)+".",k:"pm"};
-  return {t:"Ton argent, ta forme et tes projets, au même endroit.",k:""};
+  return {t:"",k:""};
 }
 function helloBrief(){
   var out=[],td=today(),nowH=new Date().getHours();
@@ -4762,7 +4758,7 @@ function renderHello(){
   }
   var name=myName(),msg=helloMessage(),br=helloBrief().filter(function(x){return modOn(String(x.go).split(":")[0])}),ib=inboxOpen().length;
   $("#clock").textContent=hhmm();
-  var h=name?'<div class="hi">'+greet()+',</div><h2>'+esc(name)+'</h2><p class="h-msg">'+esc(msg.t)+'</p>':'<div class="hi">'+greet()+' !</div><h2>Bienvenue</h2><p class="h-msg">Commence par les réglages : ton prénom et les modules que tu veux utiliser.</p><button type="button" class="ghost" data-go="set" style="margin:4px 0 10px">Ouvrir les réglages →</button>';
+  var h=name?'<div class="hi">'+greet()+',</div><h2>'+esc(name)+'</h2>'+(msg.t?'<p class="h-msg">'+esc(msg.t)+'</p>':''):'<div class="hi">'+greet()+' !</div><h2>Bienvenue</h2><p class="h-msg">Commence par les réglages : ton prénom et les modules que tu veux utiliser.</p><button type="button" class="ghost" data-go="set" style="margin:4px 0 10px">Ouvrir les réglages →</button>';
   var D0h=pday(today());if(!(D0h&&D0h.kind))br=br.filter(function(x){return !/horaires/i.test(x.t)});
   if(ib)br.push({go:"inbox",c:"#c4b5ff",t:ib+" note"+(ib>1?"s":"")+" dans ta boîte de réception"});
   h+='<div class="hday" id="hello-day" data-go="plan" role="button" tabindex="0" aria-label="Ouvrir le planning"></div>';
