@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashboard</title>
 <meta name="theme-color" content="#05070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,6 +28,10 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+a,button,label,input,select,textarea,summary,[role="button"]{touch-action:manipulation}
+.skip{position:fixed; left:12px; top:-60px; z-index:200; padding:10px 14px; border-radius:10px; background:var(--fin); color:#fff; font:700 .9rem var(--body); text-decoration:none}
+.skip:focus{top:max(12px, env(safe-area-inset-top))}
+main.wrap:focus{outline:none}
 html,body{margin:0}
 html{background:#05070d}
 body{min-height:100vh; color:var(--ink); font:16px/1.45 var(--body); font-variant-numeric:tabular-nums; --accent:var(--fin);
@@ -120,10 +124,12 @@ body[data-tab="home"] .top{display:none}
   box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 30px 60px -36px rgba(0,0,0,.95);
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
   transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s}
-button.card{cursor:pointer}
-button.card:hover,button.card:focus-visible{--ty:-6px; border-color:rgba(120,160,255,.42);
+.card.is-link{cursor:pointer}
+.card.is-link:hover,.card.is-link:has(.k-go:focus-visible){--ty:-6px; border-color:rgba(120,160,255,.42);
   box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 40px 70px -34px rgba(0,0,0,1), 0 0 34px -6px rgba(91,140,255,.45)}
-button.card:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
+.card.is-link:has(.k-go:focus-visible){outline:2px solid var(--accent); outline-offset:4px}
+.k-go{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; padding:0; margin:0}
+body.h-edit .k-go{display:none}
 .k-title{font-weight:700; font-size:1rem; display:flex; justify-content:space-between; align-items:center; gap:10px}
 .k-chip{font-size:.75rem; font-weight:600; color:#aab6d6; background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:999px; padding:4px 11px; white-space:nowrap}
 .k-chip.warn{color:#ffb38a; border-color:rgba(255,138,76,.4)}
@@ -133,7 +139,7 @@ button.card:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
 .k-mid{font-weight:800; font-size:1.6rem; letter-spacing:-.01em; white-space:nowrap}
 .k-lbl{font-size:.82rem; color:var(--muted); margin-top:4px}
 .k-open{position:absolute; right:22px; bottom:20px; font-size:.8rem; font-weight:700; color:#9cbcff; opacity:0; transform:translateX(-6px); transition:opacity .3s, transform .3s}
-button.card:hover .k-open,button.card:focus-visible .k-open{opacity:1; transform:none}
+.card.is-link:hover .k-open,.card.is-link:has(.k-go:focus-visible) .k-open{opacity:1; transform:none}
 /* bonjour */
 .c-hello h2{all:unset; display:block; font-weight:800; font-size:2rem; letter-spacing:-.02em}
 .c-hello .hi{color:var(--muted); font-size:1rem}
@@ -267,7 +273,7 @@ button.card:hover .k-open,button.card:focus-visible .k-open{opacity:1; transform
 .fq-freq{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px}
 .fq-freq .chip{white-space:nowrap}
 .ci{flex:none; width:36px; height:36px; border-radius:12px; display:grid; place-items:center; font-size:1.05rem; background:color-mix(in srgb, var(--cc) 22%, transparent); border:1px solid color-mix(in srgb, var(--cc) 40%, transparent)}
-.op{display:flex; align-items:center; gap:12px; padding:9px 0; cursor:pointer; border-bottom:1px solid var(--line)}
+.op{display:flex; align-items:center; gap:12px; padding:9px 0; cursor:pointer; border-bottom:1px solid var(--line); content-visibility:auto; contain-intrinsic-size:auto 58px}
 .op:last-child{border-bottom:0}
 .op:hover .op-l b{color:#cfd8ff}
 .op-l{flex:1; min-width:0} .op-l b{display:block; font-weight:600; font-size:.95rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .op-l small{display:block; color:var(--muted); font-size:.76rem}
@@ -288,7 +294,7 @@ button.card:hover .k-open,button.card:focus-visible .k-open{opacity:1; transform
 .bud-r.over b{color:var(--bad)}
 .fchip{display:inline-flex; align-items:center; gap:6px; font-size:.78rem; padding:4px 6px 4px 10px; border-radius:999px; background:rgba(91,140,255,.15); border:1px solid rgba(91,140,255,.35)}
 .fchip button{all:unset; cursor:pointer; padding:0 4px; font-size:1rem; line-height:1}
-@media (max-width:760px){dialog.sheet{margin:auto 0 0; width:100%; max-width:100%; max-height:92vh; border-radius:22px 22px 0 0; padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media (max-width:760px){dialog.sheet{margin:auto 0 0; width:100%; max-width:100%; max-height:92vh; max-height:92dvh; border-radius:22px 22px 0 0; padding-bottom:calc(18px + env(safe-area-inset-bottom))}
   dialog.sheet[open]{animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}}
 @keyframes sheetUp{from{transform:translateY(40px); opacity:.4}to{transform:none; opacity:1}}
 .md-take{all:unset; box-sizing:border-box; width:100%; cursor:pointer; display:flex; align-items:center; gap:14px; padding:14px; margin-top:8px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid var(--line); transition:background .2s, border-color .2s}
@@ -305,7 +311,7 @@ button.card:hover .k-open,button.card:focus-visible .k-open{opacity:1; transform
 .md-c{display:block; aspect-ratio:1; border-radius:4px; background:rgba(255,255,255,.06)}
 .md-c.ok{background:#4ade80} .md-c.part{background:#fbbf24} .md-c.miss{background:#f87171} .md-c.none2{background:rgba(255,255,255,.12); outline:1px dashed rgba(255,255,255,.3)} .md-c.none{background:transparent}
 .md-mini{display:flex; flex-direction:column; gap:6px; margin:10px 0 6px}
-.md-chip{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid var(--line); cursor:pointer; text-align:left}
+.md-chip{font:inherit; color:inherit; display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid var(--line); cursor:pointer; text-align:left}
 .md-chip i{flex:none; width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,.3); display:grid; place-items:center; font-style:normal; font-weight:800; font-size:.8rem}
 .md-chip b{display:block; font-size:.86rem} .md-chip small{font-size:.72rem; color:var(--muted)}
 .md-chip.md-ok i{background:#4ade80; border-color:#4ade80; color:#05210f} .md-chip.md-late{border-color:rgba(248,113,113,.5)} .md-chip.md-now{border-color:rgba(91,140,255,.6)}
@@ -513,8 +519,9 @@ body.h-edit .hgrid > .card.dragging{transform:var(--t,none)!important}
 body.h-dragging{user-select:none; -webkit-user-select:none; cursor:grabbing}
 .h-ov{position:absolute; inset:auto 0 0 0; padding:28px 10px 10px; border-radius:0 0 22px 22px; background:linear-gradient(180deg,transparent,rgba(8,11,22,.92) 55%); display:flex; gap:6px; align-items:center; justify-content:flex-end; z-index:5}
 .h-handle{margin-right:auto; width:34px; height:34px; display:grid; place-items:center; border-radius:10px; font-size:18px; color:#cfe0ff; background:rgba(91,140,255,.22); border:1px solid rgba(91,140,255,.45); touch-action:none; cursor:grab}
-.h-ctl{font-size:.72rem; font-weight:700; padding:6px 10px; border-radius:999px; color:#dfe6ff; background:rgba(10,14,27,.85); border:1px solid rgba(120,160,255,.4); cursor:pointer; white-space:nowrap}
-.h-ctl:hover,.h-ctl:focus-visible{background:rgba(91,140,255,.3); outline:none}
+.h-ctl{font-family:inherit; font-size:.72rem; font-weight:700; padding:6px 10px; border-radius:999px; color:#dfe6ff; background:rgba(10,14,27,.85); border:1px solid rgba(120,160,255,.4); cursor:pointer; white-space:nowrap}
+.h-ctl:hover,.h-ctl:focus-visible{background:rgba(91,140,255,.3)}
+.h-ctl:focus-visible{outline:2px solid #9cbcff; outline-offset:2px}
 .h-off .h-ctl[data-hc="vis"]{color:#ffb38a; border-color:rgba(255,138,76,.5)}
 /* bonjour */
 #hello-wave .wave{opacity:.55}
@@ -541,7 +548,7 @@ body.h-dragging{user-select:none; -webkit-user-select:none; cursor:grabbing}
   background:linear-gradient(135deg,#5b8cff,#3b62d6); box-shadow:0 8px 22px -8px rgba(91,140,255,.8); transition:transform .25s, box-shadow .25s}
 .plus:hover,.plus:focus-visible{transform:rotate(90deg) scale(1.05); box-shadow:0 10px 28px -6px rgba(91,140,255,.95)}
 .plus:focus-visible{outline:2px solid #9cbcff; outline-offset:3px}
-.modal{width:min(560px, calc(100vw - 32px)); max-height:calc(100vh - 40px); overflow:auto; padding:22px; border-radius:22px; color:var(--ink);
+.modal{width:min(560px, calc(100vw - 32px)); max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); overflow:auto; overscroll-behavior:contain; padding:22px; border-radius:22px; color:var(--ink);
   background:linear-gradient(180deg, rgba(26,33,58,.97), rgba(12,16,30,.97)); border:1px solid rgba(120,160,255,.28);
   box-shadow:0 40px 90px -30px rgba(0,0,0,1), 0 0 50px -12px rgba(91,140,255,.45)}
 .modal::backdrop{background:rgba(3,5,12,.6);}
@@ -561,7 +568,7 @@ body.h-dragging{user-select:none; -webkit-user-select:none; cursor:grabbing}
 .jtiles b{font-size:1.5rem!important}
 .warn{color:#ffb38a}
 .chip.on{background:rgba(91,140,255,.18); border-color:rgba(91,140,255,.45); color:#dfe6ff}
-.jrow{border-bottom:1px solid var(--line)}
+.jrow{border-bottom:1px solid var(--line); content-visibility:auto; contain-intrinsic-size:auto 64px}
 .jrow:last-child{border-bottom:0}
 .jhead{all:unset; box-sizing:border-box; width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 2px; cursor:pointer}
 .jhead:hover .lbl{color:#cfd8ff}
@@ -709,7 +716,7 @@ details.panel[open]>summary{margin-bottom:12px}
 .rav small{display:block; color:var(--muted); font-size:.78rem}
 .sv-total{font-weight:800; font-size:2.4rem; letter-spacing:-.02em; line-height:1.05}
 .gauge{height:12px; border-radius:6px; background:var(--soft); overflow:hidden; margin:10px 0 6px}
-.gauge i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#5b8cff,#4ade80); transition:width .6s}
+.gauge i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#5b8cff,#4ade80)}
 .paliers{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
 .palier{font-size:.76rem; padding:4px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
 .palier.ok{color:#4ade80; border-color:rgba(74,222,128,.4)}
@@ -762,7 +769,6 @@ details.panel[open]>summary{margin-bottom:12px}
   .tiles{gap:6px} .tile{padding:10px 8px} .tile b{font-size:.9rem}
   .catrow{grid-template-columns:5.8rem 1fr auto; gap:8px}
 }
-@media (prefers-reduced-motion:no-preference){ .track i,.meter i{transition:width .3s ease} }
 /* ================= thème graphite (inspiré du tableau de bord météo) ================= */
 :root{--ink:#eef0f4; --muted:#8d93a1; --line:rgba(255,255,255,.075); --soft:rgba(255,255,255,.05); --fin:#7aa7ff}
 html{background:#2c2e34}
@@ -781,7 +787,7 @@ body[data-sky] #sky{--sk0:#16181d}
   box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 20px 44px -30px rgba(0,0,0,.9)}
 .card{background:radial-gradient(420px circle at var(--mx,90%) var(--my,-20%), rgba(140,170,255,.10), transparent 55%), linear-gradient(160deg, rgba(50,55,67,.9), rgba(26,29,36,.95));
   border-color:var(--line); border-radius:24px; box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 26px 50px -34px rgba(0,0,0,.95)}
-button.card:hover,button.card:focus-visible{border-color:rgba(255,255,255,.16); box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 34px 60px -32px rgba(0,0,0,1), 0 0 30px -10px rgba(122,167,255,.35)}
+.card.is-link:hover,.card.is-link:has(.k-go:focus-visible){border-color:rgba(255,255,255,.16); box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 34px 60px -32px rgba(0,0,0,1), 0 0 30px -10px rgba(122,167,255,.35)}
 .k-title{font-size:.92rem; font-weight:600; color:#d9dce3}
 .k-chip{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.08); color:#b9bec9}
 .sbtn{color:#7c818d}
@@ -834,6 +840,7 @@ button.primary.sm{padding:8px 14px; font-size:.86rem; border-radius:10px}
 .pl-menu{position:absolute; right:0; top:calc(100% + 6px); z-index:40; min-width:260px; padding:6px; border-radius:14px; background:linear-gradient(160deg, rgba(48,52,62,.99), rgba(26,28,34,.99)); border:1px solid rgba(255,255,255,.1); box-shadow:0 24px 48px -16px rgba(0,0,0,.8)}
 .pl-menu button{all:unset; box-sizing:border-box; display:block; width:100%; padding:10px 12px; border-radius:9px; font-size:.9rem; font-weight:600; cursor:pointer}
 .pl-menu button:hover,.pl-menu button:focus-visible{background:rgba(255,255,255,.07)}
+.pl-menu button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
 .pl-hint{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
 .pl-hint h3{margin:0 0 4px} .pl-hint .note{margin:0}
 .pl-sum{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; border-radius:18px; overflow:hidden; border:1px solid var(--line); background:var(--line); margin-bottom:14px}
@@ -1054,7 +1061,7 @@ html{background:#c9cfdb}
 .panel,.card{background:linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06)), var(--glass); border:1px solid var(--glass-b); border-radius:24px;
   box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 18px 40px -26px rgba(20,24,34,.5)}
 .card{background:radial-gradient(380px circle at var(--mx,90%) var(--my,-20%), rgba(255,255,255,.16), transparent 55%), linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06)), var(--glass)}
-button.card:hover,button.card:focus-visible{border-color:rgba(255,255,255,.45); box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 24px 50px -24px rgba(20,24,34,.55)}
+.card.is-link:hover,.card.is-link:has(.k-go:focus-visible){border-color:rgba(255,255,255,.45); box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 24px 50px -24px rgba(20,24,34,.55)}
 .panel h3,.k-title,.card h2,.panel h2{text-shadow:0 1px 8px rgba(0,0,0,.18)}
 .tile{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); border-radius:16px}
 .k-title{color:#fff}
@@ -1162,7 +1169,8 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
 </style>
 </head>
 <body data-tab="home">
-<div class="wrap">
+<a class="skip" href="#main" id="skip">Aller au contenu</a>
+<main class="wrap" id="main" tabindex="-1">
   <header class="top">
     <div>
       <h1 id="app-title">Dashboard</h1>
@@ -1175,14 +1183,14 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
   <section class="view on" id="v-home" aria-label="Accueil">
     <div class="hgrid">
       <div class="card c-hello" id="card-hello"></div>
-      <button class="card c-fin" type="button" id="card-fin" data-go="fin" aria-label="Ouvrir les finances"></button>
-      <button class="card c-cal" type="button" id="card-cal" data-go="cal" aria-label="Ouvrir les calories"></button>
-      <button class="card c-job" type="button" id="card-job" data-go="job" aria-label="Ouvrir les candidatures"></button>
-      <button class="card c-body" type="button" id="card-body" data-go="body" aria-label="Ouvrir la pesée"></button>
-      <button class="card c-p30" type="button" id="card-p30" data-go="p30" aria-label="Ouvrir Projet 30"></button>
-      <button class="card c-lib" type="button" id="card-lib" data-go="lib" aria-label="Ouvrir la bibliothèque"></button>
-      <button class="card c-rev" type="button" id="card-rev" data-go="rev" aria-label="Ouvrir le bilan du mois"></button>
-      <button class="card c-meds" type="button" id="card-meds" data-go="meds" aria-label="Ouvrir les médicaments"></button>
+      <div class="card c-fin is-link" id="card-fin" data-go="fin" data-label="Ouvrir les finances"></div>
+      <div class="card c-cal is-link" id="card-cal" data-go="cal" data-label="Ouvrir les calories"></div>
+      <div class="card c-job is-link" id="card-job" data-go="job" data-label="Ouvrir les candidatures"></div>
+      <div class="card c-body is-link" id="card-body" data-go="body" data-label="Ouvrir la pesée"></div>
+      <div class="card c-p30 is-link" id="card-p30" data-go="p30" data-label="Ouvrir Projet 30"></div>
+      <div class="card c-lib is-link" id="card-lib" data-go="lib" data-label="Ouvrir la bibliothèque"></div>
+      <div class="card c-rev is-link" id="card-rev" data-go="rev" data-label="Ouvrir le bilan du mois"></div>
+      <div class="card c-meds is-link" id="card-meds" data-go="meds" data-label="Ouvrir les médicaments"></div>
     </div>
     <div class="h-foot"><span class="note" id="h-tip" hidden>Glisse les cartes pour les réorganiser (sur téléphone, avec la poignée ⠿). Touche la taille pour l'agrandir, « Visible » pour la masquer.</span><button class="ghost sm" type="button" id="h-reset" hidden>Réinitialiser</button><button class="ghost sm" type="button" id="h-open">Personnaliser l'accueil</button></div>
   </section>
@@ -1212,7 +1220,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
     </div>
     <div class="panel pl-hint" id="pl-hint" hidden>
       <div><h3>Commence par tes horaires</h3>
-      <p class="note">Colle ton planning Boulanger ou saisis tes journées : je place ensuite tes séances de sport et je calcule l'heure de départ.</p></div>
+      <p class="note">Colle ton planning Boulanger ou saisis tes journées : le Dashboard place ensuite tes séances de sport et calcule ton heure de départ.</p></div>
       <button class="primary" type="button" id="pl-hint-btn">Saisir mes horaires</button>
     </div>
     <div class="pl-sum" id="pl-stats"></div>
@@ -1232,7 +1240,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       <div class="pl-sd" id="plc-days"></div>
       <label class="check" for="plc-extra" style="margin-top:12px"><input type="checkbox" id="plc-extra"> Ajouter aussi jour profond, jour éclaté et lecture dans la proposition</label>
       <h3 class="pl-cfg-h">Trains en temps réel</h3>
-      <p class="note">Avec une clé gratuite de l'<a href="https://numerique.sncf.com/startup/api/token-developpeur/" target="_blank" rel="noopener">API SNCF</a>, ton heure de départ suit le vrai TER (retards compris). Pour le métro et le bus STAR, j'ajoute la durée indiquée ci-dessous. Sans clé, j'utilise le trajet fixe plus haut.</p>
+      <p class="note">Avec une clé gratuite de l'<a href="https://numerique.sncf.com/startup/api/token-developpeur/" target="_blank" rel="noopener">API SNCF</a>, ton heure de départ suit le vrai TER (retards compris). Pour le métro et le bus STAR, la durée indiquée ci-dessous s'ajoute au trajet. Sans clé, le calcul utilise le trajet fixe plus haut.</p>
       <div class="grid" style="margin-top:10px">
         <label for="plc-navkey" class="wide">Clé API SNCF<input id="plc-navkey" type="password" autocomplete="off" spellcheck="false" placeholder="ex. 3b036afe-0110-…"></label>
         <label for="plc-navfrom">Gare de départ<input id="plc-navfrom" placeholder="Bruz"></label>
@@ -1255,9 +1263,9 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
     <div id="fp-month">
     <div class="fx-head">
       <div class="stepper">
-        <button id="m-prev" aria-label="Mois précédent">‹</button>
+        <button type="button" id="m-prev" aria-label="Mois précédent">‹</button>
         <h2 id="m-label">Mois</h2>
-        <button id="m-next" aria-label="Mois suivant">›</button>
+        <button type="button" id="m-next" aria-label="Mois suivant">›</button>
       </div>
       <button class="primary fx-add" type="button" id="fx-add">+ Ajouter</button>
     </div>
@@ -1330,9 +1338,9 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
   <section class="view" id="v-cal" aria-label="Calories">
     <button class="back" type="button" data-go="home">← Accueil</button>
     <div class="stepper">
-      <button id="d-prev" aria-label="Jour précédent">‹</button>
+      <button type="button" id="d-prev" aria-label="Jour précédent">‹</button>
       <h2 id="d-label">Aujourd'hui</h2>
-      <button id="d-next" aria-label="Jour suivant">›</button>
+      <button type="button" id="d-next" aria-label="Jour suivant">›</button>
     </div>
     <div class="panel hero" id="cal-sum"></div>
     <div class="panel" id="cal-burn">
@@ -1428,7 +1436,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
     </div>
     <div class="seg lnav" id="lnav" role="group" aria-label="Affichage"><button type="button" data-lp="books" aria-pressed="true">Mes livres</button><button type="button" data-lp="notes" aria-pressed="false">Toutes mes notes</button></div>
     <div id="lp-books">
-    <div class="panel" id="lc-wrap"><button class="lc-arrow" type="button" id="lc-prev" aria-label="Livre précédent">‹</button><div class="lc-track" id="lc-track" tabindex="0" aria-label="Sélection de livre"></div><button class="lc-arrow" type="button" id="lc-next" aria-label="Livre suivant">›</button></div>
+    <div class="panel" id="lc-wrap"><button class="lc-arrow" type="button" id="lc-prev" aria-label="Livre précédent">‹</button><div class="lc-track" id="lc-track" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Sélection de livre (flèches gauche et droite)"></div><button class="lc-arrow" type="button" id="lc-next" aria-label="Livre suivant">›</button></div>
     <div class="panel"><div id="l-cur"></div><div id="l-fiche"></div></div>
     <div class="tiles" id="l-stats"></div>
     <div class="panel">
@@ -1458,7 +1466,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
     <div class="phead" style="margin:0"><h2 style="text-align:left">Courses</h2><button class="ghost sm" type="button" id="sh-clear">Vider la liste</button></div>
     <div class="panel" id="sh-top" hidden></div>
     <div class="panel">
-      <form class="bank-form" id="sh-form" novalidate style="margin-top:0"><input id="sh-name" list="sh-names" placeholder="Ajouter un article (lait, pâtes…)" autocomplete="off" aria-label="Article"><input id="sh-price" type="hidden"><button class="primary" type="submit" style="padding:9px 14px">+</button></form>
+      <form class="bank-form" id="sh-form" novalidate style="margin-top:0"><input id="sh-name" list="sh-names" placeholder="Ajouter un article (lait, pâtes…)" autocomplete="off" aria-label="Article"><input id="sh-price" type="hidden"><button class="primary" type="submit" style="padding:9px 14px" aria-label="Ajouter l'article">+</button></form>
       <datalist id="sh-names"></datalist>
       <button class="ghost" type="button" id="sh-scan" hidden style="width:100%;margin-top:10px">📷 Scanner ou chercher un produit (avec prix constatés)</button>
       <div id="sh-hab"></div>
@@ -1478,7 +1486,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       <label class="ghost" for="j-file" style="display:inline-flex;cursor:pointer;color:var(--ink)">Choisir le fichier…</label>
     </div>
     <input type="file" id="j-file" accept=".json,application/json" hidden>
-    <div class="seg" id="j-kind" role="tablist" aria-label="Type de candidature" style="margin:0 0 12px"><button type="button" role="tab" data-kind="offre" aria-pressed="true">Offres</button><button type="button" role="tab" data-kind="spont" aria-pressed="false">Spontanées</button></div>
+    <div class="seg" id="j-kind" role="group" aria-label="Type de candidature" style="margin:0 0 12px"><button type="button" data-kind="offre" aria-pressed="true">Offres</button><button type="button" data-kind="spont" aria-pressed="false">Spontanées</button></div>
     <div class="tiles jtiles" id="j-stats"></div>
     <div class="panel" id="j-due"></div>
     <div class="panel">
@@ -1495,9 +1503,9 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
   <section class="view" id="v-rev" aria-label="Bilan du mois">
     <button class="back" type="button" data-go="home">← Accueil</button>
     <div class="stepper">
-      <button id="rv-prev" aria-label="Mois précédent">‹</button>
+      <button type="button" id="rv-prev" aria-label="Mois précédent">‹</button>
       <h2 id="rv-label">Mois</h2>
-      <button id="rv-next" aria-label="Mois suivant">›</button>
+      <button type="button" id="rv-next" aria-label="Mois suivant">›</button>
     </div>
     <div class="panel" id="rv-sum"></div>
     <div class="panel" id="rv-fin"></div>
@@ -1566,7 +1574,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       </details>
     </div>
   </section>
-</div>
+</main>
 <aside class="side" aria-label="Navigation">
   <nav>
     <button class="sbtn" type="button" data-grp="home" aria-label="Accueil" title="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span class="sb-l">Accueil</span></button>
@@ -1652,7 +1660,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
   <form id="pw-form" novalidate style="display:flex;flex-direction:column;gap:12px">
     <details class="pw-paste" id="pw-paste"><summary><b>Coller mon planning Boulanger</b> <span class="note">(remplit tout seul)</span></summary>
       <p class="note" style="margin:8px 0">Copie le texte de ton planning (jours + horaires, ex. « Lundi 02 Novembre 9:20 - 12:00 VENTE 13:30 - 15:50 VENTE ») et colle-le ici.</p>
-      <textarea id="pw-text" placeholder="Lundi 02 Novembre&#10;9:20 - 12:00 VENTE&#10;13:30 - 15:50 VENTE&#10;Mardi 03 Novembre&#10;..."></textarea>
+      <textarea id="pw-text" placeholder="Lundi 02 Novembre&#10;9:20 - 12:00 VENTE&#10;13:30 - 15:50 VENTE&#10;Mardi 03 Novembre&#10;…"></textarea>
       <button class="ghost sm" type="button" id="pw-parse" style="margin-top:8px">Remplir les horaires</button>
     </details>
     <div class="pw-head"><span></span><span>Journée</span><span>Début</span><span>Fin</span><span>Pause (min)</span></div>
@@ -1721,7 +1729,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
         <div class="grid">
           <label for="jn-co">Entreprise<input id="jn-co" maxlength="80" autocomplete="off" placeholder="Fnac Darty"></label>
           <label for="jn-role">Poste<input id="jn-role" maxlength="120" autocomplete="off" placeholder="Chef de produit junior"></label>
-          <label for="jn-url" class="wide">Lien de l'offre<input id="jn-url" autocomplete="off" placeholder="https://…"></label>
+          <label for="jn-url" class="wide">Lien de l'offre<input id="jn-url" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://…"></label>
           <label for="jn-place">Lieu<input id="jn-place" maxlength="80" autocomplete="off" placeholder="Paris"></label>
           <label for="jn-date">Envoyée le<input id="jn-date" type="date"></label>
           <label for="jn-contract">Contrat<select id="jn-contract"><option>CDI</option><option>CDD</option><option>Alternance</option><option>Stage</option><option>Freelance</option><option>Intérim</option></select></label>
@@ -2222,7 +2230,23 @@ function setTab(t){
   var gg=grpOf(t);if(gg)ui.lastIn[gg]=t;
   document.querySelectorAll(".sbtn").forEach(function(b){b.classList.toggle("on",b.dataset.grp?b.dataset.grp===gg:b.dataset.go===t)});
   document.querySelectorAll(".gnav button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.gt===t?"true":"false")});
+  routeSync(t);
 }
+/* l'onglet ouvert est dans l'adresse (#fin, #cal…) : le geste retour et l'actualisation gardent le bon module */
+var routeOn=false,routePop=false;
+function routeSync(t){
+  try{
+    var h=t==="home"?"":"#"+t;if(location.hash===h)return;
+    var u=location.pathname+location.search+h;
+    if(routeOn&&!routePop)history.pushState({tab:t},"",u);else history.replaceState({tab:t},"",u);
+  }catch(e){}
+}
+function routeTab(){var t=location.hash.slice(1);return t&&$("#v-"+t)&&(t==="set"||modOn(t))?t:"home"}
+window.addEventListener("popstate",function(){
+  var open=document.querySelectorAll("dialog[open]");
+  if(open.length){open.forEach(function(d){d.close()});try{history.pushState({tab:ui.tab},"",location.pathname+location.search+(ui.tab==="home"?"":"#"+ui.tab))}catch(e){}return}
+  routePop=true;try{setTab(routeTab())}finally{routePop=false}
+});
 var GRP={home:["home","rev"],money:["fin","shop"],body:["cal","body","meds"],work:["plan","job"],know:["lib","p30"]};
 var TABN={fin:"Finances",shop:"Courses",meds:"Médicaments",home:"Accueil",rev:"Bilan du mois",cal:"Calories",body:"Pesée",plan:"Planning",job:"Candidatures",prod:"Fiches conseil",lib:"Bibliothèque",p30:"Projet 30"};
 ui.lastIn={};
@@ -2230,8 +2254,14 @@ function grpOf(t){for(var k in GRP)if(GRP[k].indexOf(t)>=0)return k;return null}
 document.querySelectorAll(".back,.sbtn").forEach(function(b){b.addEventListener("click",function(){
   if(b.dataset.grp){var g=b.dataset.grp,cur=grpOf(ui.tab),last=ui.lastIn[g];if(last&&!modOn(last))last=null;navTo(cur===g&&g!=="home"?grpFirst(g):g==="home"?"home":(last||grpFirst(g)),b);return}
   navTo(b.id==="gear"&&ui.tab==="set"?"home":b.dataset.go,b)})});
+document.addEventListener("keydown",function(e){
+  if(e.defaultPrevented||(e.key!=="Enter"&&e.key!==" "))return;
+  var t=e.target;if(!t||!t.matches||!t.matches('[role="button"]')||/^(BUTTON|A|INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+  e.preventDefault();t.click();
+});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!document.querySelector("dialog[open]")&&ui.tab!=="home"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""))setTab("home")});
 
+$("#skip").addEventListener("click",function(e){e.preventDefault();$("#main").focus()});
 /* ---------- finances ---------- */
 function cats(t){var v=state.settings[t==="out"?"catsOut":"catsIn"];return Array.isArray(v)&&v.length?v:CATS[t]}
 function meals(){var v=state.settings.meals;return Array.isArray(v)&&v.length?v:MEALS}
@@ -2475,7 +2505,7 @@ function renderFin(){
   if(isPast){
     fc.innerHTML='';
   }else if(!allRec().length&&!Object.keys(bud).length){
-    fc.innerHTML='<h3>Prévisionnel</h3><p class="note">Ajoute tes dépenses récurrentes (loyer, abonnements, salaire…) et fixe tes budgets par catégorie : je calcule ici ce qu\'il te restera en fin de mois.</p>';
+    fc.innerHTML='<h3>Prévisionnel</h3><p class="note">Ajoute tes dépenses récurrentes (loyer, abonnements, salaire…) et fixe tes budgets par catégorie : le Dashboard calcule ici ce qu\'il te restera en fin de mois.</p>';
   }else{
     var bi=bankInfo(),useBank=bi&&ui.month===today().slice(0,7),endBank=useBank?C.endBank:0;
     var h='<div class="fc-lines">';
@@ -2558,7 +2588,6 @@ function renderOps(){
 }
 var qTimer=null;
 $("#fin-q").addEventListener("input",function(){clearTimeout(qTimer);qTimer=setTimeout(renderOps,150)});
-$("#fin-list").addEventListener("keydown",function(e){if(e.key==="Enter"){var r=e.target.closest(".op[data-id]");if(r)feOpen(r.dataset.m,r.dataset.id)}});
 $("#fin-list").addEventListener("click",function(e){
   var r0=e.target.closest(".op[data-id]");if(r0){feOpen(r0.dataset.m,r0.dataset.id);return}
   var b=e.target.closest(".del");if(b){delFin(b.dataset.m,b.dataset.id);return}
@@ -3527,8 +3556,9 @@ $("#s-copy").addEventListener("click",function(){
 function showText(txt){var ta=$("#s-import");ta.value=txt;ta.focus();ta.select();toast("Copie bloquée : le texte est sélectionné dans la zone, copie-le à la main.")}
 $("#s-import-btn").addEventListener("click",function(){
   var raw=$("#s-import").value.trim();if(!raw){flash("#s-import");return}
-  var p;try{p=JSON.parse(raw)}catch(e){toast("Ce texte n'est pas une sauvegarde valide.");return}
-  var go=function(){if(restoreData(p,true)){$("#s-import").value="";toast("Sauvegarde restaurée.")}else toast("Ce texte n'est pas une sauvegarde de ce carnet.")};
+  var p;try{p=JSON.parse(raw)}catch(e){toast("Texte incomplet : recopie-le en entier depuis Réglages → Copier mes données.");return}
+  var snap=JSON.parse(JSON.stringify(snapData()));
+  var go=function(){if(restoreData(p,true)){$("#s-import").value="";toast("Sauvegarde restaurée.",function(){restoreData(snap,true);toast("Restauration annulée : tes données d'avant sont revenues.")})}else toast("Ce texte n'est pas une sauvegarde de ce carnet. Recopie-le en entier depuis Réglages → Copier mes données.")};
   if(session&&hasCfg())bkCreate("avant").then(go,go);else go();
 });
 
@@ -3910,12 +3940,13 @@ function fileAuto(){
 $("#bk-file-auto").addEventListener("change",function(){lsSet("carnet-file-auto",this.checked);renderFileAuto()});
 $("#s-file").addEventListener("change",function(){
   var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();
-  rd.onload=function(){var p;try{p=JSON.parse(rd.result)}catch(e){toast("Ce fichier n'est pas lisible.");return}
+  rd.onload=function(){var p;try{p=JSON.parse(rd.result)}catch(e){toast("Ce fichier n'est pas lisible. Choisis un fichier .json téléchargé depuis Réglages → Sauvegarde.");return}
     if(p&&p.type==="candidatures"){toast("C'est un fichier de candidatures : importe-le depuis Candidatures.");return}
     if(p&&p.type==="mesures"){toast("C'est un fichier de mesures : importe-le depuis Pesée.");return}
     if(p&&p.type==="projet30"){toast("C'est le plan Projet 30 : importe-le depuis Projet 30.");return}
     $("#s-file").value="";
-    var go=function(){if(restoreData(p,true))toast("Sauvegarde du "+(p.exported?parseYmd(p.exported).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"fichier")+" restaurée.");else toast("Ce fichier n'est pas une sauvegarde de ce carnet.")};
+    var snap=JSON.parse(JSON.stringify(snapData()));
+    var go=function(){if(restoreData(p,true))toast("Sauvegarde du "+(p.exported?parseYmd(p.exported).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"fichier")+" restaurée.",function(){restoreData(snap,true);toast("Restauration annulée : tes données d'avant sont revenues.")});else toast("Ce fichier n'est pas une sauvegarde du Dashboard. Choisis un fichier téléchargé depuis Réglages → Sauvegarde.")};
     if(session&&hasCfg())bkCreate("avant").then(go,go);else go();
   };rd.readAsText(f);
 });
@@ -4750,7 +4781,7 @@ $("#pd-kinds").addEventListener("click",function(e){var b=e.target.closest("[dat
 $("#pd-pre").addEventListener("click",function(e){var b=e.target.closest("[data-pre]");if(!b)return;var x=b.dataset.pre.split("–");$("#pd-start").value=x[0];$("#pd-end").value=x[1];pdApply()});
 $("#pd-close").addEventListener("click",function(){dDlg.close()});
 $("#pd-ok").addEventListener("click",function(){var k=$("#pd-kind").value;if(k==="work"&&(!$("#pd-start").value||!$("#pd-end").value||tmin($("#pd-end").value)<=tmin($("#pd-start").value))){flash(!$("#pd-start").value?"#pd-start":"#pd-end");return}dDlg.close()});
-$("#pd-clear").addEventListener("click",function(){var D=pday(plui.edit);if(D){D.kind="";delete D.start;delete D.end;delete D.pause;delete D.shifts;D.blocks=[]}persist("plan");dDlg.close()});
+$("#pd-clear").addEventListener("click",function(){var day=plui.edit,D=pday(day),old=D?JSON.parse(JSON.stringify(D)):null;if(D){D.kind="";delete D.start;delete D.end;delete D.pause;delete D.shifts;D.blocks=[]}persist("plan");dDlg.close();if(old)toast("Journée effacée",function(){state.plan[day]=old;plSave()})});
 dDlg.addEventListener("close",function(){plSave()});
 ["#pd-start","#pd-end","#pd-pause"].forEach(function(sel){$(sel).addEventListener("change",pdApply);$(sel).addEventListener("input",pdView)});
 // blocs (ajout / modification)
@@ -4838,8 +4869,8 @@ function applyHome(){
     var ov=el.querySelector(".h-ov");
     if(hEdit){
       if(!ov){ov=document.createElement("span");ov.className="h-ov";el.appendChild(ov)}
-      ov.innerHTML='<span class="h-handle" title="Glisser pour déplacer" aria-hidden="true">⠿</span><span class="h-ctl" role="button" tabindex="0" data-hc="size" data-id="'+c.id+'" title="Changer la taille">'+HSIZE[c.size]+'</span>'+
-        '<span class="h-ctl" role="button" tabindex="0" data-hc="vis" data-id="'+c.id+'" title="'+(c.hidden?"Afficher":"Masquer")+' la carte">'+(c.hidden?"Masquée":"Visible")+'</span>';
+      ov.innerHTML='<span class="h-handle" title="Glisser pour déplacer" aria-hidden="true">⠿</span><button type="button" class="h-ctl" data-hc="size" data-id="'+c.id+'" title="Changer la taille" aria-label="Taille de la carte : '+HSIZE[c.size]+'">'+HSIZE[c.size]+'</button>'+
+        '<button type="button" class="h-ctl" data-hc="vis" data-id="'+c.id+'" title="'+(c.hidden?"Afficher":"Masquer")+' la carte" aria-pressed="'+(!c.hidden)+'">'+(c.hidden?"Masquée":"Visible")+'</button>';
       el.setAttribute("aria-roledescription","carte déplaçable");
     }else if(ov){ov.remove();el.removeAttribute("aria-roledescription")}
   });
@@ -4856,7 +4887,7 @@ function hSetEdit(on){
   applyHome();
 }
 $("#h-open").addEventListener("click",function(){hSetEdit(!hEdit);if(!hEdit)toast("Accueil enregistré.")});
-$("#h-reset").addEventListener("click",function(){delete state.settings.home;persist("settings");applyHome();toast("Disposition d'origine rétablie.")});
+$("#h-reset").addEventListener("click",function(){var old=state.settings.home?JSON.parse(JSON.stringify(state.settings.home)):null;delete state.settings.home;persist("settings");applyHome();toast("Disposition d'origine rétablie.",old?function(){state.settings.home=old;persist("settings");applyHome()}:null)});
 // tailles et visibilité
 function hCtl(el){
   var cfg=homeCfg(),c=cfg.filter(function(x){return x.id===el.dataset.id})[0];if(!c)return;
@@ -5016,7 +5047,7 @@ $("#ib-close").addEventListener("click",function(){ibDlg.close()});
 ibDlg.addEventListener("close",function(){renderHello()});
 $("#ib-list").addEventListener("change",function(e){var id=e.target.dataset.ib;if(!id)return;state.inbox.forEach(function(x){if(x.id===id)x.done=e.target.checked});persist("inbox");ibRender()});
 $("#ib-list").addEventListener("click",function(e){var b=e.target.closest("[data-ibdel]");if(!b)return;state.inbox=state.inbox.filter(function(x){return x.id!==b.dataset.ibdel});persist("inbox");ibRender()});
-$("#ib-clear").addEventListener("click",function(){state.inbox=state.inbox.filter(function(x){return !x.done});persist("inbox");ibRender()});
+$("#ib-clear").addEventListener("click",function(){var old=state.inbox.slice(),n=old.filter(function(x){return x.done}).length;if(!n)return;state.inbox=state.inbox.filter(function(x){return !x.done});persist("inbox");ibRender();renderHello();toast(n+(n>1?" éléments supprimés":" élément supprimé"),function(){state.inbox=old;persist("inbox");ibRender();renderHello()})});
 /* ---------- candidatures ---------- */
 var JST=["A postuler","Candidature envoyée","Relancé","A relancer","Entretien","Offre","Refusé"];
 var JCLS={"A postuler":"st-a","Candidature envoyée":"st-e","Relancé":"st-rl","A relancer":"st-ar","Entretien":"st-i","Offre":"st-o","Refusé":"st-r"};
@@ -5324,7 +5355,7 @@ function renderHome(){
   var st=$("#status"),hs=$("#status-home");if(st&&hs){hs.className=st.className;hs.querySelector("span").textContent=st.querySelector("span").textContent}
 }
 setInterval(function(){var c=$("#clock");if(c)c.textContent=hhmm();if(!document.hidden&&ui.tab==="home"&&!document.querySelector("dialog[open]"))renderHello();if(!document.hidden&&ui.tab==="plan"&&!document.querySelector("dialog[open]"))renderPlan()},60000);
-document.querySelectorAll("button.card").forEach(function(c){
+document.querySelectorAll(".hgrid > .card.is-link").forEach(function(c){
   c.addEventListener("click",function(){navTo(c.dataset.go,c)});
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   c.addEventListener("pointermove",function(e){
@@ -5338,6 +5369,12 @@ document.querySelectorAll("button.card").forEach(function(c){
   c.addEventListener("pointerleave",function(){["--rx","--ry","--mx","--my"].forEach(function(k){c.style.removeProperty(k)})});
 });
 
+/* bouton « Ouvrir » accessible dans chaque carte (remis après chaque rendu) */
+(function(){
+  function ensure(c){if(c.querySelector(":scope > .k-go"))return;var b=document.createElement("button");b.type="button";b.className="k-go";b.textContent=c.dataset.label||"Ouvrir";c.insertBefore(b,c.firstChild)}
+  var mo=new MutationObserver(function(L){L.forEach(function(m){if(m.target.classList&&m.target.classList.contains("is-link"))ensure(m.target)})});
+  document.querySelectorAll(".hgrid > .card.is-link").forEach(function(c){ensure(c);mo.observe(c,{childList:true})});
+})();
 /* ---------- rendu ---------- */
 /* ---------- couvertures de livres (Open Library, puis Google Books) ---------- */
 var covQ=[],covBusy=0,covDirty=false;
@@ -6179,11 +6216,10 @@ function renderMedCard(){
   if(!M.length){el.innerHTML='<div class="k-title">Médicaments<span class="k-chip">À configurer</span></div><div class="k-lbl" style="margin-top:auto">Ajoute ton traitement pour ne plus te demander si tu l\'as pris.</div><span class="k-open">Ouvrir →</span>';return}
   var done=S.filter(function(s){return mdTaken(d,s.key)}).length,low=M.filter(function(m){var si=mdStockInfo(m);return !m.paused&&si&&si.days!=null&&si.days<=5});
   el.innerHTML='<div class="k-title">Médicaments<span class="k-chip'+(S.length&&done===S.length?" ok":low.length?" warn":"")+'">'+(S.length?(done===S.length?"Tout est pris ✓":done+" / "+S.length):"Rien aujourd'hui")+'</span></div>'+
-    '<div class="md-mini">'+S.slice(0,4).map(function(s){var st=mdState(d,s);return '<span role="button" tabindex="0" class="md-chip md-'+st.k+'" data-mk="'+esc(s.key)+'" data-mid="'+esc(s.m.id)+'" aria-label="'+esc(s.m.name+" "+s.t+" : "+st.txt)+'"><i>'+(st.k==="ok"?"✓":"")+'</i><span><b>'+esc(s.m.name)+'</b><small>'+esc(st.txt)+'</small></span></span>'}).join("")+'</div>'+
+    '<div class="md-mini">'+S.slice(0,4).map(function(s){var st=mdState(d,s);return '<button type="button" class="md-chip md-'+st.k+'" data-mk="'+esc(s.key)+'" data-mid="'+esc(s.m.id)+'" aria-label="'+esc(s.m.name+" "+s.t+" : "+st.txt)+'"><i>'+(st.k==="ok"?"✓":"")+'</i><span><b>'+esc(s.m.name)+'</b><small>'+esc(st.txt)+'</small></span></button>'}).join("")+'</div>'+
     (low.length?'<div class="k-lbl" style="color:#ffb38a">Stock bas : '+esc(low.map(function(m){return m.name}).join(", "))+'</div>':'')+'<span class="k-open">Ouvrir →</span>';
 }
 $("#card-meds").addEventListener("click",function(e){var c=e.target.closest("[data-mk]");if(!c||hEdit)return;e.stopPropagation();e.preventDefault();if(c.blur)c.blur();mdTake(today(),c.dataset.mk,mdFind(c.dataset.mid))},true);
-$("#card-meds").addEventListener("keydown",function(e){var c=e.target.closest("[data-mk]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();mdTake(today(),c.dataset.mk,mdFind(c.dataset.mid))}},true);
 setInterval(function(){if(!document.hidden&&(ui.tab==="meds"||ui.tab==="home")){renderMeds();renderMedCard()}},5*60000);
 /* ---------- finances : résumé, ajout rapide, filtres ---------- */
 var fhEdit=false;
@@ -6284,7 +6320,9 @@ function render(){
 }
 
 loadLocal();
+ui.tab=routeTab();
 setTab(ui.tab);
+routeOn=true;
 setFinType("out");
 setRecType("out");
 syncFinDate();
