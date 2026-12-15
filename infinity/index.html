@@ -289,8 +289,8 @@ var PR={1:11.99,2:16.99,3:21.99};
 /* offre mensualités réduites (pct:0 = désactivée) */
 var PROMO={pct:0,n:6};
 /* offre nouveaux adhérents : € cagnottés selon le nombre d'univers, jusqu'à la date de fin incluse */
-var WEL={1:50,2:70,3:90},WEL_FIN="2026-12-13";
-function wel(){var d=new Date(),t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return t<=WEL_FIN?(WEL[nUV()]||0):0}
+var WEL={1:35,2:50,3:65},WEL_DEB="2026-12-14",WEL_FIN="2026-12-25";
+function wel(){var d=new Date(),t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return t>=WEL_DEB&&t<=WEL_FIN?(WEL[nUV()]||0):0}
 function pm(n){return Math.round(PR[n]*(1-PROMO.pct)*100+1e-6)/100}
 function y1(n){return PROMO.n*pm(n)+(12-PROMO.n)*PR[n]}
 var ON=function(){return PROMO.pct>0};
@@ -380,7 +380,7 @@ function calc(){var L=calcList(),tv=num("#pp-today"),v=ci>=0&&L[ci]?L[ci][1]:tv,
   $("#eq-t").textContent="Une seule réparation représente environ "+a+" à "+b+" mois d'abonnement.";}
 
 /* tarifs annuels */
-function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(k){return '<span'+(k===n?' class="on"':'')+'>'+k+' univers '+eur(PR[k])+'</span>'}).join(" · ");$("#amt-y").innerHTML="soit <b style=\"color:var(--acc)\">"+eur(y1(n)/365)+" par jour</b> · "+eur(y1(n))+" la 1re année"+(ON()?' <span style="opacity:.7">(au lieu de '+eur(PR[n]*12)+')</span>':"")+(wel()>0?'<br>🎁 <b style="color:var(--acc)">+ '+eur(wel())+' cagnottés</b> pour l\'adhésion à '+n+' univers <span style="opacity:.7">(offre jusqu\'au 13/12, créditée au 31e jour)</span>':"")}
+function renderTarifs(){var n=nUV();$("#tarifs").innerHTML=[1,2,3].map(function(k){return '<span'+(k===n?' class="on"':'')+'>'+k+' univers '+eur(PR[k])+'</span>'}).join(" · ");$("#amt-y").innerHTML="soit <b style=\"color:var(--acc)\">"+eur(y1(n)/365)+" par jour</b> · "+eur(y1(n))+" la 1re année"+(ON()?' <span style="opacity:.7">(au lieu de '+eur(PR[n]*12)+')</span>':"")+(wel()>0?'<br>🎁 <b style="color:var(--acc)">+ '+eur(wel())+' cagnottés</b> pour l\'adhésion à '+n+' univers <span style="opacity:.7">(offre en magasin jusqu\'au 25/12, créditée au 31e jour)</span>':"")}
 /* cagnotte */
 function num(id){return Math.max(0,parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."))||0)}
 function cbToday(){cb()}
