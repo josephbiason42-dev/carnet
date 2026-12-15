@@ -86,7 +86,12 @@ h2{font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.15;margin:0 0 16px;letter-
 .bill{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 16px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
+.row b{white-space:nowrap}
 .row.minus b{color:var(--ok)}
+.sec{padding:12px 0 2px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}
+.sec span{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)}
+.row.sub{font-weight:800}
+.chips.sm .chip{padding:8px 12px;font-size:.9rem}
 .row span small{display:block;color:var(--mut);font-size:.8rem}
 .final{margin-top:12px;padding:16px 18px;border-radius:var(--r);background:var(--acc);color:#fff;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .final b{font-size:clamp(2rem,7vw,2.6rem);letter-spacing:-.02em;margin-left:auto}
@@ -172,6 +177,7 @@ h2{font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.15;margin:0 0 16px;letter-
       <div class="inner">
         <h2>Votre première année</h2>
         <label class="fld"><span>Votre achat aujourd’hui</span><span class="eur"><input type="text" id="cb-today" name="achat" inputmode="decimal" autocomplete="off" placeholder="ex. 599…"><i>€</i></span></label>
+        <div class="fld" role="group" aria-labelledby="rem-l"><span id="rem-l">Remise immédiate sur l’appareil</span><div class="chips sm" id="rem"></div></div>
         <div class="bill num" id="bill"></div>
         <div class="final num"><span>Ce que vous payez vraiment</span><b id="f-net">—</b><small id="f-net2"></small></div>
         <p class="small" id="wel-note"></p>
@@ -200,7 +206,7 @@ function wel(){var t=today();return t>=WEL_DEB&&t<=WEL_FIN?(WEL[nUV()]||0):0}
 var welEnd=fmtDay.format(new Date(WEL_FIN+"T12:00:00"));
 var UV=[{k:"em",ic:"🍳",n:"Électroménager",d:"Lave-linge, frigo, four, café, aspirateur…"},{k:"is",ic:"📺",n:"Image & Son",d:"TV, barre de son, casque…"},{k:"mm",ic:"💻",n:"Multimédia",d:"Ordinateur, tablette, console…"}];
 var UN={em:"Électroménager",is:"Image & Son",mm:"Multimédia"};
-var sel={},uvs={em:true},apTab="em",showAll=false,ci=-1;
+var sel={},uvs={em:true},apTab="em",showAll=false,ci=-1,rem=0;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function num(id){return Math.max(0,parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."))||0)}
 function nSel(){return Object.keys(sel).filter(function(k){return sel[k]}).length}
@@ -212,7 +218,7 @@ function go(i){if(i<0||i>=S.length)return;S.forEach(function(s,k){s.classList.to
   $("#pv").disabled=i===0;$("#nx").textContent=i===S.length-1?"Recommencer ↺":"Suivant →";$("#cnt").textContent=(i+1)+" / "+S.length;S[i].scrollTop=0}
 $("#dots").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
 $("#pv").addEventListener("click",function(){go(cur-1)});
-$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};apTab="em";showAll=false;ci=-1;$("#cb-today").value="";$("#pp-today").value="";renderApps();renderUV();go(0)}else go(cur+1)});
+$("#nx").addEventListener("click",function(){if(cur===S.length-1){sel={};uvs={em:true};apTab="em";showAll=false;ci=-1;rem=0;$("#cb-today").value="";$("#pp-today").value="";renderApps();renderUV();go(0)}else go(cur+1)});
 document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
 var tx=null,ty=0;$("#stage").addEventListener("touchstart",function(e){if(e.target.closest("input"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("#stage").addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
@@ -272,15 +278,22 @@ function calc(){var L=calcList(),tv=num("#pp-today"),v=ci>=0&&L[ci]?L[ci][1]:tv,
   $("#rep-lab").textContent=(nm?nm.charAt(0).toUpperCase()+nm.slice(1):"Appareil")+" à "+eur0(v);
   $("#eq-t").textContent="Une seule réparation = "+a+" à "+b+" mois d’abonnement.";}
 /* première année */
-function cb(){var td=num("#cb-today"),nu=nUV(),yr=PR[nu]*12,w=wel(),g=td*.02,back=g+6+w,net=Math.max(0,yr-back);
+function cb(){var td=num("#cb-today"),nu=nUV(),m=PR[nu],yr=m*12,w=wel(),g=td*.02,cag=g+6+w,rE=rem*m,net=Math.max(0,yr-rE-cag);
+  var opts=td>=500?[0,6]:td>=200?[0,1,2]:[0];if(opts.indexOf(rem)<0){rem=0;rE=0;net=Math.max(0,yr-cag)}
+  $("#rem").parentNode.hidden=opts.length<2;
+  $("#rem").innerHTML=opts.map(function(k){return '<button type="button" class="chip" data-rem="'+k+'" aria-pressed="'+(rem===k)+'">'+(k?k+" mois · "+eur(k*m):"Aucune")+'</button>'}).join("");
   var un=["em","is","mm"].filter(function(k){return uvs[k]}).map(function(k){return UN[k]}).join(" + ");
   var rows='<div class="row"><span>Abonnement 12 mois<small>'+un+'</small></span><b>'+eur(yr)+'</b></div>';
-  if(w)rows+='<div class="row minus"><span>Offre de bienvenue<small>jusqu’au '+welEnd+'</small></span><b>− '+eur(w)+'</b></div>';
+  if(rE)rows+='<div class="sec">Remise immédiate <span>· déduite en caisse aujourd’hui</span></div><div class="row minus"><span>Remise sur votre achat<small>l’équivalent de '+rem+' mois d’abonnement</small></span><b>− '+eur(rE)+'</b></div>';
+  rows+='<div class="sec">Cagnotte <span>· à dépenser chez Boulanger</span></div>';
+  if(w)rows+='<div class="row minus"><span>Offre de bienvenue<small>créditée au 31e jour</small></span><b>− '+eur(w)+'</b></div>';
   if(g)rows+='<div class="row minus"><span>2&nbsp;% de votre achat</span><b>− '+eur(g)+'</b></div>';
   rows+='<div class="row minus"><span>Cadeau d’anniversaire</span><b>− '+eur(6)+'</b></div>';
+  rows+='<div class="row sub minus"><span>Total cagnotte</span><b>'+eur(cag)+'</b></div>';
   $("#bill").innerHTML=rows;
-  $("#f-net").textContent=eur(net);$("#f-net2").textContent="la 1re année, soit "+eur(net/12)+" par mois";
-  $("#wel-note").textContent=w?"Offre en magasin pour les nouveaux adhérents : euros crédités dans la cagnotte au 31e jour, valables jusqu’au 31/12/2027.":"";}
+  $("#f-net").textContent=eur(net);$("#f-net2").textContent="la 1re année, soit "+eur(net/12)+" par mois"+(rE?" · dont "+eur(rE)+" de remise immédiate et "+eur(cag)+" en cagnotte":"");
+  $("#wel-note").textContent=w?"Offre de bienvenue en magasin, jusqu’au "+welEnd+" : euros crédités dans la cagnotte au 31e jour, valables jusqu’au 31/12/2027.":"";}
+$("#rem").addEventListener("click",function(e){var b=e.target.closest("[data-rem]");if(!b)return;rem=+b.dataset.rem;cb()});
 function sync(src,dst){$(dst).value=$(src).value;ci=-1;renderCalcChips();calc();cb()}
 $("#cb-today").addEventListener("input",function(){sync("#cb-today","#pp-today")});
 $("#pp-today").addEventListener("input",function(){sync("#pp-today","#cb-today")});
