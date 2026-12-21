@@ -1481,6 +1481,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       <div id="sh-hab"></div>
       <div id="sh-list" style="margin-top:12px"></div>
     </div>
+    <div class="panel" id="sh-rec" hidden></div>
     <div class="sh-cart" id="sh-cart" hidden></div>
     <div class="panel" hidden><h3>Derniers passages en caisse</h3><div id="sh-trips"></div></div>
   </section>
@@ -1939,7 +1940,7 @@ var CATS={
   in:["Salaire","Aides","Ventes","Remboursement","Autre"]
 };
 
-var state={settings:{},fin:{},cal:{},act:{},rec:[],finSkip:{},finMove:{},jobs:[],body:[],p30:[],books:[],plan:{},inbox:[],subs:[],credits:[],products:[],meds:{list:[],log:{}},shop:{items:[],cat:{},store:"",trips:[]},sav:{envs:[],plan:[],goal:100000},c1:{start:"2026-11-16",bias:[],vocab:[],reviewed:""}};
+var state={settings:{},fin:{},cal:{},act:{},rec:[],finSkip:{},finMove:{},jobs:[],body:[],p30:[],books:[],plan:{},inbox:[],subs:[],credits:[],products:[],meds:{list:[],log:{}},shop:{items:[],cat:{},store:"",trips:[],recipes:[],recNote:""},sav:{envs:[],plan:[],goal:100000},c1:{start:"2026-11-16",bias:[],vocab:[],reviewed:""}};
 var ui={tab:"home",month:today().slice(0,7),day:today(),finType:"out"};
 
 /* ---------- stockage local ---------- */
@@ -2001,7 +2002,7 @@ function bodyFor(key){
   if(key==="credits")return {items:state.credits};
   if(key==="products")return {items:state.products};
   if(key==="meds")return {list:state.meds.list,log:state.meds.log};
-  if(key==="shop")return {items:state.shop.items,cat:state.shop.cat,store:state.shop.store,trips:state.shop.trips};
+  if(key==="shop")return {items:state.shop.items,cat:state.shop.cat,store:state.shop.store,trips:state.shop.trips,recipes:state.shop.recipes||[],recNote:state.shop.recNote||""};
   if(key==="savings")return {envs:state.sav.envs,plan:state.sav.plan,goal:state.sav.goal};
   if(!/^(fin|cal)-\d{4}-\d{2}$/.test(key))return null;
   var b={items:(state[key.slice(0,3)][key.slice(4)]||[])};
@@ -3880,7 +3881,7 @@ function restoreData(p,full){
   var ok=function(o){return o&&typeof o==="object"};
   if(!ok(p)||(!p.fin&&!p.cal&&!p.jobs&&!p.body&&!p.p30&&!p.books&&!p.plan&&!p.subs&&!p.sav&&!p.credits&&!p.products&&!p.meds&&!p.shop&&!p.c1))return false;
   var before=allKeys();
-  if(full)state={settings:{},fin:{},cal:{},act:{},rec:[],finSkip:{},finMove:{},jobs:[],body:[],p30:[],books:[],plan:{},inbox:[],subs:[],credits:[],products:[],meds:{list:[],log:{}},shop:{items:[],cat:{},store:"",trips:[]},sav:{envs:[],plan:[],goal:100000},c1:{start:"2026-11-16",bias:[],vocab:[],reviewed:""}};
+  if(full)state={settings:{},fin:{},cal:{},act:{},rec:[],finSkip:{},finMove:{},jobs:[],body:[],p30:[],books:[],plan:{},inbox:[],subs:[],credits:[],products:[],meds:{list:[],log:{}},shop:{items:[],cat:{},store:"",trips:[],recipes:[],recNote:""},sav:{envs:[],plan:[],goal:100000},c1:{start:"2026-11-16",bias:[],vocab:[],reviewed:""}};
   if(ok(p.settings))state.settings=Object.assign({},p.settings);
   if(Array.isArray(p.rec))state.rec=p.rec;
   if(Array.isArray(p.jobs))state.jobs=p.jobs;
@@ -6048,7 +6049,7 @@ $("#ff-res").addEventListener("click",function(e){
 });
 /* ---------- courses : liste et estimation avant achat ---------- */
 var SHOPS=["Lidl","Carrefour","Leclerc","Intermarché","Super U","Auchan","Aldi","Monoprix"];
-function shNorm(b){b=b&&typeof b==="object"?b:{};return {items:Array.isArray(b.items)?b.items:[],cat:b.cat&&typeof b.cat==="object"?b.cat:{},store:b.store||"",trips:Array.isArray(b.trips)?b.trips:[]}}
+function shNorm(b){b=b&&typeof b==="object"?b:{};return {items:Array.isArray(b.items)?b.items:[],cat:b.cat&&typeof b.cat==="object"?b.cat:{},store:b.store||"",trips:Array.isArray(b.trips)?b.trips:[],recipes:Array.isArray(b.recipes)?b.recipes:[],recNote:typeof b.recNote==="string"?b.recNote:""}}
 function shKey(n){return normQ(n).replace(/\s+/g," ")}
 function shPrice(name){var c=state.shop.cat[shKey(name)];if(!c)return null;var st=state.shop.store;if(st&&c.prices&&c.prices[st]!=null)return {p:c.prices[st],s:st};if(c.last!=null)return {p:c.last,s:c.lastStore||""};return null}
 function shSave(){persist("shop");renderShop();renderHome()}
@@ -6079,6 +6080,13 @@ function renderShop(){
   var H=Object.keys(S.cat).map(function(k){return S.cat[k]}).filter(function(c){return !have[shKey(c.name)]}).sort(function(a,b){return (b.n||0)-(a.n||0)||((b.at||"")<(a.at||"")?-1:1)}).slice(0,16);
   $("#sh-hab").innerHTML=H.length?'<div class="ai-sec" style="margin-top:12px">Habituels · touche pour ajouter</div><div class="chips">'+H.map(function(c){var p=shPrice(c.name);return '<button type="button" class="chip" data-hab="'+esc(shKey(c.name))+'">+ '+esc(c.name)+'</button>'}).join("")+'</div>':'';
   $("#sh-names").innerHTML=Object.keys(S.cat).map(function(k){return '<option value="'+esc(S.cat[k].name)+'">'}).join("");
+  // recettes de la semaine
+  var R=S.recipes||[];$("#sh-rec").hidden=!R.length&&!S.recNote;
+  $("#sh-rec").innerHTML=(R.length||S.recNote)?'<h3>Recettes de la semaine</h3>'+(S.recNote?'<p class="note" style="margin:0 0 12px;white-space:pre-line">'+esc(S.recNote)+'</p>':'')+R.map(function(r){
+    return '<details class="gd"><summary><span><small style="display:block;text-transform:uppercase;letter-spacing:.05em;font-weight:700">'+esc(r.day||"")+'</small><b>'+esc(r.title||"")+'</b></span>'+(r.kcal||r.prot?'<small>'+(r.kcal?'~'+esc(String(r.kcal))+' kcal':'')+(r.kcal&&r.prot?' · ':'')+(r.prot?esc(String(r.prot))+' g prot.':'')+(r.per?'<br>'+esc(r.per):'')+'</small>':'')+'</summary><div class="gd-body">'+
+      ((r.ing||[]).length?'<div class="ai-sec">Ingrédients</div><ul style="margin:4px 0 12px;padding-left:1.2rem;display:flex;flex-direction:column;gap:3px;font-size:.92rem">'+r.ing.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+
+      ((r.steps||[]).length?'<div class="ai-sec">Préparation</div><ol class="gd-c" style="font-size:.92rem;margin-top:4px">'+r.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>':'')+
+      (r.note?'<p class="note" style="margin-top:10px">'+esc(r.note)+'</p>':'')+'</div></details>'}).join(""):'';
   // derniers passages
   $("#sh-trips").innerHTML=S.trips.length?S.trips.slice(-5).reverse().map(function(t){return '<div class="row"><div class="lbl">'+esc(t.store||"Courses")+'<small>'+esc(fd(t.date))+' · '+t.n+' article'+(t.n>1?"s":"")+(t.est!=null?' · estimé '+eur.format(t.est):'')+'</small></div><span class="num">'+eur.format(t.total)+'</span><span></span></div>'}).join(""):'<p class="note">Tes passages en caisse apparaîtront ici, avec l\'écart entre l\'estimation et le ticket.</p>';
 }
