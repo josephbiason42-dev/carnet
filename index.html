@@ -1357,6 +1357,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       <div class="grid">
         <label for="c-act">Calories actives du jour<input id="c-act" inputmode="numeric" placeholder="ex. 450" autocomplete="off"></label>
         <label for="c-bmr">BMR (métabolisme de base)<input id="c-bmr" inputmode="numeric" placeholder="ex. 1 800" autocomplete="off"></label>
+        <label for="c-tot" class="wide" hidden>Total dépensé dans la journée (Fitbit)<input id="c-tot" inputmode="numeric" placeholder="ex. 2 700" autocomplete="off"></label>
       </div>
       <div id="cal-def"></div>
     </div>
@@ -1556,6 +1557,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
         <label for="s-cunit" class="wide">Masse grasse et musculaire saisies en<select id="s-cunit"><option value="">Détection automatique</option><option value="kg">kg</option><option value="%">%</option></select></label>
         <label for="s-bmr" class="wide">Métabolisme de base · BMR (kcal par jour)<input id="s-bmr" inputmode="numeric" placeholder="ex. 1 800" autocomplete="off"></label>
       </div>
+      <label class="check" for="s-burn" style="margin-top:12px"><input type="checkbox" id="s-burn"> Mon bracelet donne la dépense totale (repos compris) : une seule case à saisir, sans BMR</label>
       <p class="note" style="margin-top:10px">Laisse vide pour ne pas suivre d'objectif. Les changements sont enregistrés tout seuls.</p>
     </details>
     <details class="panel" id="sp-wall">
@@ -3366,7 +3368,23 @@ $("#cal-quick").addEventListener("click",function(e){
 /* ---------- déficit ---------- */
 var KCAL_KG=7700;
 function actOf(d){var m=state.act[d.slice(0,7)];return m&&m[d]!=null?+m[d]:null}
+/* Dépense totale du bracelet (Fitbit) : une seule valeur par jour, rangée à part ("t:date") pour garder les anciennes calories actives intactes. */
+var BURN0="2026-12-24";
+function burnDefault(){return session&&/^joseph/i.test(session.email||"")?BURN0:""}
+function burnFrom(){var v=state.settings.burnFrom;if(v==="off")return "";return /^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:burnDefault()}
+function totOf(d){var m=state.act[d.slice(0,7)];return m&&m["t:"+d]!=null?+m["t:"+d]:null}
+function setAct(d,k,nv){
+  var m=d.slice(0,7);state.act[m]=state.act[m]||{};
+  if(nv==null)delete state.act[m][k];else state.act[m][k]=nv;
+  if(!Object.keys(state.act[m]).length)delete state.act[m];
+  persist("cal-"+m);renderDef();renderHome();
+}
 function dayDef(d){
+  var bf=burnFrom();
+  if(bf){
+    var tot=totOf(d);if(d<bf||!tot||!dayItems(d).length)return null;
+    var ea=dayTotal(d).kcal;return {eat:ea,act:0,bmr:0,burn:tot,def:tot-ea};
+  }
   var bmr=+state.settings.bmr||0;if(!bmr)return null;
   if(!dayItems(d).length)return null;
   var eat=dayTotal(d).kcal,act=actOf(d)||0;
@@ -3386,33 +3404,47 @@ function calDefLine(d){
 }
 function renderDef(){
   var box=$("#cal-def");if(!box)return;
-  var a=$("#c-act"),b=$("#c-bmr"),ac=actOf(ui.day);
+  var a=$("#c-act"),b=$("#c-bmr"),ac=actOf(ui.day),bf=burnFrom(),ti=$("#c-tot"),tot=totOf(ui.day),old=!!bf&&ui.day<bf;
+  a.closest("label").hidden=!!bf;ti.closest("label").hidden=!bf||old;
+  if(document.activeElement!==ti)ti.value=tot!=null?tot:"";
   if(document.activeElement!==a)a.value=ac!=null?ac:"";
   if(document.activeElement!==b)b.value=state.settings.bmr||"";
   var bmr=+state.settings.bmr||0;
-  if(document.activeElement!==b)b.closest("label").hidden=!!bmr;
-  if(!bmr){box.innerHTML='<p class="note" style="margin-top:10px">Renseigne ton BMR (ton métabolisme de base, en kcal par jour) pour calculer ton déficit.</p>';return}
+  if(bf||document.activeElement!==b)b.closest("label").hidden=!!bf||!!bmr;
+  if(old){box.innerHTML='<p class="note" style="margin-top:10px">Le suivi avec la dépense totale commence le '+esc(parseYmd(bf).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}))+'. Ce jour n\'est pas compté'+(ac!=null?' (calories actives notées : '+intf.format(ac)+')':'')+'.</p>';return}
+  if(!bf&&!bmr){box.innerHTML='<p class="note" style="margin-top:10px">Renseigne ton BMR (ton métabolisme de base, en kcal par jour) pour calculer ton déficit.</p>';return}
   var x=dayDef(ui.day),t=dayTotal(ui.day),act=ac||0;
-  var h='<div class="def-calc"><span>BMR '+intf.format(bmr)+'</span><span>+ actives '+intf.format(act)+'</span><span>− mangé '+intf.format(t.kcal)+'</span></div>';
-  if(!x){h+='<p class="note" style="margin-top:8px">Note ce que tu as mangé ce jour-là pour calculer ton déficit.</p>'}
+  var h=bf?'<div class="def-calc"><span>Dépensé '+(tot?intf.format(tot):"—")+'</span><span>− mangé '+intf.format(t.kcal)+'</span></div>':'<div class="def-calc"><span>BMR '+intf.format(bmr)+'</span><span>+ actives '+intf.format(act)+'</span><span>− mangé '+intf.format(t.kcal)+'</span></div>';
+  if(!x&&bf&&!tot){h+='<p class="note" style="margin-top:8px">Recopie le total de Google Health (Énergie dépensée) une fois la journée finie, par exemple le lendemain matin.</p>'}
+  else if(!x){h+='<p class="note" style="margin-top:8px">Note ce que tu as mangé ce jour-là pour calculer ton déficit.</p>'}
   else h+='<div class="def-big '+(x.def>=0?"good":"warn")+'">'+(x.def>=0?"− ":"+ ")+intf.format(Math.abs(x.def))+' kcal<small>'+(x.def>=0?"de déficit":"de surplus")+(dayLabel(ui.day)==="Aujourd'hui"?" aujourd'hui":" ce jour-là")+'</small></div>';
   var w=sumDef(weekStart(ui.day),ui.day),mo=sumDef(ui.day.slice(0,7)+"-01",ui.day);
   var tile=function(lbl,o){return '<div class="tile"><small>'+lbl+'</small><b class="'+(o.def>=0?"good":"warn")+'">'+(o.days?(o.def>=0?"− ":"+ ")+intf.format(Math.abs(o.def)):"—")+'</b><span class="def-sub">'+(o.days?o.days+(o.days>1?" jours notés":" jour noté")+" · ≈ "+(Math.abs(o.def)/KCAL_KG).toLocaleString("fr-FR",{maximumFractionDigits:2})+" kg":"aucun jour noté")+'</span></div>'};
   h+='<div class="tiles def-tiles">'+tile("Cette semaine",w)+tile("Ce mois-ci",mo)+'</div>';
-  h+='<p class="note" style="margin-top:8px">Les jours sans repas noté ne sont pas comptés. Le poids est une estimation (environ 7 700 kcal par kg).</p>';
+  h+='<p class="note" style="margin-top:8px">Les jours sans repas noté'+(bf?" ou sans total dépensé":"")+' ne sont pas comptés. Le poids est une estimation (environ 7 700 kcal par kg).</p>';
   box.innerHTML=h;
 }
 var actT=null;
 $("#c-act").addEventListener("input",function(){
   var el=this;clearTimeout(actT);
   actT=setTimeout(function(){
-    var v=num(el.value),d=ui.day,m=d.slice(0,7),cur=actOf(d),nv=v>=0&&el.value.trim()!==""?Math.round(v):null;
+    var v=num(el.value),d=ui.day,cur=actOf(d),nv=v>=0&&el.value.trim()!==""?Math.round(v):null;
     if(cur===nv)return;
-    state.act[m]=state.act[m]||{};
-    if(nv==null)delete state.act[m][d];else state.act[m][d]=nv;
-    if(!Object.keys(state.act[m]).length)delete state.act[m];
-    persist("cal-"+m);renderDef();renderHome();
+    setAct(d,d,nv);
   },500);
+});
+$("#c-tot").addEventListener("input",function(){
+  var el=this,d=ui.day;clearTimeout(actT);
+  actT=setTimeout(function(){
+    var v=num(el.value),nv=v>0?Math.round(v):null;
+    if(totOf(d)===nv)return;
+    setAct(d,"t:"+d,nv);
+  },500);
+});
+$("#s-burn").addEventListener("change",function(){
+  if(this.checked){if(burnDefault())delete state.settings.burnFrom;else state.settings.burnFrom=today()}
+  else state.settings.burnFrom="off";
+  persist("settings");renderCal();fillSettings();
 });
 var bmrT=null;
 $("#c-bmr").addEventListener("input",function(){
@@ -3573,6 +3605,7 @@ function fillSettings(){
   if(document.activeElement!==$("#s-kcal"))$("#s-kcal").value=state.settings.kcalGoal||"";
   if(document.activeElement!==$("#s-prot"))$("#s-prot").value=state.settings.protGoal||"";
   $("#s-cunit").value=state.settings.compUnit||"";
+  $("#s-burn").checked=!!burnFrom();$("#s-bmr").closest("label").hidden=!!burnFrom();
   if(document.activeElement!==$("#s-bmr"))$("#s-bmr").value=state.settings.bmr||"";
   if(document.activeElement!==$("#s-wgoal"))$("#s-wgoal").value=state.settings.weightGoal?String(state.settings.weightGoal).replace(".",","):"";
 }
@@ -5856,7 +5889,7 @@ function aiFin(){
 }
 function aiBody(){
   var L=["## Corps et alimentation"],s=state.settings,t=today();
-  var g=[];if(s.kcalGoal)g.push("calories "+s.kcalGoal+" kcal/j");if(s.protGoal)g.push("protéines "+s.protGoal+" g/j");if(s.bmr)g.push("métabolisme de base "+s.bmr+" kcal");if(s.weightGoal)g.push("poids visé "+nf1.format(s.weightGoal)+" kg");
+  var g=[];if(s.kcalGoal)g.push("calories "+s.kcalGoal+" kcal/j");if(s.protGoal)g.push("protéines "+s.protGoal+" g/j");if(s.bmr&&!burnFrom())g.push("métabolisme de base "+s.bmr+" kcal");if(s.weightGoal)g.push("poids visé "+nf1.format(s.weightGoal)+" kg");
   if(g.length)L.push("- Objectifs : "+g.join(", "));
   [7,30].forEach(function(n){var k=0,p=0,c=0;for(var i=0;i<n;i++){var d=addDays(t,-i);if(dayItems(d).length){var x=dayTotal(d);k+=x.kcal;p+=x.prot;c++}}
     if(c)L.push("- "+n+" derniers jours : "+c+" jours notés, moyenne "+intf.format(k/c)+" kcal et "+intf.format(p/c)+" g de protéines par jour")});
