@@ -14,7 +14,7 @@
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* layout: icon sidebar on the left (gear at its foot); home = bento grid of glass cards on a deep-navy field lit blue top-right and orange bottom-right; sections = one column of glass panels */
@@ -1137,32 +1137,84 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
 .pr-b:hover{background:rgba(255,255,255,.28)}
 #fp-sav > .panel:first-child,#fp-cred > .panel:first-child,#fp-subs > .panel:first-child{margin-top:4px}
 /* ===== finances v2 ===== */
-@media (min-width:761px){#fp-month{display:block!important}}
-.fz{display:grid; gap:14px; grid-template-columns:381px 381px minmax(0,1fr); grid-template-areas:"pc pc c" "a b c"; grid-template-rows:auto 1fr; align-items:start} #pc-wrap{grid-area:pc} .fz-a{grid-area:a} .fz-b{grid-area:b; min-width:0} .fz-c{grid-area:c} .fz-a,.fz-c{display:flex; flex-direction:column; gap:14px; min-width:0}
-@media (max-width:1279px){#fp-month:not([hidden]){display:flex; flex-direction:column; gap:14px} .fz,.fz-a,.fz-c{display:contents} #fin-hero{order:1} #pc-wrap{order:2} #fz-curve{order:3} #fin-ops{order:4} #fx-res{order:5} #bud-p{order:6}}
-@media (min-width:1280px){#fin-fab{display:none}}
-.pc-wrap{min-width:0; width:100%; max-width:776px; padding:18px 18px 12px}
-.pc-head{display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; margin-bottom:10px} .pc-head h3{margin:0} .pc-nav{margin-left:auto; display:flex; gap:8px} @media (min-width:900px){.pc-nav.few{visibility:hidden}}
-.pc-ar{all:unset; box-sizing:border-box; cursor:pointer; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); font-weight:700} .pc-ar:hover{background:rgba(255,255,255,.28)}
-.pc-rail{display:flex; gap:12px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x proximity; scrollbar-width:thin; overscroll-behavior-x:contain}
-.pc{flex:0 0 238px; box-sizing:border-box; min-height:238px; scroll-snap-align:start; display:flex; flex-direction:column; padding:15px; border-radius:20px; background:linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06)), var(--glass); border:1px solid var(--glass-b)}
-.pc-rail{padding-inline:0; scroll-snap-type:x mandatory}
-.pc.late{border-color:#ffc18f; box-shadow:0 0 0 1px #ffc18f inset} 
-.pc-empty{margin:4px 0 10px}
-.pc-arch{margin:2px 0 6px} .pc-arch summary{cursor:pointer; min-height:36px; display:flex; align-items:center; gap:8px; font-weight:600; font-size:.88rem; list-style:none} .pc-arch summary::-webkit-details-marker{display:none} .pc-arch summary::before{content:"›"; font-size:1.1rem; transition:transform .15s} .pc-arch[open] summary::before{transform:rotate(90deg)}
-.pa-r{display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:10px; padding:7px 0; border-top:1px solid rgba(255,255,255,.18)} .pa-r .pc-lg{width:34px; height:34px; border-radius:10px; font-size:.72rem} .pa-r b{display:block; font-weight:700} .pa-r small{font-size:.76rem} .pa-r .num{font-weight:700; white-space:nowrap} .pa-r .link{min-height:44px}
-.pc-t{display:flex; align-items:center; gap:11px; min-width:0} .pc-t > div{min-width:0} .pc-t b{display:block; font-weight:700; line-height:1.25; overflow-wrap:anywhere} .pc-t small{font-size:.78rem}
-.pc-lg{position:relative; flex:none; width:44px; height:44px; border-radius:13px; overflow:hidden; display:grid; place-items:center; background:color-mix(in srgb, var(--cc) 38%, rgba(255,255,255,.12)); font-weight:800; font-size:.86rem} .pc-lg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff; opacity:0} .pc-lg img.on{opacity:1}
-.pc-m{margin-top:auto; padding-top:12px; display:flex; flex-direction:column; gap:2px} .pc-m b{font-size:1.6rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap} .pc-m small{font-size:.8rem; order:-1}
-.pc.late .pc-m small{color:#ffd9ba; font-weight:700}
-.pc-a{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:11px} .pc-a button{all:unset; box-sizing:border-box; cursor:pointer; height:44px; display:grid; place-items:center; text-align:center; border-radius:12px; font:700 .82rem var(--body); background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26)} .pc-a button:hover{background:rgba(255,255,255,.26)}
-.pc-a button.ok{background:rgba(134,239,172,.28); border-color:rgba(167,243,196,.6)} .pc-a button.w{grid-column:1/-1}
-.pc-ar:focus-visible,.pc-a button:focus-visible{outline:2px solid #fff; outline-offset:2px}
-.cv-tip{min-height:46px; margin-top:8px} .cv-tip b{display:block; font-size:1.25rem; font-weight:800; letter-spacing:-.02em}
-.cv{position:relative; height:190px; margin-top:8px} .cv svg{position:absolute; inset:0; width:100%; height:100%; display:block}
-.cv-line{position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:rgba(255,255,255,.75); pointer-events:none} .cv-dot{position:absolute; bottom:-4px; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:#ffc18f; border:1px solid rgba(255,255,255,.9); pointer-events:none}
-.cv input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:crosshair; touch-action:pan-y} .cv:focus-within{outline:2px solid #fff; outline-offset:4px; border-radius:8px}
-.cv-x{display:flex; justify-content:space-between; margin-top:10px; font-size:.76rem}
+/* ===== Finances : montagnes à l'encre ===== */
+#fin-fab{display:none!important}
+#mont{position:fixed; inset:-26px; z-index:-1; opacity:0; visibility:hidden; transition:opacity .7s, visibility .7s, transform .9s cubic-bezier(.2,.8,.2,1); pointer-events:none}
+#mont i{position:absolute; inset:0; background:#f3efe6 center/cover no-repeat; animation:m2z 26s ease-in-out infinite alternate; animation-play-state:paused}
+body.m2 #mont{opacity:1; visibility:visible} body.m2:not(.calm) #mont i{animation-play-state:running}
+@keyframes m2z{to{transform:scale(1.07)}}
+@keyframes m2u{from{opacity:0; transform:translateY(26px)}}
+@keyframes m2c{from{opacity:0; transform:translate(150px,36px) rotate(8deg)}}
+@keyframes m2t{from{clip-path:inset(-20px 100% -20px -20px)}to{clip-path:inset(-20px -20px -20px -20px)}}
+@keyframes m2f{to{transform:translate(-26px,-20px) scale(1.18)}}
+@keyframes m2p{0%{box-shadow:0 0 0 0 rgba(232,112,90,.6)}70%,100%{box-shadow:0 0 0 16px rgba(232,112,90,0)}}
+@keyframes m2s{from{transform:translateX(100%)}} @keyframes m2o{from{opacity:0}}
+body.m2{--ink:#10233f; --muted:#33475f; --line:rgba(16,35,63,.15); --accent:#10233f; --good:#0f6b45; --bad:#b0321d; --body:"Outfit",ui-sans-serif,system-ui,sans-serif; color:var(--ink); color-scheme:light; text-shadow:none; font-family:var(--body)}
+body.m2 .wrap{max-width:1320px; min-height:100vh; padding-top:18px; padding-bottom:18px; justify-content:center}
+body.m2 #v-fin > .ai-bar,body.m2 #v-fin > .gnav{display:none}
+#fp-month:not([hidden]){display:flex; flex-direction:column; align-items:center; gap:14px}
+.m2-glass{background:rgba(255,255,255,.56); border:1px solid rgba(255,255,255,.85); -webkit-backdrop-filter:blur(24px) saturate(130%); backdrop-filter:blur(24px) saturate(130%)}
+body.m2 .side{background:rgba(255,255,255,.56); border-color:rgba(255,255,255,.85)}
+@media (min-width:761px){body.m2 .side{top:50%; bottom:auto; transform:translateY(-50%); width:66px; padding:8px 0; border-radius:34px; gap:10px} body.m2 .side nav{gap:8px} body.m2 .sbtn{width:50px; height:50px; border-radius:25px}}
+body.m2 .sbtn{color:#10233f} body.m2 .sbtn:hover,body.m2 .sbtn:focus-visible{color:#10233f; background:rgba(255,255,255,.75)} body.m2 .sbtn.on{color:#fff; background:#10233f; box-shadow:none}
+.m2-top{width:100%; max-width:760px; min-height:58px; padding:6px 10px 6px 28px; border-radius:30px; display:flex; align-items:center; justify-content:space-between; gap:8px 20px; font-size:1.1rem}
+.m2-acc,.m2-hint,.m2-x,.m2-scrim,.m2-tabs button,.pc-ar,.pc button{all:unset; box-sizing:border-box; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.m2-acc{min-height:44px; padding:0 18px; border-radius:22px; display:flex; align-items:center; gap:.4em; transition:background .25s} .m2-acc:hover{background:rgba(255,255,255,.8)} .m2-acc b{font-weight:600}
+.m2-stage{position:relative; width:100%}
+.m2-panel{border-radius:40px; padding:24px 28px 18px}
+.m2-row{display:flex; align-items:center; gap:24px}
+.m2-hero{flex:1 1 200px; min-width:0} .m2-hero h2{margin:0; text-align:left; font:400 1.28rem/1.3 var(--body)}
+.m2-big{white-space:nowrap; font-size:clamp(96px,12.4vw,180px); line-height:1.02; font-weight:500; letter-spacing:-.06em} .m2-big.l{font-size:clamp(84px,9.4vw,136px)} .m2-big.xl{font-size:clamp(66px,7vw,100px)} .m2-big i{font-style:normal; font-size:.5em; font-weight:300; letter-spacing:0; margin-left:.14em} .m2-big.bad{color:#b0321d}
+.m2-hint{min-height:44px; display:inline-flex; align-items:center; font-size:1rem; text-decoration:underline; text-decoration-color:rgba(16,35,63,.4); text-underline-offset:4px} .m2-hint:hover{text-decoration-color:currentColor}
+.pc-wrap{box-sizing:border-box; flex:0 0 776px; min-width:0; padding:17px 18px; border-radius:34px; background:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.9)}
+.pc-head{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:46px; margin-bottom:12px} .pc-head h3{margin:0 0 0 6px; font:500 1.25rem/1.25 var(--body); text-shadow:none} .pc-nav{display:flex; gap:8px}
+.pc-ar{width:46px; height:46px; border-radius:16px; display:grid; place-items:center; background:rgba(255,255,255,.75); font-size:1.2rem; transition:background .25s} .pc-ar:hover{background:#fff}
+@media (min-width:1200px){.pc-nav.few{visibility:hidden}}
+.pc-rail{display:flex; gap:12px; overflow-x:auto; border-radius:26px; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain} .pc-rail::-webkit-scrollbar{display:none}
+.pc{position:relative; flex:0 0 auto; width:238px; height:238px; scroll-snap-align:start; transition:width .55s cubic-bezier(.4,0,.2,1) .15s, margin .55s cubic-bezier(.4,0,.2,1) .15s, opacity .4s, transform .5s cubic-bezier(.5,0,.8,.4)}
+.pc.go{width:0; margin-right:-12px; opacity:0; transform:translateY(-150px) rotate(-10deg) scale(.8); pointer-events:none}
+.pc-in{position:relative; width:238px; height:238px; box-sizing:border-box; padding:20px; border-radius:26px; overflow:hidden; background:var(--d); color:#fff; display:flex; flex-direction:column}
+.pc-in::before{content:""; position:absolute; right:-70px; bottom:-80px; width:250px; height:250px; border-radius:50%; background:var(--b); filter:blur(26px); animation:m2f 6s ease-in-out infinite alternate} body.calm .pc-in::before{animation:none}
+.pc-in > *{position:relative}
+.pc .pc-adj{position:absolute; inset:0; border-radius:26px} .pc-adj span{position:absolute; right:20px; bottom:20px; font-size:.95rem; opacity:0; transform:translateY(6px); transition:opacity .25s, transform .25s} .pc-adj:hover span,.pc-adj:focus-visible span{opacity:1; transform:none}
+.pc .pc-lg{pointer-events:none; width:56px; height:56px; border-radius:18px; background:#fff; color:var(--d); font-weight:600; font-size:1.15rem; transition:transform .45s cubic-bezier(.2,.8,.2,1)} .pc:hover .pc-lg{transform:translateY(-6px)}
+.pc .pc-ok{position:absolute; right:20px; top:20px; width:46px; height:46px; border-radius:23px; display:grid; place-items:center; background:rgba(255,255,255,.18); transition:background .25s, color .25s} .pc .pc-ok:hover{background:#fff; color:var(--d)}
+.pc-x{margin-top:auto; pointer-events:none} .pc-x b{display:block; font-weight:400; font-size:1.06rem; line-height:1.2; overflow-wrap:anywhere} .pc-x strong{display:block; font-weight:500; font-size:2.15rem; line-height:1.15; letter-spacing:-.03em; white-space:nowrap} .pc-x em{font-style:normal; font-size:.98rem}
+.pc.late .pc-x em{display:inline-block; margin-top:3px; padding:2px 10px; border-radius:12px; background:#fff; color:var(--d); font-weight:500}
+.pc-lg{position:relative; flex:none; overflow:hidden; display:grid; place-items:center} .pc-lg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff; opacity:0} .pc-lg img.on{opacity:1}
+.pc-empty{height:238px; margin:0; display:grid; place-items:center; font-size:1.5rem}
+.m2-curve{position:relative; padding-top:4px}
+.cv{position:relative; height:clamp(100px, calc(100vh - 660px), 300px)} .cv svg{position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible}
+.cv-m{position:absolute; width:0; height:0; transition:left .2s ease-out, top .2s ease-out; pointer-events:none} .cv-m::before{content:""; position:absolute; left:-9px; top:-9px; width:18px; height:18px; border-radius:9px; background:#e8705a; animation:m2p 2.2s ease-out infinite}
+.cv-m div{position:absolute; top:-62px; left:-14px; white-space:nowrap; max-width:min(560px,74vw); overflow:hidden; text-overflow:ellipsis; padding:8px 16px; border-radius:16px; background:#10233f; color:#fff; font-size:1rem} .cv-m.r div{left:auto; right:-14px} .cv-m.b div{top:22px} .cv-m b{font-weight:600; font-size:1.18rem; margin-right:.3em}
+.cv input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; touch-action:pan-y} .cv:focus-within{outline:2px solid #10233f; outline-offset:6px; border-radius:8px}
+.cv-x i{font-style:normal} .cv-x{display:flex; justify-content:space-between; gap:10px; margin-top:6px; font-size:1rem}
+.m2-tabs{padding:7px; border-radius:34px; display:flex; gap:4px; max-width:100%; overflow-x:auto; scrollbar-width:none} .m2-tabs::-webkit-scrollbar{display:none}
+.m2-tabs button{flex:none; height:48px; padding:0 21px; border-radius:24px; display:grid; place-items:center; font:500 1.05rem var(--body); transition:background .3s, color .3s} .m2-tabs button:hover{background:rgba(255,255,255,.7)} .m2-tabs button[aria-pressed="true"]{background:#10233f; color:#fff}
+.m2-tabs .m2-plus,.m2-tabs .m2-plus:hover{width:48px; padding:0; background:#c2432e; color:#fff; font-size:1.7rem; font-weight:400; line-height:1}
+.m2-dr{position:absolute; inset:0; z-index:5; border-radius:40px; overflow:hidden; display:flex; justify-content:flex-end} .m2-scrim{flex:1; background:rgba(16,35,63,.22); animation:m2o .3s}
+.m2-side{width:min(500px,94%); box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain; padding:26px 28px; background:#f6f4ef; outline:none; animation:m2s .5s cubic-bezier(.2,.8,.2,1)} .m2-side [data-d]{display:none; flex-direction:column; gap:14px} .m2-side [data-d].on{display:flex}
+.m2-dh{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px} .m2-dh h2{margin:0; text-align:left; font:500 1.85rem var(--body)} .m2-x{width:46px; height:46px; border-radius:23px; display:grid; place-items:center; background:#e3e6ea; font-size:1.5rem}
+.pa-r{display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--line)} .pa-r .pc-lg{width:40px; height:40px; border-radius:13px; font-size:.82rem; font-weight:600; background:#10233f; color:#fff} .pa-r b{display:block; font-weight:500} .pa-r small{font-size:.86rem} .pa-r .num{font-weight:500; white-space:nowrap} .pa-r .link{min-height:44px}
+/* contenu des panneaux en clair */
+:is(.m2-side,body.m2 .modal) .panel{background:none; border:0; border-radius:0; box-shadow:none; padding:0; -webkit-backdrop-filter:none; backdrop-filter:none} :is(.m2-side,body.m2 .modal) .panel + .panel,:is(.m2-side,body.m2 .modal) #bud-p{border-top:1px solid var(--line); padding-top:14px}
+:is(.m2-side,body.m2 .modal) .panel h3,:is(.m2-side,body.m2 .modal) h2{text-shadow:none; color:var(--ink)} :is(.m2-side,body.m2 .modal) .note,:is(.m2-side,body.m2 .modal) small,:is(.m2-side,body.m2 .modal) .sub,:is(.m2-side,body.m2 .modal) .fh-sub,:is(.m2-side,body.m2 .modal) .k-lbl{color:#33475f!important}
+:is(.m2-side,body.m2 .modal) button.link,:is(.m2-side,body.m2 .modal) a.link,:is(.m2-side,body.m2 .modal) .link{color:#10233f!important; text-decoration-color:rgba(16,35,63,.4)}
+:is(.m2-side,body.m2 .modal) input,:is(.m2-side,body.m2 .modal) select{background:#fff; border-color:#8493a6; color:#10233f} :is(.m2-side,body.m2 .modal) input::placeholder{color:#5b6b7e} :is(.m2-side,body.m2 .modal) input:focus{border-color:#10233f; box-shadow:0 0 0 3px rgba(16,35,63,.18)}
+:is(.m2-side,body.m2 .modal) .chip,:is(.m2-side,body.m2 .modal) .k-chip,:is(.m2-side,body.m2 .modal) .ghost,:is(.m2-side,body.m2 .modal) .stepper button{background:#e6eaef; border-color:transparent; color:#10233f} :is(.m2-side,body.m2 .modal) .chip.on{background:#10233f; color:#fff} :is(.m2-side,body.m2 .modal) .fx-n{background:rgba(16,35,63,.12)} :is(.m2-side,body.m2 .modal) .chip.on .fx-n{background:rgba(255,255,255,.25)}
+:is(.m2-side,body.m2 .modal) button.primary{background:#10233f; box-shadow:none} :is(.m2-side,body.m2 .modal) .good{color:#0f6b45} :is(.m2-side,body.m2 .modal) .bad{color:#b0321d}
+:is(.m2-side,body.m2 .modal) .fx-row:hover{background:#ebeef1} :is(.m2-side,body.m2 .modal) .fx-row.on{background:#e3e8ed; box-shadow:none} :is(.m2-side,body.m2 .modal) .fx-row .ci,:is(.m2-side,body.m2 .modal) .bud .ci{background:color-mix(in srgb, var(--cc) 30%, #fff)} :is(.m2-side,body.m2 .modal) .fx-inline,:is(.m2-side,body.m2 .modal) .fx-cards > div,:is(.m2-side,body.m2 .modal) .fh-mini{background:#ebeef1; border-color:transparent}
+:is(.m2-side,body.m2 .modal) .gauge,:is(.m2-side,body.m2 .modal) .track{background:#d9dfe5!important; border-color:transparent} :is(.m2-side,body.m2 .modal) .gauge i{background:#1d4786} :is(.m2-side,body.m2 .modal) .cz{border-color:var(--line)} :is(.m2-side,body.m2 .modal) .stepper h2{font:500 1.15rem var(--body)}
+body.m2 .modal{background:#f6f4ef; border-color:#fff; color:#10233f; box-shadow:0 40px 90px -30px rgba(16,35,63,.55)} body.m2 .modal::backdrop{background:rgba(16,35,63,.4)}
+body.m2 .modal label,body.m2 .modal h3,body.m2 .mclose{color:#10233f; text-shadow:none} body.m2 .modal .seg{background:#e6eaef; border-color:transparent} body.m2 .modal .seg button{color:#33475f} body.m2 .modal .seg button[aria-pressed="true"]{background:#10233f; color:#fff; box-shadow:none}
+body.m2 .modal .fq-cat{background:#e6eaef; border-color:transparent; color:#10233f} body.m2 .modal .fq-cat[aria-pressed="true"]{background:#10233f; color:#fff} body.m2 .modal .ai-sec,body.m2 .modal .chip span{color:#33475f} body.m2 .modal .mclose{background:#e3e6ea}
+.m2-side .chip.on .fx-n{color:#fff}
+.m2-acc:focus-visible,.m2-hint:focus-visible,.m2-x:focus-visible,.m2-tabs button:focus-visible,.pc-ar:focus-visible{outline:2px solid #10233f; outline-offset:2px} .pc button:focus-visible{outline:3px solid #fff; outline-offset:-5px}
+/* entrée animée, seulement à l'ouverture */
+.m2-in .m2-top{animation:m2u .8s cubic-bezier(.2,.8,.2,1)} .m2-in .m2-panel{animation:m2u .9s cubic-bezier(.2,.8,.2,1) .1s backwards} .m2-in .m2-tabs{animation:m2u .8s cubic-bezier(.2,.8,.2,1) .25s backwards} .m2-in .pc{animation:m2c .8s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i,0) * .12s) backwards} .m2-in .cv svg{animation:m2t 1.8s cubic-bezier(.5,0,.2,1) .45s backwards} .m2-in .cv-m{animation:m2o .5s 1.6s backwards}
+@media (max-width:1199px){.m2-row{flex-direction:column; align-items:stretch; gap:14px} .m2-hero{flex:none} .pc-wrap{flex:none} .cv{height:200px} body.m2 .wrap{justify-content:flex-start}}
+@media (max-width:760px){body.m2 .wrap{padding-bottom:104px} .m2-top{font-size:.98rem; padding-left:20px} .m2-top #m2-acc-l{display:none} .m2-panel{border-radius:30px; padding:18px 16px} .pc-wrap{padding:12px; border-radius:28px} .m2-tabs{order:-1; width:100%} .m2-tabs .m2-plus{position:sticky; right:0; box-shadow:-10px 0 14px rgba(255,255,255,.7)} .m2-dr{position:fixed; z-index:30; border-radius:0} .m2-side{width:100%; padding:20px 18px calc(30px + env(safe-area-inset-bottom))} .m2-scrim{display:none} .cv-x span:last-child{text-align:right} .cv-x i{display:none}}
+@media (prefers-reduced-motion:reduce){#mont,#mont i,.m2-panel,.m2-top,.m2-tabs,.m2-side,.m2-scrim,.pc,.pc-in::before,.cv svg,.cv-m,.cv-m::before{animation:none!important; transition:none!important}}
 .ac-l{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px 12px; align-items:center; margin-top:14px; font-size:.9rem} .ac-l b{font-weight:800; text-align:right; white-space:nowrap} .ac-l input{width:auto; min-width:140px; margin:0}
 .cz{padding:11px 0; border-top:1px solid rgba(255,255,255,.18)} .cz-t{display:flex; justify-content:space-between; gap:10px; font-weight:700} .cz .gauge{margin:7px 0 5px}
 .fx-chips{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 8px} .fx-chips .chip{min-height:36px; padding:6px 13px}
@@ -1276,24 +1328,32 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       <button type="button" data-p="charges" aria-pressed="false">Charges</button>
     </div>
     <div id="fp-month">
-    <div class="fx-head">
-      <div class="stepper">
-        <button type="button" id="m-prev" aria-label="Mois précédent">‹</button>
-        <h2 id="m-label">Mois</h2>
-        <button type="button" id="m-next" aria-label="Mois suivant">›</button>
+    <header class="m2-top m2-glass"><span id="m2-date"></span><button type="button" class="m2-acc" data-dr="acc"><span id="m2-acc-l">Sur ton compte</span> <b id="m2-bal"></b></button></header>
+    <div class="m2-stage">
+      <div class="m2-panel m2-glass">
+        <div class="m2-row">
+          <section class="m2-hero"><h2 id="m2-lab"></h2><div class="m2-big" id="m2-big"><span id="m2-n">0</span><i>€</i></div><button type="button" class="m2-hint" id="m2-hint" data-dr="acc" hidden></button></section>
+          <section class="pc-wrap" id="pc-wrap" aria-label="Prélèvements">
+            <div class="pc-head"><h3 id="pc-sum"></h3><span class="pc-nav"><button type="button" class="pc-ar" data-pcn="-1" aria-label="Prélèvements précédents">←</button><button type="button" class="pc-ar" data-pcn="1" aria-label="Prélèvements suivants">→</button></span></div>
+            <div class="pc-rail" id="pc-rail"></div>
+            <p class="pc-empty" id="pc-empty" hidden>Tout est passé ce mois-ci</p>
+            <button type="button" class="m2-hint" id="pc-prev" hidden></button>
+          </section>
+        </div>
+        <section class="m2-curve" id="fz-curve" aria-label="Solde jusqu'à la prochaine rentrée d'argent" hidden></section>
       </div>
-      <button class="primary fx-add" type="button" id="fx-add">+ Ajouter</button>
-    </div>
-    <div class="fz">
-    <section class="panel pc-wrap" id="pc-wrap" aria-label="Prélèvements">
-      <div class="pc-head"><h3>Prélèvements</h3><span class="note" id="pc-sum"></span><span class="pc-nav"><button type="button" class="pc-ar" data-pcn="-1" aria-label="Prélèvements précédents">←</button><button type="button" class="pc-ar" data-pcn="1" aria-label="Prélèvements suivants">→</button></span></div>
-      <div class="pc-rail" id="pc-rail"></div>
-      <button class="link" type="button" id="pc-prev" hidden style="min-height:44px"></button>
-      <p class="note pc-empty" id="pc-empty" hidden>Tout est passé pour ce mois ✓</p>
-      <details class="pc-arch" id="pc-arch" hidden><summary id="pc-arch-t">Archivés</summary><div id="pc-arch-l"></div></details>
-    </section>
-      <div class="fz-a">
-        <div class="panel" id="fz-curve" hidden></div>
+      <div class="m2-dr" id="m2-dr" hidden><button type="button" class="m2-scrim" data-dr="" aria-label="Fermer le panneau"></button>
+        <aside class="m2-side" role="dialog" aria-labelledby="m2-dt" tabindex="-1"><div class="m2-dh"><h2 id="m2-dt"></h2><button type="button" class="m2-x" data-dr="" aria-label="Fermer">×</button></div>
+          <div data-d="acc">
+        <div class="panel" id="fin-hero"><div id="fh-top"></div>
+          <details id="fin-det"><summary class="link" style="cursor:pointer;color:var(--accent);font:600 .85rem var(--body);margin-top:12px">Détail du prévisionnel</summary><div id="fin-forecast" style="margin-top:10px"></div></details></div>
+            <button type="button" class="link" id="m2-ai">Demander un conseil sur mes finances</button>
+          </div>
+          <div data-d="ops">
+            <div class="stepper"><button type="button" id="m-prev" aria-label="Mois précédent">‹</button><h2 id="m-label">Mois</h2><button type="button" id="m-next" aria-label="Mois suivant">›</button></div>
+      <div class="panel" id="fin-ops"><div class="phead"><h3 id="fin-lh">Dernières opérations</h3><span class="k-chip" id="fx-count"></span></div>
+        <div class="fsearch"><input id="fin-q" type="search" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher une opération"></div>
+        <div class="chips fx-chips" id="fx-chips" role="group" aria-label="Filtrer par catégorie"></div><div id="fin-list"></div></div>
         <details class="panel" id="bud-p">
           <summary class="phead"><h3>Budgets</h3><button class="link" type="button" id="b-toggle" aria-expanded="false">Fixer mes budgets</button></summary>
           <p class="note" id="b-total" style="margin-bottom:8px"></p>
@@ -1303,16 +1363,12 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
             <div class="bgrid" id="b-inputs"></div>
           </div>
         </details>
-      </div>
-      <div class="panel fz-b" id="fin-ops"><div class="phead"><h3 id="fin-lh">Dernières opérations</h3><span class="k-chip" id="fx-count"></span></div>
-        <div class="fsearch"><input id="fin-q" type="search" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher une opération"></div>
-        <div class="chips fx-chips" id="fx-chips" role="group" aria-label="Filtrer par catégorie"></div><div id="fin-list"></div></div>
-      <div class="fz-c">
-        <div class="panel" id="fin-hero"><div id="fh-top"></div>
-          <details id="fin-det"><summary class="link" style="cursor:pointer;color:var(--accent);font:600 .85rem var(--body);margin-top:12px">Détail du prévisionnel</summary><div id="fin-forecast" style="margin-top:10px"></div></details></div>
-        <div class="panel" id="fx-res"></div>
-      </div>
+          </div>
+          <div data-d="cred"><div class="panel" id="fx-res"></div></div>
+          <div data-d="arch"><p class="note" id="pc-arch-t"></p><div id="pc-arch-l"></div></div>
+        </aside></div>
     </div>
+    <div class="m2-tabs m2-glass" role="group" aria-label="Rubriques des finances"><button type="button" data-dr="" aria-pressed="true">Ce mois</button><button type="button" data-dr="ops">Opérations</button><button type="button" data-dr="cred">Crédits</button><button type="button" data-dr="arch">Archivés</button><button type="button" data-m2go="charges">Charges</button><button type="button" data-m2go="shop">Courses</button><button type="button" class="m2-plus" id="fx-add" aria-label="Ajouter une opération">+</button></div>
     <button type="button" class="fin-fab" id="fin-fab" aria-label="Ajouter une opération">+</button>
     </div>
     <div id="fp-sav" hidden>
@@ -2258,7 +2314,7 @@ function setTab(t){
   var gg=grpOf(t);if(gg)ui.lastIn[gg]=t;
   document.querySelectorAll(".sbtn").forEach(function(b){b.classList.toggle("on",b.dataset.grp?b.dataset.grp===gg:b.dataset.go===t)});
   document.querySelectorAll(".gnav button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.gt===t&&(!b.dataset.p||b.dataset.p===(ui.finPane==="charges"?"charges":"month"))?"true":"false")});
-  routeSync(t);
+  routeSync(t);m2Sync();
 }
 /* l'onglet ouvert est dans l'adresse (#fin, #cal…) : le geste retour et l'actualisation gardent le bon module */
 var routeOn=false,routePop=false;
@@ -2492,7 +2548,7 @@ function renderFin(){
   $("#m-label").textContent=monthLabel(ui.month);
   renderHome();
   var C=finCalc(ui.month),items=C.items,inc=C.inc,out=C.out,byCat=C.byCat,bal=C.bal;
-  renderFinHero(C);renderPc();renderCurve();renderRes();
+  renderFinHero(C);renderM2();renderPc();renderCurve();renderRes();
   var pend=C.pend,pendIn=C.pendIn,pendOut=C.pendOut,pendCat=C.pendCat,bud=C.bud,catSet=C.catSet,isPast=C.isPast,
       budLeft=C.budLeft,budTotal=C.budTotal,budSpent=C.budSpent,projIn=C.projIn,proj=C.proj;
   var fc=$("#fin-forecast");
@@ -2646,9 +2702,34 @@ function setFinPane(p){
   document.querySelectorAll("#fnav button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===p?"true":"false")});
   document.querySelectorAll(".gnav button[data-p]").forEach(function(b){b.setAttribute("aria-pressed",String(ui.tab==="fin"&&b.dataset.p===p))});
   var ch=p==="charges";$("#fp-month").hidden=ch;["#fp-chead","#fp-subs","#fp-cred","#fp-sav","#fp-rec"].forEach(function(x){$(x).hidden=!ch});
+  m2Sync();
   if(ch){var prev=$("#fp-month");["#fp-chead","#fp-subs","#fp-cred","#fp-sav","#fp-rec"].forEach(function(x){var n=$(x);prev.parentNode.insertBefore(n,prev.nextSibling);prev=n});renderCHead()}
 }
 $("#fnav").addEventListener("click",function(e){var b=e.target.closest("button[data-p]");if(b)setFinPane(b.dataset.p)});
+
+/* ---------- écran « Ce mois » : fond, rubriques, panneaux ---------- */
+var m2D="",m2Back=null,m2DT={acc:"Mon compte",ops:"Opérations",cred:"Crédits",arch:"Archivés"};
+function m2Sync(){
+  var on=ui.tab==="fin"&&ui.finPane==="month",was=document.body.classList.contains("m2"),F=$("#fp-month");
+  document.body.classList.toggle("m2",on);if(on===was)return;
+  if(!on){m2Open("");return}
+  if(!$("#mont")){var d=document.createElement("div");d.id="mont";d.setAttribute("aria-hidden","true");d.innerHTML="<i></i>";d.firstChild.style.backgroundImage='url("'+(window.innerWidth*(window.devicePixelRatio||1)>1700?"fond-montagnes.jpg":"fond-montagnes-m.jpg")+'")';document.body.insertBefore(d,document.body.firstChild)}
+  F.classList.add("m2-in");clearTimeout(m2Sync.t);m2Sync.t=setTimeout(function(){F.classList.remove("m2-in")},2600);
+  $("#m2-n")._v=0;$("#m2-bal")._v=0;setTimeout(function(){if(document.body.classList.contains("m2"))renderM2()},0);
+}
+function m2Open(k){
+  var D=$("#m2-dr"),was=m2D;m2D=k;D.hidden=!k;
+  document.querySelectorAll(".m2-tabs [data-dr]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.dr===(k==="acc"?"":k)))});
+  if(!k){if(was){if(ui.month!==today().slice(0,7)||ui.finCat){ui.month=today().slice(0,7);ui.finCat=null;syncFinDate();renderFin()}if(m2Back&&m2Back.isConnected)m2Back.focus({preventScroll:true})}m2Back=null;return}
+  if(!was)m2Back=document.activeElement;
+  $("#m2-dt").textContent=m2DT[k];D.querySelectorAll("[data-d]").forEach(function(x){x.classList.toggle("on",x.dataset.d===k)});
+  var A=D.querySelector("aside");A.scrollTop=0;A.focus({preventScroll:true});
+}
+$("#fp-month").addEventListener("click",function(e){var b=e.target.closest("[data-dr]");if(b)m2Open(b.dataset.dr===m2D?"":b.dataset.dr)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m2D&&!document.querySelector("dialog[open]")){e.stopImmediatePropagation();m2Open("")}},true);
+document.querySelector(".m2-tabs").addEventListener("click",function(e){var b=e.target.closest("[data-m2go]");if(!b)return;if(b.dataset.m2go==="shop")navTo("shop");else setFinPane("charges")});
+$("#m2-ai").addEventListener("click",function(){var b=document.querySelector("#v-fin .ai-btn");if(b)b.click()});
+document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||RM||document.body.classList.contains("calm")||!document.body.classList.contains("m2"))return;var M=$("#mont");if(M)M.style.transform="translate("+((.5-e.clientX/window.innerWidth)*34).toFixed(1)+"px,"+((.5-e.clientY/window.innerHeight)*22).toFixed(1)+"px)"},{passive:true});
 
 /* ---------- prélèvements du mois (confirmation manuelle) ---------- */
 function prelItems(m){
@@ -2675,25 +2756,43 @@ function logoSite(r){
 function logoIni(l){l=String(l||"").replace(/^(Échéance|Versement)\s+/,"");var w=l.split(/[^\p{L}\p{N}]+/u).filter(Boolean);return ((w[0]||"?").charAt(0)+(w.length>1?w[1].charAt(0):(w[0]||"").charAt(1))).toUpperCase()}
 function logoHTML(r){
   var d=logoSite(r);
-  return '<span class="pc-lg" style="--cc:'+catCol(r.cat)+'" aria-hidden="true">'+esc(logoIni(r.label))+(d?'<img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</span>';
+  return '<span class="pc-lg" aria-hidden="true">'+esc(logoIni(r.label))+(d?'<img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128" alt="" referrerpolicy="no-referrer">':'')+'</span>';
 }
-/* cartes : mois en cours seulement. Ce qui est passé ou sauté va dans « Archivés ». Un mois terminé ne réapparaît que s'il y reste un prélèvement à vérifier. */
+/* cartes : mois en cours seulement. Ce qui est passé ou sauté va dans « Archivés ». */
+var PCOL=[["#0b4a3a","#0d8257"],["#142f6b","#2468e0"],["#5c1538","#c92d66"],["#341c6e","#7446dd"],["#64300f","#b85a12"],["#0d4152","#0f7c99"]];
+function pcCol(r){var i=allRec().map(function(x){return x.id}).indexOf(r.id);return PCOL[(i<0?0:i)%PCOL.length]}
+ui.pcOld=false;
 function renderPc(){
-  var m=ui.month,t=today(),cur=t.slice(0,7),L=prelItems(m),todo=L.filter(function(x){return !x.op&&!x.skip}),arch=L.filter(function(x){return x.op||x.skip}).reverse();
-  var late=todo.filter(function(x){return x.date<=t}).length,tot=0;todo.forEach(function(x){if(x.r.type!=="in")tot+=x.amount});
-  $("#pc-wrap").hidden=(!L.length&&m===cur)||m>cur||(m<cur&&!todo.length);
-  $("#pc-sum").textContent=todo.length?todo.length+(m<cur?" à vérifier":" à venir")+" · "+eur.format(tot)+(late&&m===cur?" · "+late+" à vérifier":""):"";
-  $("#pc-rail").hidden=!todo.length;$("#pc-empty").hidden=!!todo.length;$("#pc-wrap .pc-nav").hidden=todo.length<2;$("#pc-wrap .pc-nav").classList.toggle("few",todo.length<4);
-  var k=function(x){return ' data-m="'+m+'" data-id="'+esc(x.id)+'"'};
-  $("#pc-rail").innerHTML=todo.map(function(x){
-    var lt=x.date<=t,w=fxWhen(x.date),when=lt?dShort(x.date)+" · passé ?":w+(/^dans/.test(w)?" · "+dShort(x.date):"");
-    return '<article class="pc'+(lt?" late":"")+'"><div class="pc-t">'+logoHTML(x.r)+'<div><b>'+esc(x.r.label)+'</b><small>'+prelKind(x.r)+'</small></div></div>'+
-      '<div class="pc-m"><b class="'+(x.r.type==="in"?"good":"")+'">'+(x.r.type==="in"?"+ ":"")+eur.format(x.amount)+'</b><small>'+esc(when)+'</small></div><div class="pc-a"><button type="button" class="ok" data-pc="ok"'+k(x)+'>✓ Passé</button><button type="button" data-pc="adj"'+k(x)+'>Ajuster</button></div></article>';
+  var t=today(),cur=t.slice(0,7),pm=addMonths(cur,-1),un=function(x){return !x.op&&!x.skip},old=prelItems(pm).filter(un).length;
+  if(!old)ui.pcOld=false;
+  var m=ui.pcOld?pm:cur,mn=monthLabel(pm).split(" ")[0].toLowerCase(),L=prelItems(m),todo=L.filter(un),arch=prelItems(cur).filter(function(x){return !un(x)}).reverse();
+  $("#pc-wrap").hidden=!prelItems(cur).length&&!old;
+  $("#pc-sum").textContent=todo.length?todo.length+" prélèvement"+(todo.length>1?"s":"")+(ui.pcOld?" de "+mn+" à vérifier":" à venir"):"Prélèvements";
+  $("#pc-rail").hidden=!todo.length;$("#pc-empty").hidden=!!todo.length;var nv=$("#pc-wrap .pc-nav");nv.hidden=todo.length<2;nv.classList.toggle("few",todo.length<4);
+  $("#pc-rail").innerHTML=todo.map(function(x,i){
+    var lt=x.date<=t,c=pcCol(x.r),k=' data-m="'+m+'" data-id="'+esc(x.id)+'"',lb=esc(x.r.label.replace(/^Échéance\s+/,""));
+    return '<article class="pc'+(lt?" late":"")+'" style="--d:'+c[0]+';--b:'+c[1]+';--i:'+i+'"><div class="pc-in"><button type="button" class="pc-adj" data-pc="adj"'+k+' aria-label="Ajuster : '+lb+'"><span>Ajuster</span></button>'+logoHTML(x.r)+
+      '<button type="button" class="pc-ok" data-pc="ok"'+k+' aria-label="Marquer comme passé : '+lb+'" title="Passé"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'+
+      '<div class="pc-x"><b>'+lb+'</b><strong>'+(x.r.type==="in"?"+ ":"")+eur.format(x.amount).replace(/,00(?=\s)/,"")+'</strong><em>'+(lt?dShort(x.date)+", passé ?":dShort(x.date))+'</em></div></div></article>';
   }).join("");
-  var pm=addMonths(m,-1),old=m===cur?prelItems(pm).filter(function(x){return !x.op&&!x.skip}).length:0;
-  $("#pc-prev").hidden=!old;$("#pc-prev").textContent=old+" prélèvement"+(old>1?"s":"")+" de "+monthLabel(pm).split(" ")[0].toLowerCase()+" à vérifier →";
-  $("#pc-arch").hidden=!arch.length;$("#pc-arch-t").textContent="Archivés · "+arch.length;
-  $("#pc-arch-l").innerHTML=arch.map(function(x){return '<div class="pa-r">'+logoHTML(x.r)+'<div><b>'+esc(x.r.label)+'</b><small>'+(x.op?"Passé le "+dShort(x.date):"Pas ce mois")+'</small></div><span class="num">'+(x.r.type==="in"?"+ ":"")+eur.format(x.amount)+'</span><button type="button" class="link" data-pc="undo"'+k(x)+' aria-label="Annuler : '+esc(x.r.label)+'">Annuler</button></div>'}).join("");
+  $("#pc-prev").hidden=!old;$("#pc-prev").textContent=ui.pcOld?"← Revenir au mois en cours":old+" prélèvement"+(old>1?"s":"")+" de "+mn+" à vérifier";
+  $("#pc-arch-t").textContent=arch.length?"Prélèvements passés en "+monthLabel(cur).toLowerCase():"Rien d'archivé pour l'instant.";
+  $("#pc-arch-l").innerHTML=arch.map(function(x){return '<div class="pa-r">'+logoHTML(x.r)+'<div><b>'+esc(x.r.label)+'</b><small>'+(x.op?"Passé le "+dShort(x.date):"Pas ce mois")+'</small></div><span class="num">'+(x.r.type==="in"?"+ ":"")+eur.format(x.amount)+'</span><button type="button" class="link" data-pc="undo" data-m="'+cur+'" data-id="'+esc(x.id)+'" aria-label="Annuler : '+esc(x.r.label)+'">Annuler</button></div>'}).join("");
+}
+/* chiffres qui défilent jusqu'à leur nouvelle valeur */
+function m2Roll(el,to,fmt,ms){
+  var a=el._v==null?0:el._v;el._v=to;cancelAnimationFrame(el._f);
+  if(RM||document.hidden||a===to||!document.body.classList.contains("m2")){el.textContent=fmt(to);return}
+  var t0=performance.now();(function st(t){var p=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-Math.pow(1-p,4);el.textContent=fmt(p<1?a+(to-a)*e:to);if(p<1)el._f=requestAnimationFrame(st)})(t0);
+}
+var m2Int=function(v){return intf.format(Math.round(v))};
+function renderM2(){
+  var R=rav(),B=bankInfo(),neg=R&&R.avail<0,n=R?(neg?Math.ceil(-R.avail):Math.floor(R.perDay)):null,big=$("#m2-big");
+  $("#m2-date").textContent=parseYmd(today()).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,function(c){return c.toUpperCase()});
+  $("#m2-acc-l").textContent=B?"Sur ton compte":"Mon compte";if(B)m2Roll($("#m2-bal"),B.est,function(v){return eur.format(v)},900);else $("#m2-bal").textContent="";
+  $("#m2-lab").textContent=!R?"Commence par ton solde":neg?"Il te manque d'ici le "+parseYmd(R.until).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"Aujourd'hui, tu peux dépenser";
+  big.hidden=!R;if(R){big.classList.toggle("bad",neg);big.classList.toggle("l",n>99&&n<1000);big.classList.toggle("xl",n>999);m2Roll($("#m2-n"),n,m2Int,1200)}
+  var h=$("#m2-hint");h.hidden=!!(R&&R.known&&R.bank);h.textContent=!B?"Saisir le solde de mon compte":"Indiquer ma prochaine rentrée d'argent";
 }
 function prelFind(m,id){return prelItems(m).filter(function(x){return x.id===id})[0]}
 function prelAct(m,id,a){
@@ -2704,31 +2803,42 @@ function prelAct(m,id,a){
   else if(a==="undo"){state.fin[m]=(state.fin[m]||[]).filter(function(o){return o.id!==x.id});if(state.finSkip[m])state.finSkip[m]=state.finSkip[m].filter(function(i){return i!==x.id});persist("fin-"+m);renderFin()}
   else if(a==="adj")paOpen(m,x);
 }
-$("#pc-wrap").addEventListener("click",function(e){var b=e.target.closest("[data-pc]");if(b)prelAct(b.dataset.m,b.dataset.id,b.dataset.pc)});
+$("#fp-month").addEventListener("click",function(e){
+  var b=e.target.closest("[data-pc]");if(!b)return;var c=b.closest(".pc"),go=function(){prelAct(b.dataset.m,b.dataset.id,b.dataset.pc)};
+  if(b.dataset.pc!=="ok"||!c||RM){go();return}
+  if(c.classList.contains("go"))return;c.classList.add("go");setTimeout(go,620);
+});
+$("#pc-prev").addEventListener("click",function(){ui.pcOld=!ui.pcOld;renderPc()});
 // icône absente ou minuscule : on garde les initiales
-$("#pc-prev").addEventListener("click",function(){$("#m-prev").click()});
-$("#pc-wrap").addEventListener("error",function(e){if(e.target.tagName==="IMG")e.target.remove()},true);
-$("#pc-wrap").addEventListener("load",function(e){if(e.target.tagName!=="IMG")return;if(e.target.naturalWidth<24)e.target.remove();else e.target.classList.add("on")},true);
+$("#fp-month").addEventListener("error",function(e){if(e.target.tagName==="IMG")e.target.remove()},true);
+$("#fp-month").addEventListener("load",function(e){if(e.target.tagName!=="IMG")return;if(e.target.naturalWidth<24)e.target.remove();else e.target.classList.add("on")},true);
 $("#pc-wrap").addEventListener("click",function(e){var b=e.target.closest("[data-pcn]");if(!b)return;var R=$("#pc-rail"),w=R.firstElementChild?R.firstElementChild.offsetWidth+12:250;R.scrollBy({left:+b.dataset.pcn*w*Math.max(1,Math.round(R.clientWidth/w)),behavior:RM?"auto":"smooth"})});
 /* courbe du solde jusqu'à la prochaine rentrée d'argent */
-var cvDay=0,cvPts=[];
+var cvDay=0,cvPts=[],cvLast=null,cvF=0;
+function cvPath(y){ // courbe lisse qui ne dépasse jamais ses points
+  var N=y.length-1,w=1000/N,s=[],g=[],i;for(i=0;i<N;i++)s.push(y[i+1]-y[i]);
+  for(i=0;i<=N;i++)g.push(i===0?s[0]:i===N?s[N-1]:s[i-1]*s[i]<=0?0:2*s[i-1]*s[i]/(s[i-1]+s[i]));
+  var d="M0,"+y[0].toFixed(1);for(i=0;i<N;i++)d+=" C"+(i*w+w/3).toFixed(1)+","+(y[i]+g[i]/3).toFixed(1)+" "+((i+1)*w-w/3).toFixed(1)+","+(y[i+1]-g[i+1]/3).toFixed(1)+" "+((i+1)*w).toFixed(1)+","+y[i+1].toFixed(1);
+  return d;
+}
 function cvTip(){
-  var p=cvPts[cvDay];if(!p)return;
-  $("#cv-tip").innerHTML='<b class="'+(p.v<0?"bad":"")+'">'+esc(dShort(p.d))+' : '+eur.format(Math.round(p.v)).replace(/,00/,"")+'</b><span class="note">'+(cvDay===cvPts.length-1?"Fin de la période":p.ev.length?p.ev.map(function(x){return esc(x.l)+" "+(x.a<0?"− ":"+ ")+eur.format(Math.abs(x.a))}).join(" · "):"Aucun prélèvement ce jour-là")+'</span>';
-  $("#cv-line").style.left=(cvDay/(cvPts.length-1)*100)+"%";
-  $("#cv-r").setAttribute("aria-valuetext",$("#cv-tip").textContent);
+  var p=cvPts[cvDay],m=$("#cv-m");if(!p||!m)return;var N=cvPts.length-1;
+  m.style.left=(cvDay/N*100)+"%";m.style.top=(p.y/2)+"%";m.classList.toggle("r",cvDay>N/2);m.classList.toggle("b",p.y<52);
+  m.firstChild.innerHTML='<b>'+eur.format(Math.round(p.v)).replace(/,00/,"")+'</b>'+(cvDay===0?"aujourd'hui":"le "+esc(dShort(p.d)))+(p.ev.length?", "+p.ev.slice(0,2).map(function(x){return esc(x.l.replace(/^Échéance\s+/,""))+" "+(x.a<0?"−":"+")+eur.format(Math.abs(x.a))}).join(", ")+(p.ev.length>2?" et "+(p.ev.length-2)+" autre"+(p.ev.length>3?"s":""):""):"");
+  $("#cv-r").setAttribute("aria-valuetext",m.textContent);
 }
 function renderCurve(){
-  var el=$("#fz-curve"),R=ui.month===today().slice(0,7)?rav():null;el.hidden=!R||!R.bank;if(el.hidden)return;
+  var el=$("#fz-curve"),R=rav();el.hidden=!R||!R.bank;if(el.hidden){el.replaceChildren();cvLast=null;return}
   var t=today(),N=R.days,per=Math.max(0,R.perDay),v=R.start;cvPts=[];
   for(var i=0;i<=N;i++){var d=addDays(t,i),E=R.ev.filter(function(x){return x.d===d});E.forEach(function(x){v+=x.a});cvPts.push({d:d,ev:E,v:v-per*i})}
-  var vs=cvPts.map(function(p){return p.v}),mx=Math.max.apply(null,vs.concat([1])),mn=Math.min.apply(null,vs.concat([0])),y=function(q){return (6+(mx-q)/(mx-mn||1)*188).toFixed(1)};
-  var line=cvPts.map(function(p,i){return (i?"L":"M")+(i/N*1000).toFixed(1)+","+y(p.v)}).join(" ");
-  if(cvDay>N)cvDay=0;
-  el.innerHTML='<div class="phead"><h3>Solde jusqu\'au '+dShort(R.until)+'</h3></div><p class="note">'+(R.avail<0?"Sans aucune autre dépense":"Si tu dépenses "+eur.format(Math.floor(per)).replace(/,00/,"")+" par jour")+'</p><div class="cv-tip" id="cv-tip"></div>'+
-    '<div class="cv"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="'+line+' L1000,'+y(0)+' L0,'+y(0)+' Z" fill="rgba(255,255,255,.16)"/>'+(mn<0?'<path d="M0,'+y(0)+' H1000" stroke="#ffb4b4" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>':'')+'<path d="'+line+'" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'+
-    cvPts.map(function(p,i){return p.ev.length?'<i class="cv-dot" style="left:'+(i/N*100).toFixed(2)+'%"></i>':''}).join("")+'<i class="cv-line" id="cv-line"></i><input type="range" id="cv-r" min="0" max="'+N+'" step="1" value="'+cvDay+'" aria-label="Jour affiché sur la courbe"></div>'+
-    '<div class="cv-x"><span>Aujourd\'hui</span><span>'+dShort(addDays(t,Math.round(N/2)))+'</span><span>'+dShort(R.until)+'</span></div>';
+  var vs=cvPts.map(function(p){return p.v}),mx=Math.max.apply(null,vs.concat([1])),mn=Math.min.apply(null,vs.concat([0])),y=function(q){return 58+(mx-q)/(mx-mn||1)*136};
+  cvPts.forEach(function(p){p.y=y(p.v)});if(cvDay>N)cvDay=0;
+  if(!$("#cv-l"))el.innerHTML='<div class="cv"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cv-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f62a8" stop-opacity=".36"/><stop offset="1" stop-color="#2f62a8" stop-opacity="0"/></linearGradient></defs><path id="cv-a" fill="url(#cv-g)"/><path id="cv-z" stroke="#b0321d" stroke-width="1.5" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><path id="cv-l" fill="none" stroke="#1d4786" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="cv-m" id="cv-m"><div></div></div><input type="range" id="cv-r" min="0" step="1" aria-label="Jour affiché sur la courbe"></div><div class="cv-x"><span>Aujourd\'hui</span><span id="cv-e"></span></div>';
+  $("#cv-z").setAttribute("d",mn<0?"M0,"+y(0).toFixed(1)+" H1000":"");$("#cv-e").innerHTML=(R.known?"<i>Prochaine rentrée, </i>":"")+parseYmd(R.until).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  var r=$("#cv-r");r.max=N;r.value=cvDay;
+  var to=cvPts.map(function(p){return p.y}),from=cvLast&&cvLast.length===to.length&&!RM?cvLast:to,set=function(q){var l=cvPath(q);$("#cv-l").setAttribute("d",l);$("#cv-a").setAttribute("d",l+" L1000,200 L0,200 Z")};
+  cancelAnimationFrame(cvF);cvLast=to;
+  if(from===to)set(to);else{var t0=performance.now();(function st(n){var p=Math.min(1,Math.max(0,(n-t0)/800)),e=1-Math.pow(1-p,3);set(to.map(function(b,i){return from[i]+(b-from[i])*e}));if(p<1)cvF=requestAnimationFrame(st)})(t0)}
   cvTip();
 }
 $("#fz-curve").addEventListener("input",function(e){if(e.target.id==="cv-r"){cvDay=+e.target.value;cvTip()}});
@@ -2806,9 +2916,9 @@ function renderRes(){
   var el=$("#fx-res");if(!el)return;var sv=0,fx=0;state.sav.envs.forEach(function(e){sv+=envBal(e)});
   allRec().forEach(function(r){if(r.type!=="in")fx+=r.every==="year"?r.amount/12:r.amount});
   var L=state.credits.map(function(c){return {c:c,l:crLeft(c).left}}).filter(function(o){return o.l>0}).sort(function(a,b){return b.l-a.l});
-  el.innerHTML='<div class="phead"><h3>Crédits</h3><button class="link" type="button" id="fx-go-ch">Gérer les charges →</button></div>'+
-    (L.length?'<p class="note" style="margin-bottom:10px">'+eur.format(credTotal())+' restants</p>'+L.map(function(o){var c=o.c,p=crProj(c),M=crMonthly(c).amount,i0=+c.initial||0;
-      return '<div class="cz"><div class="cz-t"><span>'+esc(c.name)+'</span><span>'+eur.format(o.l)+'</span></div>'+(i0?'<div class="gauge"><i style="width:'+Math.min(100,Math.max(0,(i0-o.l)/i0*100)).toFixed(1)+'%"></i></div>':'')+'<p class="note">'+(M>0?eur.format(M)+" par mois"+(p&&p.n?", fini en "+whenTxt(crEndOff(c,p)):""):"Sans échéance fixe")+'</p></div>'}).join(""):'<p class="note" style="margin-bottom:10px">Aucun crédit en cours.</p>')+
+  el.innerHTML='<div class="phead"><h3>'+(L.length?eur.format(credTotal())+" restants":"Aucun crédit en cours")+'</h3><button class="link" type="button" id="fx-go-ch">Gérer les charges →</button></div>'+
+    (L.length?L.map(function(o){var c=o.c,p=crProj(c),M=crMonthly(c).amount,i0=+c.initial||0;
+      return '<div class="cz"><div class="cz-t"><span>'+esc(c.name)+'</span><span>'+eur.format(o.l)+'</span></div>'+(i0?'<div class="gauge"><i style="width:'+Math.min(100,Math.max(0,(i0-o.l)/i0*100)).toFixed(1)+'%"></i></div>':'')+'<p class="note">'+(M>0?eur.format(M)+" par mois"+(p&&p.n?", fini en "+whenTxt(crEndOff(c,p)):""):"Sans échéance fixe")+'</p></div>'}).join(""):"")+
     '<div class="ac-l cz" style="margin-top:0"><span>Charges fixes par mois</span><b>'+eur.format(fx)+'</b><span>Épargne</span><b>'+eur.format(sv)+'</b></div>';
 }
 $("#fx-res").addEventListener("click",function(e){if(e.target.id==="fx-go-ch")setFinPane("charges")});
