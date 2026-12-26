@@ -1138,10 +1138,10 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
 #fp-sav > .panel:first-child,#fp-cred > .panel:first-child,#fp-subs > .panel:first-child{margin-top:4px}
 /* ===== finances v2 ===== */
 @media (min-width:761px){#fp-month{display:block!important}}
-.fz{display:grid; gap:14px; grid-template-columns:362px 362px minmax(0,1fr); grid-template-areas:"pc pc c" "a b c"; grid-template-rows:auto 1fr; align-items:start} #pc-wrap{grid-area:pc} .fz-a{grid-area:a} .fz-b{grid-area:b; min-width:0} .fz-c{grid-area:c} .fz-a,.fz-c{display:flex; flex-direction:column; gap:14px; min-width:0}
-@media (max-width:1199px){#fp-month:not([hidden]){display:flex; flex-direction:column; gap:14px} .fz,.fz-a,.fz-c{display:contents} #fin-hero{order:1} #pc-wrap{order:2} #fz-curve{order:3} #fin-ops{order:4} #fx-res{order:5} #bud-p{order:6}}
-@media (min-width:1200px){#fin-fab{display:none}}
-.pc-wrap{min-width:0; width:100%; max-width:738px}
+.fz{display:grid; gap:14px; grid-template-columns:381px 381px minmax(0,1fr); grid-template-areas:"pc pc c" "a b c"; grid-template-rows:auto 1fr; align-items:start} #pc-wrap{grid-area:pc} .fz-a{grid-area:a} .fz-b{grid-area:b; min-width:0} .fz-c{grid-area:c} .fz-a,.fz-c{display:flex; flex-direction:column; gap:14px; min-width:0}
+@media (max-width:1279px){#fp-month:not([hidden]){display:flex; flex-direction:column; gap:14px} .fz,.fz-a,.fz-c{display:contents} #fin-hero{order:1} #pc-wrap{order:2} #fz-curve{order:3} #fin-ops{order:4} #fx-res{order:5} #bud-p{order:6}}
+@media (min-width:1280px){#fin-fab{display:none}}
+.pc-wrap{min-width:0; width:100%; max-width:776px; padding:18px 18px 12px}
 .pc-head{display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; margin-bottom:10px} .pc-head h3{margin:0} .pc-nav{margin-left:auto; display:flex; gap:8px}
 .pc-ar{all:unset; box-sizing:border-box; cursor:pointer; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); font-weight:700} .pc-ar:hover{background:rgba(255,255,255,.28)}
 .pc-rail{display:flex; gap:12px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x proximity; scrollbar-width:thin; overscroll-behavior-x:contain}
@@ -1282,7 +1282,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       <button class="primary fx-add" type="button" id="fx-add">+ Ajouter</button>
     </div>
     <div class="fz">
-    <section class="pc-wrap" id="pc-wrap" aria-label="Prélèvements">
+    <section class="panel pc-wrap" id="pc-wrap" aria-label="Prélèvements">
       <div class="pc-head"><h3>Prélèvements</h3><span class="note" id="pc-sum"></span><span class="pc-nav"><button type="button" class="pc-ar" data-pcn="-1" aria-label="Prélèvements précédents">←</button><button type="button" class="pc-ar" data-pcn="1" aria-label="Prélèvements suivants">→</button></span></div>
       <div class="pc-rail" id="pc-rail"></div>
     </section>
