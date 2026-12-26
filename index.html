@@ -1142,14 +1142,17 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
 @media (max-width:1279px){#fp-month:not([hidden]){display:flex; flex-direction:column; gap:14px} .fz,.fz-a,.fz-c{display:contents} #fin-hero{order:1} #pc-wrap{order:2} #fz-curve{order:3} #fin-ops{order:4} #fx-res{order:5} #bud-p{order:6}}
 @media (min-width:1280px){#fin-fab{display:none}}
 .pc-wrap{min-width:0; width:100%; max-width:776px; padding:18px 18px 12px}
-.pc-head{display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; margin-bottom:10px} .pc-head h3{margin:0} .pc-nav{margin-left:auto; display:flex; gap:8px}
+.pc-head{display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; margin-bottom:10px} .pc-head h3{margin:0} .pc-nav{margin-left:auto; display:flex; gap:8px} @media (min-width:900px){.pc-nav.few{visibility:hidden}}
 .pc-ar{all:unset; box-sizing:border-box; cursor:pointer; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); font-weight:700} .pc-ar:hover{background:rgba(255,255,255,.28)}
 .pc-rail{display:flex; gap:12px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x proximity; scrollbar-width:thin; overscroll-behavior-x:contain}
 .pc{flex:0 0 238px; box-sizing:border-box; min-height:238px; scroll-snap-align:start; display:flex; flex-direction:column; padding:15px; border-radius:20px; background:linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06)), var(--glass); border:1px solid var(--glass-b)}
 .pc-rail{padding-inline:0; scroll-snap-type:x mandatory}
-.pc.late{border-color:#ffc18f; box-shadow:0 0 0 1px #ffc18f inset} .pc.done{opacity:.66}
+.pc.late{border-color:#ffc18f; box-shadow:0 0 0 1px #ffc18f inset} 
+.pc-empty{margin:4px 0 10px}
+.pc-arch{margin:2px 0 6px} .pc-arch summary{cursor:pointer; min-height:36px; display:flex; align-items:center; gap:8px; font-weight:600; font-size:.88rem; list-style:none} .pc-arch summary::-webkit-details-marker{display:none} .pc-arch summary::before{content:"›"; font-size:1.1rem; transition:transform .15s} .pc-arch[open] summary::before{transform:rotate(90deg)}
+.pa-r{display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:10px; padding:7px 0; border-top:1px solid rgba(255,255,255,.18)} .pa-r .pc-lg{width:34px; height:34px; border-radius:10px; font-size:.72rem} .pa-r b{display:block; font-weight:700} .pa-r small{font-size:.76rem} .pa-r .num{font-weight:700; white-space:nowrap} .pa-r .link{min-height:44px}
 .pc-t{display:flex; align-items:center; gap:11px; min-width:0} .pc-t > div{min-width:0} .pc-t b{display:block; font-weight:700; line-height:1.25; overflow-wrap:anywhere} .pc-t small{font-size:.78rem}
-.pc-lg{position:relative; flex:none; width:44px; height:44px; border-radius:13px; overflow:hidden; display:grid; place-items:center; background:color-mix(in srgb, var(--cc) 38%, rgba(255,255,255,.12)); font-weight:800; font-size:.86rem} .pc-lg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff}
+.pc-lg{position:relative; flex:none; width:44px; height:44px; border-radius:13px; overflow:hidden; display:grid; place-items:center; background:color-mix(in srgb, var(--cc) 38%, rgba(255,255,255,.12)); font-weight:800; font-size:.86rem} .pc-lg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff; opacity:0} .pc-lg img.on{opacity:1}
 .pc-m{margin-top:auto; padding-top:12px; display:flex; flex-direction:column; gap:2px} .pc-m b{font-size:1.6rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap} .pc-m small{font-size:.8rem; order:-1}
 .pc.late .pc-m small{color:#ffd9ba; font-weight:700}
 .pc-a{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:11px} .pc-a button{all:unset; box-sizing:border-box; cursor:pointer; height:44px; display:grid; place-items:center; text-align:center; border-radius:12px; font:700 .82rem var(--body); background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26)} .pc-a button:hover{background:rgba(255,255,255,.26)}
@@ -1285,6 +1288,9 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
     <section class="panel pc-wrap" id="pc-wrap" aria-label="Prélèvements">
       <div class="pc-head"><h3>Prélèvements</h3><span class="note" id="pc-sum"></span><span class="pc-nav"><button type="button" class="pc-ar" data-pcn="-1" aria-label="Prélèvements précédents">←</button><button type="button" class="pc-ar" data-pcn="1" aria-label="Prélèvements suivants">→</button></span></div>
       <div class="pc-rail" id="pc-rail"></div>
+      <button class="link" type="button" id="pc-prev" hidden style="min-height:44px"></button>
+      <p class="note pc-empty" id="pc-empty" hidden>Tout est passé pour ce mois ✓</p>
+      <details class="pc-arch" id="pc-arch" hidden><summary id="pc-arch-t">Archivés</summary><div id="pc-arch-l"></div></details>
     </section>
       <div class="fz-a">
         <div class="panel" id="fz-curve" hidden></div>
@@ -2671,24 +2677,23 @@ function logoHTML(r){
   var d=logoSite(r);
   return '<span class="pc-lg" style="--cc:'+catCol(r.cat)+'" aria-hidden="true">'+esc(logoIni(r.label))+(d?'<img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</span>';
 }
-/* prélèvements du mois affiché ; pour le mois en cours, aussi ceux du mois suivant qui tombent dans les 31 jours */
-function pcList(){
-  var m=ui.month,t=today(),cur=m===t.slice(0,7),L=prelItems(m).map(function(x){x.m=m;return x});
-  if(cur){var n=addMonths(m,1),lim=addDays(t,31);prelItems(n).forEach(function(x){if(x.date<=lim){x.m=n;x.next=true;L.push(x)}})}
-  var rk=function(x){return x.op||x.skip?1:0};
-  return L.sort(function(a,b){return rk(a)-rk(b)||(a.date<b.date?-1:a.date>b.date?1:0)*(rk(a)?-1:1)});
-}
+/* cartes : mois en cours seulement. Ce qui est passé ou sauté va dans « Archivés ». Un mois terminé ne réapparaît que s'il y reste un prélèvement à vérifier. */
 function renderPc(){
-  var L=pcList(),t=today(),todo=L.filter(function(x){return !x.op&&!x.skip}),late=todo.filter(function(x){return x.date<=t}).length,tot=0;
-  todo.forEach(function(x){if(x.r.type!=="in")tot+=x.amount});
-  $("#pc-wrap").hidden=!L.length;
-  $("#pc-sum").textContent=todo.length?todo.length+" à venir · "+eur.format(tot)+(late?" · "+late+" à vérifier":""):"Tout est passé ✓";
-  $("#pc-rail").innerHTML=L.map(function(x){
-    var dn=x.op||x.skip,lt=!dn&&x.date<=t,when=x.op?"Passé le "+dShort(x.date):x.skip?"Pas ce mois":lt?dShort(x.date)+" · passé ?":fxWhen(x.date)+(/^dans/.test(fxWhen(x.date))?" · "+dShort(x.date):""),k=' data-m="'+x.m+'" data-id="'+esc(x.id)+'"';
-    return '<article class="pc'+(dn?" done":lt?" late":"")+'"><div class="pc-t">'+logoHTML(x.r)+'<div><b>'+esc(x.r.label)+'</b><small>'+prelKind(x.r)+'</small></div></div>'+
-      '<div class="pc-m"><b class="'+(x.r.type==="in"?"good":"")+'">'+(x.r.type==="in"?"+ ":"")+eur.format(x.amount)+'</b><small>'+esc(when)+'</small></div><div class="pc-a">'+
-      (dn?'<button type="button" class="w" data-pc="undo"'+k+'>Annuler</button>':(x.next?'<button type="button" class="w" data-pc="adj"'+k+'>Ajuster</button>':'<button type="button" class="ok" data-pc="ok"'+k+'>✓ Passé</button><button type="button" data-pc="adj"'+k+'>Ajuster</button>'))+'</div></article>';
+  var m=ui.month,t=today(),cur=t.slice(0,7),L=prelItems(m),todo=L.filter(function(x){return !x.op&&!x.skip}),arch=L.filter(function(x){return x.op||x.skip}).reverse();
+  var late=todo.filter(function(x){return x.date<=t}).length,tot=0;todo.forEach(function(x){if(x.r.type!=="in")tot+=x.amount});
+  $("#pc-wrap").hidden=(!L.length&&m===cur)||m>cur||(m<cur&&!todo.length);
+  $("#pc-sum").textContent=todo.length?todo.length+(m<cur?" à vérifier":" à venir")+" · "+eur.format(tot)+(late&&m===cur?" · "+late+" à vérifier":""):"";
+  $("#pc-rail").hidden=!todo.length;$("#pc-empty").hidden=!!todo.length;$("#pc-wrap .pc-nav").hidden=todo.length<2;$("#pc-wrap .pc-nav").classList.toggle("few",todo.length<4);
+  var k=function(x){return ' data-m="'+m+'" data-id="'+esc(x.id)+'"'};
+  $("#pc-rail").innerHTML=todo.map(function(x){
+    var lt=x.date<=t,w=fxWhen(x.date),when=lt?dShort(x.date)+" · passé ?":w+(/^dans/.test(w)?" · "+dShort(x.date):"");
+    return '<article class="pc'+(lt?" late":"")+'"><div class="pc-t">'+logoHTML(x.r)+'<div><b>'+esc(x.r.label)+'</b><small>'+prelKind(x.r)+'</small></div></div>'+
+      '<div class="pc-m"><b class="'+(x.r.type==="in"?"good":"")+'">'+(x.r.type==="in"?"+ ":"")+eur.format(x.amount)+'</b><small>'+esc(when)+'</small></div><div class="pc-a"><button type="button" class="ok" data-pc="ok"'+k(x)+'>✓ Passé</button><button type="button" data-pc="adj"'+k(x)+'>Ajuster</button></div></article>';
   }).join("");
+  var pm=addMonths(m,-1),old=m===cur?prelItems(pm).filter(function(x){return !x.op&&!x.skip}).length:0;
+  $("#pc-prev").hidden=!old;$("#pc-prev").textContent=old+" prélèvement"+(old>1?"s":"")+" de "+monthLabel(pm).split(" ")[0].toLowerCase()+" à vérifier →";
+  $("#pc-arch").hidden=!arch.length;$("#pc-arch-t").textContent="Archivés · "+arch.length;
+  $("#pc-arch-l").innerHTML=arch.map(function(x){return '<div class="pa-r">'+logoHTML(x.r)+'<div><b>'+esc(x.r.label)+'</b><small>'+(x.op?"Passé le "+dShort(x.date):"Pas ce mois")+'</small></div><span class="num">'+(x.r.type==="in"?"+ ":"")+eur.format(x.amount)+'</span><button type="button" class="link" data-pc="undo"'+k(x)+' aria-label="Annuler : '+esc(x.r.label)+'">Annuler</button></div>'}).join("");
 }
 function prelFind(m,id){return prelItems(m).filter(function(x){return x.id===id})[0]}
 function prelAct(m,id,a){
@@ -2699,10 +2704,11 @@ function prelAct(m,id,a){
   else if(a==="undo"){state.fin[m]=(state.fin[m]||[]).filter(function(o){return o.id!==x.id});if(state.finSkip[m])state.finSkip[m]=state.finSkip[m].filter(function(i){return i!==x.id});persist("fin-"+m);renderFin()}
   else if(a==="adj")paOpen(m,x);
 }
-$("#pc-rail").addEventListener("click",function(e){var b=e.target.closest("[data-pc]");if(b)prelAct(b.dataset.m,b.dataset.id,b.dataset.pc)});
+$("#pc-wrap").addEventListener("click",function(e){var b=e.target.closest("[data-pc]");if(b)prelAct(b.dataset.m,b.dataset.id,b.dataset.pc)});
 // icône absente ou minuscule : on garde les initiales
-$("#pc-rail").addEventListener("error",function(e){if(e.target.tagName==="IMG")e.target.remove()},true);
-$("#pc-rail").addEventListener("load",function(e){if(e.target.tagName==="IMG"&&e.target.naturalWidth<24)e.target.remove()},true);
+$("#pc-prev").addEventListener("click",function(){$("#m-prev").click()});
+$("#pc-wrap").addEventListener("error",function(e){if(e.target.tagName==="IMG")e.target.remove()},true);
+$("#pc-wrap").addEventListener("load",function(e){if(e.target.tagName!=="IMG")return;if(e.target.naturalWidth<24)e.target.remove();else e.target.classList.add("on")},true);
 $("#pc-wrap").addEventListener("click",function(e){var b=e.target.closest("[data-pcn]");if(!b)return;var R=$("#pc-rail"),w=R.firstElementChild?R.firstElementChild.offsetWidth+12:250;R.scrollBy({left:+b.dataset.pcn*w*Math.max(1,Math.round(R.clientWidth/w)),behavior:RM?"auto":"smooth"})});
 /* courbe du solde jusqu'à la prochaine rentrée d'argent */
 var cvDay=0,cvPts=[];
