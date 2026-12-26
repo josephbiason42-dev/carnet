@@ -1146,6 +1146,7 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
 .pc-ar{all:unset; box-sizing:border-box; cursor:pointer; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); font-weight:700} .pc-ar:hover{background:rgba(255,255,255,.28)}
 .pc-rail{display:flex; gap:12px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x proximity; scrollbar-width:thin; overscroll-behavior-x:contain}
 .pc{flex:0 0 238px; box-sizing:border-box; min-height:186px; scroll-snap-align:start; display:flex; flex-direction:column; padding:15px; border-radius:20px; background:linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06)), var(--glass); border:1px solid var(--glass-b)}
+@media (min-width:760px){.pc{flex-basis:calc((100% - 24px) / 3)} .pc-rail{padding-inline:0; scroll-snap-type:x mandatory}}
 .pc.late{border-color:#ffc18f; box-shadow:0 0 0 1px #ffc18f inset} .pc.done{opacity:.66}
 .pc-t{display:flex; align-items:center; gap:11px; min-width:0} .pc-t > div{min-width:0} .pc-t b{display:block; font-weight:700; line-height:1.25; overflow-wrap:anywhere} .pc-t small{font-size:.78rem}
 .pc-lg{position:relative; flex:none; width:44px; height:44px; border-radius:13px; overflow:hidden; display:grid; place-items:center; background:color-mix(in srgb, var(--cc) 38%, rgba(255,255,255,.12)); font-weight:800; font-size:.86rem} .pc-lg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff}
@@ -2702,7 +2703,7 @@ $("#pc-rail").addEventListener("click",function(e){var b=e.target.closest("[data
 // icône absente ou minuscule : on garde les initiales
 $("#pc-rail").addEventListener("error",function(e){if(e.target.tagName==="IMG")e.target.remove()},true);
 $("#pc-rail").addEventListener("load",function(e){if(e.target.tagName==="IMG"&&e.target.naturalWidth<24)e.target.remove()},true);
-$("#pc-wrap").addEventListener("click",function(e){var b=e.target.closest("[data-pcn]");if(b)$("#pc-rail").scrollBy({left:+b.dataset.pcn*500,behavior:RM?"auto":"smooth"})});
+$("#pc-wrap").addEventListener("click",function(e){var b=e.target.closest("[data-pcn]");if(b)var R=$("#pc-rail"),w=R.firstElementChild?R.firstElementChild.offsetWidth+12:250;R.scrollBy({left:+b.dataset.pcn*w*Math.max(1,Math.round(R.clientWidth/w)),behavior:RM?"auto":"smooth"})});
 /* courbe du solde jusqu'à la prochaine rentrée d'argent */
 var cvDay=0,cvPts=[];
 function cvTip(){
