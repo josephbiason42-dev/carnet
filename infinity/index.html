@@ -197,7 +197,7 @@ var $=function(s){return document.querySelector(s)};
 var S=[].slice.call(document.querySelectorAll(".slide")),cur=0;
 var PR={1:11.99,2:16.99,3:21.99};
 /* offre nouveaux adhérents : € cagnottés selon le nombre d'univers, du début à la fin incluses */
-var WEL={1:35,2:50,3:65},WEL_DEB="2026-12-14",WEL_FIN="2026-12-25";
+var WEL={1:50,2:70,3:90},WEL_DEB="2026-12-26",WEL_FIN="2026-12-30";
 var fmtEur=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}),fmtEur0=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0});
 var eur=function(v){return fmtEur.format(v)},eur0=function(v){return fmtEur0.format(Math.round(v))};
 var fmtDay=new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"long"});
