@@ -1164,7 +1164,7 @@ body.m2 .sbtn{color:#10233f} body.m2 .sbtn:hover,body.m2 .sbtn:focus-visible{col
 .m2-panel{border-radius:40px; padding:24px 28px 18px}
 .m2-row{display:flex; align-items:center; gap:24px}
 .m2-hero{flex:1 1 200px; min-width:0} .m2-hero h2{margin:0; text-align:left; font:400 1.28rem/1.3 var(--body)}
-.m2-big{white-space:nowrap; font-size:clamp(96px,12.4vw,180px); line-height:1.02; font-weight:500; letter-spacing:-.06em} .m2-big.l{font-size:clamp(84px,9.4vw,136px)} .m2-big.xl{font-size:clamp(66px,7vw,100px)} .m2-big i{font-style:normal; font-size:.5em; font-weight:300; letter-spacing:0; margin-left:.14em} .m2-big.bad{color:#b0321d}
+.m2-big{white-space:nowrap; font-size:clamp(60px,6vw,86px); line-height:1.08; margin-top:4px; font-weight:500; letter-spacing:-.045em} .m2-big i{font-style:normal; font-size:.5em; font-weight:300; letter-spacing:0; margin-left:.14em} .m2-big.bad{color:#b0321d}
 .m2-hint{min-height:44px; display:inline-flex; align-items:center; font-size:1rem; text-decoration:underline; text-decoration-color:rgba(16,35,63,.4); text-underline-offset:4px} .m2-hint:hover{text-decoration-color:currentColor}
 .pc-wrap{box-sizing:border-box; flex:0 0 776px; min-width:0; padding:17px 18px; border-radius:34px; background:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.9)}
 .pc-head{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:46px; margin-bottom:12px} .pc-head h3{margin:0 0 0 6px; font:500 1.25rem/1.25 var(--body); text-shadow:none} .pc-nav{display:flex; gap:8px}
@@ -2682,8 +2682,8 @@ function nextIncome(){
 function rav(){
   var t=today(),m=t.slice(0,7),C=finCalc(m);
   if(!C.bank&&!C.inc&&!C.pendIn)return null;
-  // sans rentrée connue : au moins 15 jours, pour voir venir les prélèvements du début de mois
-  var known=nextIncome(),eom=m+"-"+pad(daysIn(m)),min=addDays(t,15),H=known||(addDays(eom,1)>min?addDays(eom,1):min);
+  // jamais au-delà du mois en cours ; plus court si une rentrée d'argent est prévue avant la fin du mois
+  var known=nextIncome(),eom=m+"-"+pad(daysIn(m));if(known>eom)known="";var H=known||addDays(eom,1);
   var avail=C.bank?C.bank.est:C.inc-C.out-C.futIn+C.futOut,start=avail,ev=[],put=function(d,l,a){avail+=a;ev.push({d:d<t?t:d,l:l,a:a})};
   for(var mm=m;mm<=H.slice(0,7);mm=addMonths(mm,1)){
     (state.fin[mm]||[]).forEach(function(x){if(x.date>t&&x.date<H)put(x.date,x.label||x.cat,x.type==="in"?x.amount:-x.amount)});
@@ -2691,7 +2691,7 @@ function rav(){
   }
   avail=Math.round(avail*100)/100;
   var days=Math.max(1,Math.round((parseYmd(H)-parseYmd(t))/864e5));
-  return {avail:avail,days:days,perDay:avail/days,until:H,known:!!known,bank:!!C.bank,start:start,ev:ev};
+  return {avail:avail,days:days,perDay:avail/days,until:known||eom,known:!!known,bank:!!C.bank,start:start,ev:ev};
 }
 /* ---------- onglets finances ---------- */
 ui.finPane="month";
@@ -2791,8 +2791,8 @@ function renderM2(){
   $("#m2-date").textContent=parseYmd(today()).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,function(c){return c.toUpperCase()});
   $("#m2-acc-l").textContent=B?"Sur ton compte":"Mon compte";if(B)m2Roll($("#m2-bal"),B.est,function(v){return eur.format(v)},900);else $("#m2-bal").textContent="";
   $("#m2-lab").textContent=!R?"Commence par ton solde":neg?"Il te manque d'ici le "+parseYmd(R.until).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"Aujourd'hui, tu peux dépenser";
-  big.hidden=!R;if(R){big.classList.toggle("bad",neg);big.classList.toggle("l",n>99&&n<1000);big.classList.toggle("xl",n>999);m2Roll($("#m2-n"),n,m2Int,1200)}
-  var h=$("#m2-hint");h.hidden=!!(R&&R.known&&R.bank);h.textContent=!B?"Saisir le solde de mon compte":"Indiquer ma prochaine rentrée d'argent";
+  big.hidden=!R;if(R){big.classList.toggle("bad",neg);m2Roll($("#m2-n"),n,m2Int,1200)}
+  var h=$("#m2-hint");h.hidden=!!B;h.textContent="Saisir le solde de mon compte";
 }
 function prelFind(m,id){return prelItems(m).filter(function(x){return x.id===id})[0]}
 function prelAct(m,id,a){
@@ -2828,8 +2828,8 @@ function cvTip(){
   $("#cv-r").setAttribute("aria-valuetext",m.textContent);
 }
 function renderCurve(){
-  var el=$("#fz-curve"),R=rav();el.hidden=!R||!R.bank;if(el.hidden){el.replaceChildren();cvLast=null;return}
-  var t=today(),N=R.days,per=Math.max(0,R.perDay),v=R.start;cvPts=[];
+  var el=$("#fz-curve"),R=rav();el.hidden=!R||!R.bank||(!R.known&&R.days<2);if(el.hidden){el.replaceChildren();cvLast=null;return}
+  var t=today(),N=R.known?R.days:R.days-1,per=Math.max(0,R.perDay),v=R.start;cvPts=[];
   for(var i=0;i<=N;i++){var d=addDays(t,i),E=R.ev.filter(function(x){return x.d===d});E.forEach(function(x){v+=x.a});cvPts.push({d:d,ev:E,v:v-per*i})}
   var vs=cvPts.map(function(p){return p.v}),mx=Math.max.apply(null,vs.concat([1])),mn=Math.min.apply(null,vs.concat([0])),y=function(q){return 58+(mx-q)/(mx-mn||1)*136};
   cvPts.forEach(function(p){p.y=y(p.v)});if(cvDay>N)cvDay=0;
@@ -5994,7 +5994,7 @@ function aiFin(){
   L.push("## Finances");
   if(bi)L.push("- Solde réel du compte courant : "+e2(bi.est)+" (saisi le "+fd(bi.date)+")");
   L.push("- Prévu sur le compte le "+daysIn(m)+"/"+m.slice(5)+" : "+e2(C.endBank!=null?C.endBank:C.proj));
-  if(R)L.push("- Reste à vivre : "+e2(R.perDay)+"/jour jusqu'au "+fd(R.until)+(R.known?" (prochaine rentrée d'argent)":" (prochaine rentrée d'argent inconnue)")+", prélèvements à venir déduits");
+  if(R)L.push("- Reste à vivre : "+e2(R.perDay)+"/jour jusqu'au "+fd(R.until)+(R.known?" (prochaine rentrée d'argent)":" (fin du mois)")+", prélèvements à venir déduits");
   for(var k=3;k>=0;k--){var mm=addMonths(m,-k),S=monthStats(mm).fin;if(!S.n)continue;
     var top=Object.keys(S.byCat).sort(function(a,b){return S.byCat[b]-S.byCat[a]}).slice(0,5).map(function(c){return c+" "+e2(S.byCat[c])}).join(", ");
     L.push("- "+monthLabel(mm)+(k===0?" (en cours)":"")+" : entrées "+e2(S.inc)+", dépenses "+e2(S.out)+(S.sav?", épargné "+e2(S.sav):"")+(top?" — principales catégories : "+top:""))}
@@ -6379,10 +6379,10 @@ function renderFinHero(C){
       '</div><button class="link" type="button" id="fh-edit">'+(bi?"Corriger le solde":"Saisir")+'</button></div>';
     if(fhEdit||!bi)h+='<form class="bank-form" id="fh-form" novalidate'+(!fhEdit&&!bi?' hidden':'')+'><input id="fh-amount" inputmode="decimal" placeholder="Solde affiché par ta banque" autocomplete="off" aria-label="Solde réel en euros"><button class="primary" type="submit" style="padding:9px 14px">OK</button></form>';
     if(R){var due=R.ev.reduce(function(a,x){return a-(x.a<0?x.a:0)},0);
-      h+='<div class="ac-l"><span>À prélever d\'ici là</span><b>'+eur.format(due)+'</b><label for="fh-next">Prochaine rentrée d\'argent</label><input type="date" id="fh-next" min="'+addDays(today(),1)+'" value="'+(R.known?R.until:"")+'">'+
+      h+='<div class="ac-l"><span>À prélever d\'ici le '+dShort(R.until)+'</span><b>'+eur.format(due)+'</b><label for="fh-next">Prochaine rentrée d\'argent</label><input type="date" id="fh-next" min="'+addDays(today(),1)+'" value="'+esc(state.settings.nextIn>today()?state.settings.nextIn:R.known?R.until:"")+'">'+
         '<span>'+(R.avail<0?"Il manque d'ici le "+dShort(R.until):"À dépenser par jour")+'</span><b class="'+(R.avail<0?"bad":"")+'" style="font-size:1.25rem">'+eur.format(R.avail<0?-R.avail:Math.floor(R.perDay)).replace(/,00/,"")+'</b>'+
         (hasF?'<span>Prévu le '+daysIn(m)+' '+esc(monthLabel(m).split(" ")[0].toLowerCase())+'</span><b class="'+(end<0?"bad":"")+'">'+eur.format(end)+'</b>':'')+'</div>'+
-        (R.known?'':'<p class="note" style="margin-top:8px">Indique la date de ton prochain salaire ou de ton aide pour un calcul exact.</p>')}
+        ''}
   }else if(m<cur){
     h='<div class="fh-sub">Bilan de '+esc(monthLabel(m).toLowerCase())+'</div><div class="fh-big'+(C.bal<0?" neg":"")+'">'+(C.bal>=0?"+ ":"− ")+eur.format(Math.abs(C.bal))+'</div><div class="fh-sub">Mois terminé : entrées moins dépenses</div>'+
       '<div class="fh-minis"><div class="fh-mini"><small>Entrées</small><b class="good">'+eur.format(C.inc)+'</b></div><div class="fh-mini"><small>Dépenses</small><b>'+eur.format(C.out)+'</b></div></div>';
