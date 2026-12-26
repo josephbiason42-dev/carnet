@@ -3311,7 +3311,7 @@ function renderRevCard(){
   var lbl=monthLabel(m).split(" ")[0].toLowerCase(),de=/^[aeiouyéè]/i.test(lbl)?"d'":"de ";
   var pts=revPoints(S,monthStats(addMonths(m,-1)));
   el.innerHTML='<div class="k-title">Bilan '+de+esc(lbl)+'<span class="k-chip">'+(m===t.slice(0,7)?"En cours":"Prêt")+'</span></div>'+
-    '<div class="rv-mini"><div><b class="'+(F.inc-F.out<0?"neg":"")+'">'+(F.rate==null?"—":Math.round(F.rate*100)+" %")+'</b><span>gardé</span></div><div><b>'+(S.body.w?(S.body.w.d<=0?"−":"+")+nf1.format(Math.abs(S.body.w.d)):"—")+'</b><span>kg</span></div><div><b>'+S.job.sent+'</b><span>candid.</span></div></div>'+
+    '<div class="rv-mini"><div><b class="'+(F.inc-F.out<0?"neg":"")+'">'+(F.rate==null||(!F.full&&F.rate>=0)?"—":Math.round(F.rate*100)+" %")+'</b><span>gardé</span></div><div><b>'+(S.body.w?(S.body.w.d<=0?"−":"+")+nf1.format(Math.abs(S.body.w.d)):"—")+'</b><span>kg</span></div><div><b>'+S.job.sent+'</b><span>candid.</span></div></div>'+
     (pts[0]?'<div class="k-lbl" style="margin-top:auto">'+esc(pts[0].t)+'</div>':'')+'<span class="k-open">Voir le bilan →</span>';
 }
 /* ---------- calories ---------- */
