@@ -1138,19 +1138,19 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
 #fp-sav > .panel:first-child,#fp-cred > .panel:first-child,#fp-subs > .panel:first-child{margin-top:4px}
 /* ===== finances v2 ===== */
 @media (min-width:761px){#fp-month{display:block!important}}
-.fz{display:grid; gap:14px; grid-template-columns:minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,.95fr); align-items:start} .fz-a,.fz-c{display:flex; flex-direction:column; gap:14px; min-width:0}
-@media (max-width:1099px){#fp-month:not([hidden]){display:flex; flex-direction:column; gap:14px} .fz,.fz-a,.fz-c{display:contents} #fin-hero{order:1} #pc-wrap{order:2} #fz-curve{order:3} #fin-ops{order:4} #fx-res{order:5} #bud-p{order:6}}
-@media (min-width:1100px){#fin-fab{display:none}}
-.pc-wrap{margin-bottom:16px; min-width:0} @media (max-width:1099px){.pc-wrap{margin-bottom:0}}
+.fz{display:grid; gap:14px; grid-template-columns:362px 362px minmax(0,1fr); grid-template-areas:"pc pc c" "a b c"; grid-template-rows:auto 1fr; align-items:start} #pc-wrap{grid-area:pc} .fz-a{grid-area:a} .fz-b{grid-area:b; min-width:0} .fz-c{grid-area:c} .fz-a,.fz-c{display:flex; flex-direction:column; gap:14px; min-width:0}
+@media (max-width:1199px){#fp-month:not([hidden]){display:flex; flex-direction:column; gap:14px} .fz,.fz-a,.fz-c{display:contents} #fin-hero{order:1} #pc-wrap{order:2} #fz-curve{order:3} #fin-ops{order:4} #fx-res{order:5} #bud-p{order:6}}
+@media (min-width:1200px){#fin-fab{display:none}}
+.pc-wrap{min-width:0; width:100%; max-width:738px}
 .pc-head{display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; margin-bottom:10px} .pc-head h3{margin:0} .pc-nav{margin-left:auto; display:flex; gap:8px}
 .pc-ar{all:unset; box-sizing:border-box; cursor:pointer; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.26); font-weight:700} .pc-ar:hover{background:rgba(255,255,255,.28)}
 .pc-rail{display:flex; gap:12px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x proximity; scrollbar-width:thin; overscroll-behavior-x:contain}
-.pc{flex:0 0 238px; box-sizing:border-box; min-height:186px; scroll-snap-align:start; display:flex; flex-direction:column; padding:15px; border-radius:20px; background:linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06)), var(--glass); border:1px solid var(--glass-b)}
-@media (min-width:760px){.pc{flex-basis:calc((100% - 24px) / 3)} .pc-rail{padding-inline:0; scroll-snap-type:x mandatory}}
+.pc{flex:0 0 238px; box-sizing:border-box; min-height:238px; scroll-snap-align:start; display:flex; flex-direction:column; padding:15px; border-radius:20px; background:linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06)), var(--glass); border:1px solid var(--glass-b)}
+.pc-rail{padding-inline:0; scroll-snap-type:x mandatory}
 .pc.late{border-color:#ffc18f; box-shadow:0 0 0 1px #ffc18f inset} .pc.done{opacity:.66}
 .pc-t{display:flex; align-items:center; gap:11px; min-width:0} .pc-t > div{min-width:0} .pc-t b{display:block; font-weight:700; line-height:1.25; overflow-wrap:anywhere} .pc-t small{font-size:.78rem}
 .pc-lg{position:relative; flex:none; width:44px; height:44px; border-radius:13px; overflow:hidden; display:grid; place-items:center; background:color-mix(in srgb, var(--cc) 38%, rgba(255,255,255,.12)); font-weight:800; font-size:.86rem} .pc-lg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff}
-.pc-m{margin-top:auto; padding-top:12px; display:flex; align-items:baseline; justify-content:space-between; gap:8px} .pc-m b{font-size:1.3rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap} .pc-m small{font-size:.78rem; text-align:right}
+.pc-m{margin-top:auto; padding-top:12px; display:flex; flex-direction:column; gap:2px} .pc-m b{font-size:1.6rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap} .pc-m small{font-size:.8rem; order:-1}
 .pc.late .pc-m small{color:#ffd9ba; font-weight:700}
 .pc-a{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:11px} .pc-a button{all:unset; box-sizing:border-box; cursor:pointer; height:44px; display:grid; place-items:center; text-align:center; border-radius:12px; font:700 .82rem var(--body); background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26)} .pc-a button:hover{background:rgba(255,255,255,.26)}
 .pc-a button.ok{background:rgba(134,239,172,.28); border-color:rgba(167,243,196,.6)} .pc-a button.w{grid-column:1/-1}
@@ -1281,11 +1281,11 @@ button.link,a.link,.link{color:#fff!important; text-decoration:underline; text-d
       </div>
       <button class="primary fx-add" type="button" id="fx-add">+ Ajouter</button>
     </div>
+    <div class="fz">
     <section class="pc-wrap" id="pc-wrap" aria-label="Prélèvements">
       <div class="pc-head"><h3>Prélèvements</h3><span class="note" id="pc-sum"></span><span class="pc-nav"><button type="button" class="pc-ar" data-pcn="-1" aria-label="Prélèvements précédents">←</button><button type="button" class="pc-ar" data-pcn="1" aria-label="Prélèvements suivants">→</button></span></div>
       <div class="pc-rail" id="pc-rail"></div>
     </section>
-    <div class="fz">
       <div class="fz-a">
         <div class="panel" id="fz-curve" hidden></div>
         <details class="panel" id="bud-p">
@@ -2703,7 +2703,7 @@ $("#pc-rail").addEventListener("click",function(e){var b=e.target.closest("[data
 // icône absente ou minuscule : on garde les initiales
 $("#pc-rail").addEventListener("error",function(e){if(e.target.tagName==="IMG")e.target.remove()},true);
 $("#pc-rail").addEventListener("load",function(e){if(e.target.tagName==="IMG"&&e.target.naturalWidth<24)e.target.remove()},true);
-$("#pc-wrap").addEventListener("click",function(e){var b=e.target.closest("[data-pcn]");if(b)var R=$("#pc-rail"),w=R.firstElementChild?R.firstElementChild.offsetWidth+12:250;R.scrollBy({left:+b.dataset.pcn*w*Math.max(1,Math.round(R.clientWidth/w)),behavior:RM?"auto":"smooth"})});
+$("#pc-wrap").addEventListener("click",function(e){var b=e.target.closest("[data-pcn]");if(!b)return;var R=$("#pc-rail"),w=R.firstElementChild?R.firstElementChild.offsetWidth+12:250;R.scrollBy({left:+b.dataset.pcn*w*Math.max(1,Math.round(R.clientWidth/w)),behavior:RM?"auto":"smooth"})});
 /* courbe du solde jusqu'à la prochaine rentrée d'argent */
 var cvDay=0,cvPts=[];
 function cvTip(){
