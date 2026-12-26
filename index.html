@@ -2759,7 +2759,8 @@ function logoHTML(r){
   return '<span class="pc-lg" aria-hidden="true">'+esc(logoIni(r.label))+(d?'<img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128" alt="" referrerpolicy="no-referrer">':'')+'</span>';
 }
 /* cartes : mois en cours seulement. Ce qui est passé ou sauté va dans « Archivés ». */
-var PCOL=[["#0b4a3a","#0d8257"],["#142f6b","#2468e0"],["#5c1538","#c92d66"],["#341c6e","#7446dd"],["#64300f","#b85a12"],["#0d4152","#0f7c99"]];
+/* teintes prises dans le fond : encre, soleil, montagne, brume, ciel du soir, lac */
+var PCOL=[["#10233f","#2f62a8"],["#74281c","#b9472f"],["#1d4786","#3f74b5"],["#33475f","#5d7590"],["#4a3450","#8a5a72"],["#173a4a","#3a7186"]];
 function pcCol(r){var i=allRec().map(function(x){return x.id}).indexOf(r.id);return PCOL[(i<0?0:i)%PCOL.length]}
 ui.pcOld=false;
 function renderPc(){
