@@ -1406,6 +1406,10 @@ body.m2{font-weight:500; letter-spacing:.012em} small,.note,.k-lbl,.sub,.m2-afte
 @media (min-width:1200px){.cv{height:clamp(130px, calc(100vh - 560px), 260px)}}
 @media (prefers-reduced-motion:reduce){.cv-in,.cv-lg,#cv-c{animation:none!important; transition:none!important}}
 .cv-h .in i{width:9px; height:9px; border-radius:50%; background:#3ecf8e} @media (max-width:760px){.cv-h{flex-wrap:wrap; row-gap:4px} .cv-h h3{flex:0 0 100%}}
+/* archives : une simple icône en bas de « Ce mois » */
+.m2-arc{all:unset; box-sizing:border-box; position:relative; align-self:flex-end; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; cursor:pointer; color:#a3a3ae; background:#1d1d22; border:1px solid rgba(255,255,255,.09); transition:background .2s, color .2s} .m2-arc:hover,.m2-arc[aria-pressed="true"]{color:#fff; background:#34343c} .m2-arc:focus-visible{outline:2px solid #a78bff; outline-offset:2px} .m2-arc svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.m2-arc span{position:absolute; right:58px; top:50%; padding:9px 15px; border-radius:14px 14px 3px 14px; background:#fff; color:#17171b; font:500 .92rem var(--body); white-space:nowrap; opacity:0; transform:translate(8px,-50%); transition:opacity .15s, transform .2s; pointer-events:none} @media (hover:hover){.m2-arc:hover span{opacity:1; transform:translate(0,-50%)}} .m2-arc:focus-visible span{opacity:1; transform:translate(0,-50%)}
+.m2-in .m2-arc{animation:m2o .5s .6s backwards} @media (prefers-reduced-motion:reduce){.m2-arc,.m2-arc span{animation:none!important; transition:none!important}}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -1539,7 +1543,8 @@ body.m2{font-weight:500; letter-spacing:.012em} small,.note,.k-lbl,.sub,.m2-afte
           <div data-d="arch"><p class="note" id="pc-arch-t"></p><div id="pc-arch-l"></div><section id="pc-old" hidden><h3 id="pc-old-t"></h3><div id="pc-old-l"></div></section></div>
         </aside></div>
     </div>
-    <div class="m2-tabs m2-glass" role="group" aria-label="Rubriques des finances"><button type="button" data-dr="" aria-pressed="true">Ce mois</button><button type="button" data-dr="ops">Opérations</button><button type="button" data-dr="cred">Crédits</button><button type="button" data-dr="arch">Archivés</button><button type="button" data-m2go="charges">Charges</button><button type="button" data-m2go="shop">Courses</button><button type="button" class="m2-plus" id="fx-add" aria-label="Ajouter une opération">+</button></div>
+    <button type="button" class="m2-arc" data-dr="arch" aria-label="Prélèvements archivés"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="4.500" rx="1.500"/><path d="M5 9v8.500A2 2 0 0 0 7 19.500h10a2 2 0 0 0 2-2V9M10 13h4"/></svg><span aria-hidden="true">Archivés</span></button>
+    <div class="m2-tabs m2-glass" role="group" aria-label="Rubriques des finances"><button type="button" data-dr="" aria-pressed="true">Ce mois</button><button type="button" data-dr="ops">Opérations</button><button type="button" data-dr="cred">Crédits</button><button type="button" data-m2go="charges">Charges</button><button type="button" data-m2go="shop">Courses</button><button type="button" class="m2-plus" id="fx-add" aria-label="Ajouter une opération">+</button></div>
     <button type="button" class="fin-fab" id="fin-fab" aria-label="Ajouter une opération">+</button>
     </div>
     <div id="fp-sav" hidden>
@@ -2892,7 +2897,7 @@ function m2Sync(){
 (function(){var d=document.createElement("div");d.id="mont";d.setAttribute("aria-hidden","true");d.innerHTML="<i></i>";d.firstChild.style.backgroundImage='url("'+(window.innerWidth*(window.devicePixelRatio||1)>1700?"fond-montagnes.jpg":"fond-montagnes-m.jpg")+'")';document.body.insertBefore(d,document.body.firstChild)})();
 function m2Open(k){
   var D=$("#m2-dr"),was=m2D;m2D=k;D.hidden=!k;
-  document.querySelectorAll(".m2-tabs [data-dr]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.dr===(k==="acc"?"":k)))});
+  document.querySelectorAll(".m2-tabs [data-dr]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.dr===(k==="acc"||k==="arch"?"":k)))});
   if(typeof sbSync==="function")sbSync();
   if(!k){if(was){if(ui.month!==today().slice(0,7)||ui.finCat){ui.month=today().slice(0,7);ui.finCat=null;syncFinDate();renderFin()}if(m2Back&&m2Back.isConnected)m2Back.focus({preventScroll:true})}m2Back=null;return}
   if(!was)m2Back=document.activeElement;
@@ -3026,7 +3031,7 @@ function cvTip(){
 /* dates sous la courbe : quelques repères, sans jamais toucher « Aujourd'hui » */
 function cvAxis(){
   var el=$("#cv-x");if(!el)return;var N=cvPts.length-1,W=el.clientWidth||600,mo=parseYmd(cvPts[0].d).toLocaleDateString("fr-FR",{month:"short"}),X=function(i){return i/N*W};
-  el.innerHTML=[0,7,14,21,N].filter(function(i){return Math.abs(X(i)-X(cvT))>(i===N||i===0?84:62)}).map(function(i){return '<span class="'+(i===0?"a":i===N?"e":"")+'" style="left:'+(i/N*100).toFixed(2)+'%">'+(i===0?"1er":i+1)+" "+mo+'</span>'}).join("")+'<b class="'+(X(cvT)<42?"a":W-X(cvT)<42?"e":"")+'" style="left:'+(cvT/N*100).toFixed(2)+'%">Aujourd\'hui</b>';
+  el.innerHTML=(W<330?[0,14,N]:[0,7,14,21,N]).filter(function(i){return Math.abs(X(i)-X(cvT))>(i===N||i===0?84:62)}).map(function(i){return '<span class="'+(i===0?"a":i===N?"e":"")+'" style="left:'+(i/N*100).toFixed(2)+'%">'+(i===0?"1er":i+1)+" "+mo+'</span>'}).join("")+'<b class="'+(X(cvT)<42?"a":W-X(cvT)<42?"e":"")+'" style="left:'+(cvT/N*100).toFixed(2)+'%">Aujourd\'hui</b>';
 }
 function renderCurve(){
   var el=$("#fz-curve"),B=bankInfo();el.hidden=!B;if(!B){el.replaceChildren();cvLast=null;return}
@@ -6649,7 +6654,7 @@ Object.keys(GRP).forEach(function(g){
 var SBC=["#7c5cff","#ff7ab8","#2cc4e0","#ffc65c","#3ecf8e","#5fa8ff"];
 var SBT=[
   {g:"home",l:"Accueil",go:"home"},
-  {g:"money",l:"Argent",s:[["fin","Ce mois",""],["fin","Opérations","ops"],["fin","Crédits","cred"],["fin","Archivés","arch"],["fin","Charges","charges"],["shop","Courses"]]},
+  {g:"money",l:"Argent",s:[["fin","Ce mois",""],["fin","Opérations","ops"],["fin","Crédits","cred"],["fin","Charges","charges"],["shop","Courses"]]},
   {g:"body",l:"Corps",s:[["cal","Calories"],["body","Pesée"],["meds","Médicaments"]]},
   {g:"work",l:"Travail",s:[["plan","Planning"],["job","Candidatures"]]},
   {g:"know",l:"Savoir",s:[["lib","Bibliothèque"],["p30","Projet 30"]]}];
@@ -6697,7 +6702,7 @@ function sbTip(b){
 function sbSync(nav){
   var B=$("#sb");if(!B||!B.firstChild)return;var g=grpOf(ui.tab);if(ui.tab==="rev")g=null;
   if(nav===true||sbCat==null)sbCat=g&&g!=="home"?g:"";
-  var N={fin:document.querySelectorAll("#pc-rail .pc.late").length,meds:mdSlots(today()).filter(function(s){return /late|now/.test(mdState(today(),s).k)}).length,job:state.jobs.filter(jDue).length},P=ui.tab==="fin"?(ui.finPane==="charges"?"charges":m2D==="acc"?"":m2D):null;
+  var N={fin:document.querySelectorAll("#pc-rail .pc.late").length,meds:mdSlots(today()).filter(function(s){return /late|now/.test(mdState(today(),s).k)}).length,job:state.jobs.filter(jDue).length},P=ui.tab==="fin"?(ui.finPane==="charges"?"charges":m2D==="acc"||m2D==="arch"?"":m2D):null;
   B.querySelectorAll("[data-sgo]").forEach(function(b){var on=b.dataset.sgo===ui.tab;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");b.hidden=b.dataset.sgo==="rev"&&!modOn("rev")});
   B.querySelectorAll(".sbg").forEach(function(G){
     var k=G.dataset.g,op=sbCat===k,tot=0,vis=0;G.classList.toggle("sbo",op);G.classList.toggle("sbk",g===k);G.firstChild.setAttribute("aria-expanded",String(op));
