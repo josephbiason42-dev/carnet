@@ -1470,6 +1470,12 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
 @media (max-width:1100px){.cs-top{grid-template-columns:1fr} .cs-big{min-height:190px} .cs-m .cs-c{aspect-ratio:auto; min-height:150px}}
 @media (max-width:760px){.cs-d{grid-template-columns:1fr; gap:14px; padding:18px} .cs-m{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding:12px; scrollbar-width:none} .cs-m .cs-c{flex:0 0 158px; min-height:158px; scroll-snap-align:start} #v-cons .phead #cs-ai{display:none}}
 @media (prefers-reduced-motion:reduce){.cs-in *,.cs-d.pop{animation:none!important} .cs-c{transition:none}}
+/* salaire prévu */
+.m2-pw{flex:0 0 100%; width:100%} .m2-pw:has([hidden]){display:none}
+.m2-pay{all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; width:fit-content; margin-top:8px; padding:6px 12px; border-radius:11px; background:rgba(62,207,142,.12); font-size:.9rem} .m2-pay[hidden]{display:none} .m2-pay:hover{background:rgba(62,207,142,.2)} .m2-pay:focus-visible{outline:2px solid #3ecf8e} .m2-pay b{font-weight:600; color:var(--good)} .m2-pay em{font-style:normal; color:var(--muted)}
+.py-l{list-style:none; margin:0 0 12px; padding:0} .py-l li{display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-top:1px solid var(--line)} .py-l li:first-child{border-top:0} .py-l span{color:var(--muted)} .py-l b{font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap} .py-l .t span{color:var(--ink); font-weight:600} .py-l .t b{color:var(--good); font-size:1.3rem}
+.py-f{display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:12px 14px; border-radius:14px; background:rgba(255,255,255,.05); margin-bottom:14px} .py-f b{font-weight:600} .py-f small{grid-column:1/-1; color:var(--muted)}
+#py-ok{display:flex; gap:8px} #py-ok[hidden]{display:none} #py-ok input{flex:1; min-width:0; margin:0} #py-ok button{flex:none} #py-set{margin:14px 0} #py-set summary{cursor:pointer; color:var(--muted); font-weight:600; font-size:.9rem} #py-set .grid{margin:12px 0; grid-template-columns:1fr 1fr}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -1543,6 +1549,7 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
       <p class="note" style="margin-top:12px">Jours de sport et moment de la séance. « Auto » : avant le travail si tu commences l'après-midi, après sinon.</p>
       <div class="pl-sd" id="plc-days"></div>
       <label class="check" for="plc-extra" style="margin-top:12px"><input type="checkbox" id="plc-extra"> Ajouter aussi jour profond, jour éclaté et lecture dans la proposition</label>
+      <button type="button" class="ghost sm" id="plc-pay" style="margin-top:14px">Estimer mon salaire</button>
       <h3 class="pl-cfg-h">Trains en temps réel</h3>
       <p class="note">Avec une clé gratuite de l'<a href="https://numerique.sncf.com/startup/api/token-developpeur/" target="_blank" rel="noopener">API SNCF</a>, ton heure de départ suit le vrai TER (retards compris). Pour le métro et le bus STAR, la durée indiquée ci-dessous s'ajoute au trajet. Sans clé, le calcul utilise le trajet fixe plus haut.</p>
       <div class="grid" style="margin-top:10px">
@@ -1576,7 +1583,7 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
     <div class="m2-stage">
       <div class="m2-panel">
         <div class="m2-row">
-          <section class="m2-hero m2-glass"><h2 id="m2-lab"></h2><div class="m2-big" id="m2-big"><span id="m2-n">0</span><i>€</i></div><p class="m2-after" id="m2-after" hidden></p><button type="button" class="m2-acc" data-dr="acc"><span id="m2-acc-l">Corriger le solde</span></button><button type="button" class="m2-acc m2-new" id="m2-new">+ Opération</button></section>
+          <section class="m2-hero m2-glass"><h2 id="m2-lab"></h2><div class="m2-big" id="m2-big"><span id="m2-n">0</span><i>€</i></div><p class="m2-after" id="m2-after" hidden></p><div class="m2-pw"><button type="button" class="m2-pay" id="m2-pay" hidden></button></div><button type="button" class="m2-acc" data-dr="acc"><span id="m2-acc-l">Corriger le solde</span></button><button type="button" class="m2-acc m2-new" id="m2-new">+ Opération</button></section>
           <section class="pc-wrap m2-glass" id="pc-wrap" aria-label="Prélèvements">
             <div class="pc-head"><h3 id="pc-sum"></h3><span class="pc-nav"><button type="button" class="pc-ar" data-pcn="-1" aria-label="Prélèvements précédents">←</button><button type="button" class="pc-ar" data-pcn="1" aria-label="Prélèvements suivants">→</button></span></div>
             <div class="pc-rail" id="pc-rail"></div>
@@ -2029,6 +2036,20 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
     <label class="check" for="bq-b" id="bq-bl" style="margin-top:12px"><input type="checkbox" id="bq-b"> <span id="bq-bt"></span></label>
     <div class="pd-foot"><button class="ghost" type="button" id="bq-back">Retour</button><button class="primary" type="button" id="bq-go">Importer</button></div>
   </div>
+</dialog>
+<dialog class="modal" id="py-dialog" aria-labelledby="py-h" style="width:min(460px,calc(100vw - 32px))">
+  <div class="phead"><h3 id="py-h">Salaire prévu</h3><button class="mclose" type="button" id="py-close" aria-label="Fermer">×</button></div>
+  <div id="py-est"></div>
+  <form id="py-ok" novalidate><input id="py-amt" inputmode="decimal" autocomplete="off" placeholder="Montant reçu" aria-label="Montant reçu en euros"><button class="primary" type="submit">C'est arrivé</button></form>
+  <details id="py-set"><summary>Mon contrat</summary><form id="py-form" novalidate><div class="grid">
+    <label for="py-h2">Heures par semaine<input id="py-h2" inputmode="decimal" autocomplete="off"></label>
+    <label for="py-r">Taux horaire brut (€)<input id="py-r" inputmode="decimal" autocomplete="off"></label>
+    <label for="py-f">Début<input id="py-f" type="date"></label>
+    <label for="py-t">Fin (CDD)<input id="py-t" type="date"></label>
+    <label for="py-d">Date de paie ce mois-ci<input id="py-d" type="date"></label>
+    <label for="py-n">Net / brut (%)<input id="py-n" inputmode="decimal" autocomplete="off"></label></div>
+    <button class="ghost" type="submit">Enregistrer</button></form></details>
+  <p class="note">Estimation sans les primes de vente. Les heures en plus viennent de ton planning et sont comptées avec 10 % de majoration.</p>
 </dialog>
 <dialog class="modal" id="pi-dialog" aria-labelledby="pi-h" style="width:min(520px,calc(100vw - 32px))">
   <div class="phead"><h3 id="pi-h">Importer un agenda</h3><button class="mclose" type="button" id="pi-close" aria-label="Fermer">×</button></div>
@@ -2675,10 +2696,10 @@ function daysIn(m){var p=m.split("-").map(Number);return new Date(p[0],p[1],0).g
 function recDate(r,m){var mv=(state.finMove||{})[m],o=mv&&mv[recOpId(r,m)];if(o&&o.date)return o.date;return m+"-"+pad(Math.min(r.day,daysIn(m)))}
 function recAmt(r,m){var mv=(state.finMove||{})[m],o=mv&&mv[recOpId(r,m)];return o&&o.amount>0?o.amount:r.amount}
 function recOpId(r,m){return "r-"+r.id+"-"+m}
-function recApplies(r,m){return r.start<=m&&(r.every!=="year"||+m.slice(5)===+r.month)}
+function recApplies(r,m){return r.pay?r.start===m:r.start<=m&&(r.every!=="year"||+m.slice(5)===+r.month)}
 function subRecs(){return state.subs.map(function(x){return {id:x.id,label:x.name,amount:x.amount,type:"out",cat:x.cat||"Abonnements",day:x.day,start:x.start,every:x.cycle==="year"?"year":"month",month:x.month,sub:x.id}})}
 function savRecs(){return state.sav.envs.filter(function(e){return e.monthly>0&&e.day>=1}).map(function(e){return {id:e.id,label:"Versement "+e.name,amount:e.monthly,type:"out",cat:"Épargne",day:e.day,start:e.start||"0000-00",env:e.id}})}
-function allRec(){return state.rec.concat(subRecs(),savRecs(),credRecs())}
+function allRec(){return state.rec.concat(subRecs(),savRecs(),credRecs(),payRecs())}
 function recPosted(r,m){
   var id=recOpId(r,m);
   return (state.fin[m]||[]).some(function(x){return x.id===id})||((state.finSkip[m]||[]).indexOf(id)>=0);
@@ -2816,7 +2837,7 @@ function renderFin(){
   $("#m-label").textContent=monthLabel(ui.month);
   renderHome();
   var C=finCalc(ui.month),items=C.items,inc=C.inc,out=C.out,byCat=C.byCat,bal=C.bal;
-  renderFinHero(C);renderM2();renderPc();renderCurve();renderRes();
+  renderFinHero(C);renderM2();renderPay();renderPc();renderCurve();renderRes();
   var pend=C.pend,pendIn=C.pendIn,pendOut=C.pendOut,pendCat=C.pendCat,bud=C.bud,catSet=C.catSet,isPast=C.isPast,
       budLeft=C.budLeft,budTotal=C.budTotal,budSpent=C.budSpent,projIn=C.projIn,proj=C.proj;
   var fc=$("#fin-forecast");
@@ -2943,7 +2964,7 @@ function nextIncome(){
   var t=today(),ni=state.settings.nextIn,L=[];
   if(/^\d{4}-\d{2}-\d{2}$/.test(ni||"")&&ni>t)return ni;
   [0,1].forEach(function(k){var m=addMonths(t.slice(0,7),k);
-    pendingRec(m).forEach(function(p){if(p.r.type==="in"&&p.date>t)L.push(p.date)});
+    pendingRec(m).forEach(function(p){if(p.r.type==="in"&&!p.r.pay&&p.date>t)L.push(p.date)});
     (state.fin[m]||[]).forEach(function(x){if(x.type==="in"&&x.date>t)L.push(x.date)})});
   return L.sort()[0]||"";
 }
@@ -2955,7 +2976,7 @@ function rav(){
   var avail=C.bank?C.bank.est:C.inc-C.out-C.futIn+C.futOut,start=avail,ev=[],put=function(d,l,a){avail+=a;ev.push({d:d<t?t:d,l:l,a:a})};
   for(var mm=m;mm<=H.slice(0,7);mm=addMonths(mm,1)){
     (state.fin[mm]||[]).forEach(function(x){if(x.date>t&&x.date<H)put(x.date,x.label||x.cat,x.type==="in"?x.amount:-x.amount)});
-    pendingRec(mm).forEach(function(p){if(p.date<H)put(p.date,p.r.label,p.r.type==="in"?p.r.amount:-p.r.amount)});
+    pendingRec(mm).forEach(function(p){if(p.date<H&&!p.r.pay)put(p.date,p.r.label,p.r.type==="in"?p.r.amount:-p.r.amount)});
   }
   avail=Math.round(avail*100)/100;
   var days=Math.max(1,Math.round((parseYmd(H)-parseYmd(t))/864e5));
@@ -3033,8 +3054,8 @@ function logoHTML(r){
 var PCOL=[["#4a2fc0","#6d47f0"],["#0c7f98","#2cb5d0"],["#1f7f58","#3ecf8e"],["#a85a12","#ffb454"],["#2f66c4","#5fa8ff"],["#b03a78","#ff7ab8"]];
 function pcCol(r){var i=allRec().map(function(x){return x.id}).indexOf(r.id);return PCOL[(i<0?0:i)%PCOL.length]}
 function renderPc(){
-  var t=today(),cur=t.slice(0,7),pm=addMonths(cur,-1),un=function(x){return !x.op&&!x.skip},old=prelItems(pm).filter(un);
-  var m=cur,mn=monthLabel(pm).split(" ")[0].toLowerCase(),L=prelItems(m),todo=L.filter(un),arch=prelItems(cur).filter(function(x){return !un(x)}).reverse();
+  var t=today(),cur=t.slice(0,7),pm=addMonths(cur,-1),un=function(x){return !x.op&&!x.skip},np=function(x){return !x.r.pay},old=prelItems(pm).filter(un);
+  var m=cur,mn=monthLabel(pm).split(" ")[0].toLowerCase(),L=prelItems(m).filter(np),todo=L.filter(un),arch=L.filter(function(x){return !un(x)}).reverse();
   $("#pc-wrap").hidden=!L.length;
   $("#pc-sum").textContent=todo.length?todo.length+" prélèvement"+(todo.length>1?"s":"")+" à venir":"Prélèvements";
   $("#pc-rail").hidden=!todo.length;$("#pc-empty").hidden=!!todo.length;var nv=$("#pc-wrap .pc-nav");nv.hidden=todo.length<2;nv.classList.toggle("few",todo.length<4);
@@ -6998,7 +7019,7 @@ function bqMatch(rows){
     all.forEach(function(e,i){var o=e.o;if(o.type!==x.ty)return;var df=Math.abs(o.amount-x.v),n=Math.min(bqDays(o.date,x.d),bqDays(o.date,x.d2));if(n>(o.rec?7:4))return;
       if(df<.011)P.push({x:x,id:"o"+i,s:"dup",o:e,c:n});else if(o.rec&&df<=o.amount*.25&&bqWords({id:o.rec,label:o.label}).some(function(w){return x.w.indexOf(" "+w)>=0}))P.push({x:x,id:"o"+i,s:"dup",o:e,c:n+20})/* prélèvement déjà noté, montant un peu différent */});
     var m=x.d.slice(0,7);[addMonths(m,-1),m,addMonths(m,1)].forEach(function(mm){prelItems(mm).forEach(function(p){if(p.op||p.skip||p.r.type!==x.ty)return;var n=bqDays(p.date,x.d),df=Math.abs(p.amount-x.v);if(n>7)return;
-      var hit=bqWords(p.r).some(function(w){return x.w.indexOf(" "+w)>=0}),ex=df<.011;if(!(ex&&(hit||p.amount%1||/prlv|prelevement/.test(x.w)))&&!(hit&&df<=p.amount*.25))return;P.push({x:x,id:p.id,s:"rec",p:p,pm:mm,c:n+(ex?0:20)+(hit?0:5)})})})});
+      var hit=bqWords(p.r).some(function(w){return x.w.indexOf(" "+w)>=0}),ex=df<.011;if(!(ex&&(hit||p.amount%1||/prlv|prelevement/.test(x.w)))&&!(hit&&df<=p.amount*(p.r.pay?.6:.25)))return;P.push({x:x,id:p.id,s:"rec",p:p,pm:mm,c:n+(ex?0:20)+(hit?0:5)})})})});
   P.sort(function(a,b){return a.c-b.c}).forEach(function(q){if(q.x.s||used[q.id])return;used[q.id]=1;q.x.s=q.s;q.x.o=q.o;q.x.p=q.p;q.x.pm=q.pm});
   // montants proches, ou un seul débit pour deux échéances du même organisme : à vérifier par Joseph
   var Q=[];rows.forEach(function(x){if(x.s)return;var m=x.d.slice(0,7),C=[];
@@ -7127,6 +7148,56 @@ $("#cs-box").addEventListener("click",function(e){
 });
 $("#cs-box").addEventListener("input",function(e){if(e.target.id!=="cs-r")return;cs.x=+e.target.value;$("#cs-v").textContent=cs.x+" €";$("#cs-o").textContent=csSimTxt(cs.S.x)});
 $("#cs-ai").addEventListener("click",function(){aiOpen("fin")});
+/* ---------- salaire prévu : base du contrat, heures en plus lues dans le planning, estimation nette ----------
+   Réglé par compte dans settings.pay = {h: heures/semaine, f: début, t: fin, r: taux brut (vide = SMIC), n: part nette, l: employeur} */
+var SMIC=[["2026-12-01",12.51],["2026-06-01",12.31],["2026-01-01",12.02]],payC={t:0,v:null};
+function payRate(d){var P=state.settings.pay;return +P.r>0?+P.r:(SMIC.filter(function(x){return x[0]<=d})[0]||SMIC[SMIC.length-1])[1]}
+function payX(m){ // heures au-delà du contrat, par semaine terminée dans le mois
+  var P=state.settings.pay,a=m+"-01",z=m+"-"+pad(daysIn(m)),h=0,end=P.t&&P.t.slice(0,7)===m;
+  for(var w=monday(a);w<=z;w=addDays(w,7)){var su=addDays(w,6);if(!(su<=z||end))continue;var s=0;wdays(w).forEach(function(d){if((!P.f||d>=P.f)&&(!P.t||d<=P.t))s+=workH(pday(d))});h+=Math.max(0,s-P.h)}
+  return h;
+}
+function payBase(m){var P=state.settings.pay,a=m+"-01",n=daysIn(m),z=m+"-"+pad(n),b=0,k=0;for(var i=1;i<=n;i++){var d=m+"-"+pad(i),g=parseYmd(d).getDay();if(!g||g===6)continue;b++;if((!P.f||d>=P.f)&&(!P.t||d<=P.t))k++}return P.h*52/12*payRate(z)*(b?k/b:0)}
+function payDay(m){var d=m+"-"+pad(daysIn(m)),n=0;for(;;){var g=parseYmd(d).getDay();if(g&&g!==6&&++n===2)return d;d=addDays(d,-1)}} // avant-dernier jour ouvré
+function payEst(){
+  if(Date.now()-payC.t<1500)return payC.v;var P=state.settings.pay,m=today().slice(0,7),v=null;
+  if(P&&P.h>0&&(!P.f||P.f<=m+"-31")&&(!P.t||P.t>=m+"-01")){
+    var pm=addMonths(m,-1),L=[],end=!!P.t&&P.t.slice(0,7)===m,b=payBase(m),n=+P.n||.78;
+    if(!P.f||P.f.slice(0,7)<=pm)L.push(pm);if(end)L.push(m);
+    var X=L.map(function(k){var h=payX(k);return {m:k,h:h,a:h*payRate(k+"-28")*1.1}}),x=X.reduce(function(a,q){return a+q.a},0),hx=X.reduce(function(a,q){return a+q.h},0),fin=0;
+    if(end&&P.f){var G=0;for(var k=P.f.slice(0,7);k<=m;k=addMonths(k,1))G+=payBase(k)+payX(k)*payRate(k+"-28")*1.1;fin=(G*.1+G*1.1*.1)*n} // prime de précarité, puis congés payés
+    v={m:m,b:b,x:x,hx:hx,X:X,g:b+x,net:Math.round((b+x)*n),fin:Math.round(fin),d:payDay(m)};
+  }
+  payC={t:Date.now(),v:v};return v;
+}
+function payRecs(){var e=payEst();return e&&e.net>0?[{id:"pay",label:"Salaire"+(state.settings.pay.l?" "+state.settings.pay.l:""),type:"in",amount:e.net,cat:"Salaire",day:+e.d.slice(8),start:e.m,pay:1}]:[]}
+function payItem(){var e=payEst();return e?prelItems(e.m).filter(function(x){return x.r.pay})[0]:null}
+var pyDlg=$("#py-dialog");
+function renderPay(){
+  var b=$("#m2-pay"),x=payItem();b.hidden=!x||!!x.op||x.skip||!bankInfo();if(b.hidden)return;
+  b.innerHTML='<span>Salaire prévu</span><b>≈ '+eur.format(x.amount).replace(/,00(?=\s)/,"")+'</b><em>'+(x.date<today()?"reçu ?":"vers le "+dShort(x.date))+'</em>';
+}
+function pyRender(){
+  var e=payEst(),P=state.settings.pay||{},R=function(l,v,c){return '<li'+(c?' class="'+c+'"':"")+'><span>'+l+'</span><b>'+(v<0?"− ":"")+eur.format(Math.abs(v))+'</b></li>'},x=payItem();
+  $("#py-est").innerHTML=!e?'<p class="note">Indique ton contrat pour estimer ta paie.</p>':'<ul class="py-l">'+R("Base, "+nf1.format(P.h)+" h par semaine",e.b)+(e.hx>.05?R("Heures en plus, "+nf1.format(e.hx)+" h",e.x):"")+R("Cotisations estimées",e.net-e.g)+R("Net estimé",e.net,"t")+'</ul>'+
+    (e.fin?'<div class="py-f"><span>Fin de CDD, à confirmer</span><b>≈ + '+eur.format(e.fin).replace(/,00(?=\s)/,"")+'</b><small>Prime de précarité et congés non pris. Non compté dans l\'estimation.</small></div>':"");
+  $("#py-ok").hidden=!e||!x||!!x.op;$("#py-amt").value="";
+  $("#py-h2").value=P.h||"";$("#py-f").value=P.f||"";$("#py-t").value=P.t||"";$("#py-r").value=+P.r>0?String(P.r).replace(".",","):"";$("#py-r").placeholder="SMIC";$("#py-d").value=x?x.date:"";$("#py-n").value=String(Math.round((+P.n||.78)*1000)/10).replace(".",",");$("#py-set").open=!e;
+}
+function pyOpen(){payC.t=0;pyRender();dlgOpen(pyDlg)}
+$("#m2-pay").addEventListener("click",pyOpen);$("#plc-pay").addEventListener("click",pyOpen);$("#py-close").addEventListener("click",function(){dlgClose(pyDlg)});
+$("#py-ok").addEventListener("submit",function(ev){
+  ev.preventDefault();var a=num($("#py-amt").value),x=payItem();if(!(a>0)){flash("#py-amt");return}if(!x)return;var m=x.r.start,o={id:x.id,date:today(),label:x.r.label,amount:Math.round(a*100)/100,type:"in",cat:"Salaire",rec:"pay"};
+  (state.fin[m]=state.fin[m]||[]).push(o);persist("fin-"+m);dlgClose(pyDlg);renderFin();
+  toast("Salaire enregistré : "+eur.format(a),function(){state.fin[m]=state.fin[m].filter(function(y){return y.id!==o.id});persist("fin-"+m);renderFin()});
+});
+$("#py-form").addEventListener("submit",function(ev){
+  ev.preventDefault();var h=num($("#py-h2").value),r=num($("#py-r").value),n=num($("#py-n").value),f=$("#py-f").value,t=$("#py-t").value,d=$("#py-d").value,m=today().slice(0,7);
+  if(!(h>0&&h<=48)){flash("#py-h2");return}if(t&&f&&t<f){flash("#py-t");return}if(!(n>=50&&n<=100)){flash("#py-n");return}
+  state.settings.pay=Object.assign({},state.settings.pay,{h:h,f:f,t:t,r:r>0?r:"",n:n/100});persist("settings");payC.t=0;
+  var e=payEst(),id="r-pay-"+m,M=state.finMove[m]||{};if(e&&d&&d.slice(0,7)===m&&d!==e.d){M=Object.assign({},M);M[id]={date:d};state.finMove[m]=M;persist("fin-"+m)}else if(M[id]){delete M[id];persist("fin-"+m)}
+  renderFin();pyRender();toast("Estimation mise à jour.");
+});
 /* ---------- sous-navigation par espace ---------- */
 Object.keys(GRP).forEach(function(g){
   var T=GRP[g];if(T.length<2)return;
