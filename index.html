@@ -7078,11 +7078,10 @@ function csSim(left,rate,pay){var i=rate/1200,n=0,s=0;if(!(pay>left*i))return nu
 function csDec(){
   var t=today(),m=t.slice(0,7),R=rav(),B=bankInfo();
   if(!B||!R)return {k:"dec",l:"Découvert",f:"—",h:"Saisis ton solde",p:"Sans lui, impossible de prévoir ta fin de mois.",u:1,b:["Saisir mon solde","fin:acc"],r:[]};
-  var O=csOps(28).filter(function(x){return x.amount<=100}),f=O.map(function(x){return x.date}).sort()[0],sp=f?Math.max(7,Math.round((parseYmd(t)-parseYmd(f))/864e5)+1):28,W=O.reduce(function(a,x){return a+x.amount},0)/sp*7;
-  var dl=Math.max(0,Math.round((parseYmd(R.until)-parseYmd(t))/864e5)),hab=W/7*dl,end=R.avail-hab,le=dShort(R.until),r=[["Solde du compte",B.est],["Prélèvements et rentrées prévus",R.avail-B.est],["Dépenses à ton rythme habituel",-hab],["Estimation le "+le,end,1]];
-  return {k:"dec",l:"Découvert",f:csE(end),h:end<0?"Risque de découvert":end<50?"Ça va être juste":"Pas de découvert en vue",end:end,u:end<0?3:end<50?2:0,
-    p:R.avail<=0?"Tes prélèvements dépassent déjà ce qu'il te reste jusqu'au "+le+".":end<50?"C'est ce qu'il te resterait le "+le+" à ton rythme. Ne dépense pas plus de "+csE(R.avail)+" d'ici là.":"C'est ce qu'il te resterait le "+le+", en gardant ton rythme habituel.",
-    r:r,n:"Rythme : "+csE(W)+" par semaine, calculé sur tes "+sp+" derniers jours, sans les achats de plus de 100 €."};
+  var a=R.avail,le=dShort(R.until);
+  return {k:"dec",l:"Découvert",f:csE(a),av:a,h:a<0?"Risque de découvert":"Libres jusqu'au "+le,u:a<0?3:a<50?2:.3,
+    p:a<0?"Il te manque cette somme pour payer tes prélèvements d'ici le "+le+".":"C'est ce que tu peux dépenser, une fois tes prélèvements payés.",
+    r:[["Solde du compte",B.est],["Prélèvements et rentrées prévus",a-B.est],[a<0?"Il manque":"Libres jusqu'au "+le,a,1]]};
 }
 function csRed(){
   var G={};csOps(30).forEach(function(x){if(/courses|sant|logement|transport/i.test(x.cat))return;var k=csKey(x.label||x.cat),g=G[k]=G[k]||{n:0,t:0,l:x.label||x.cat};g.n++;g.t+=x.amount});
@@ -7096,12 +7095,12 @@ function csCred(dec){
   if(!x)return {k:"cred",l:"Crédits",f:"0 €",h:"Aucun crédit en cours",p:"Rien à rembourser d'après ton dashboard.",u:0,r:[]};
   var it=x.left*x.rate/1200,pc=String(x.rate).replace(".",",")+" %",D={k:"cred",l:"Crédits",x:x,b:["Voir mes crédits","fin:cred"],r:L.map(function(y){return [y.c.name+(y.rate?", "+String(y.rate).replace(".",",")+" %":", sans intérêts"),y.left]})};
   if(!x.rate)return Object.assign(D,{f:csE(x.left),h:x.c.name+" d'abord",p:"Aucun de tes crédits n'a d'intérêts : commence par le plus petit.",u:0});
-  return Object.assign(D,{f:pc,h:x.c.name.replace(/\s·\s/," ")+" d'abord",p:"C'est ton crédit le plus cher : environ "+csE(it)+" d'intérêts par mois.",u:x.rate>=10?1.5:.5,n:"Commencer par le taux le plus élevé réduit le plus les intérêts."+(dec.end!=null&&dec.end<50?" Attends une rentrée d'argent avant de verser plus.":"")+" Vérifie avec le prêteur les conditions d'un remboursement anticipé."});
+  return Object.assign(D,{f:pc,h:x.c.name.replace(/\s·\s/," ")+" d'abord",p:"C'est ton crédit le plus cher : environ "+csE(it)+" d'intérêts par mois.",u:x.rate>=10?1.5:.5,n:"Commencer par le taux le plus élevé réduit le plus les intérêts."+(dec.av!=null&&dec.av<50?" Attends une rentrée d'argent avant de verser plus.":"")+" Vérifie avec le prêteur les conditions d'un remboursement anticipé."});
 }
-function csSav(dec){
-  var m=today().slice(0,7),F=allRec().filter(function(r){return r.type==="out"&&r.every!=="year"&&!r.env&&recApplies(r,m)}).reduce(function(a,r){return a+r.amount},0),S=savTotal(),can=dec.end!=null&&dec.end>=60?Math.floor(dec.end*.3/5)*5:0;
+function csSav(){
+  var m=today().slice(0,7),F=allRec().filter(function(r){return r.type==="out"&&r.every!=="year"&&!r.env&&recApplies(r,m)}).reduce(function(a,r){return a+r.amount},0),S=savTotal();
   if(!F)return {k:"sav",l:"Épargne",f:csE(S),h:"Ajoute tes prélèvements",p:"Ils servent à calculer la somme à garder d'avance.",u:0,b:["Voir mes charges","fin:charges"],r:[]};
-  return {k:"sav",l:"Épargne",f:csE(F),h:S>=F?"Matelas atteint":"Un mois d'avance",g:Math.min(1,S/F),p:S>=F?"Tu as déjà un mois de prélèvements de côté.":can?"Un mois de prélèvements à garder de côté. Tu pourrais y mettre "+csE(can)+" ce mois-ci.":"Un mois de prélèvements à garder de côté. Pas ce mois-ci : attends ta prochaine rentrée d'argent.",u:can?.8:.2,b:["Voir mon épargne","fin:charges"],
+  return {k:"sav",l:"Épargne",f:csE(F),h:S>=F?"Matelas atteint":"Un mois d'avance",g:Math.min(1,S/F),p:S>=F?"Tu as déjà un mois de prélèvements de côté.":"C'est un mois de prélèvements à garder de côté, pour encaisser un imprévu.",u:.2,b:["Voir mon épargne","fin:charges"],
     r:[["Tes prélèvements d'un mois",F],["Déjà de côté",S],["Reste à trouver",Math.max(0,F-S),1]],n:"L'épargne vient des enveloppes enregistrées dans Charges."};
 }
 var CSI={dec:'<path d="M12 4v10M12 18.500v.5"/><path d="M12 3 2.800 20h18.400Z"/>',red:'<path d="M4 7l6 6 4-4 6 8"/><path d="M20 12v5h-5"/>',cred:'<rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',sav:'<path d="M12 20V10M12 10c0-4 3-6 7-6 0 4-3 6-7 6ZM12 13c0-3-2.500-5-6.500-5 0 3.500 2.500 5 6.500 5Z"/>'};
@@ -7115,7 +7114,7 @@ function csSimTxt(x){
 }
 function renderCons(anim){
   var el=$("#cs-box");if(!el||ui.tab!=="cons")return;
-  var dec=csDec(),A=[dec,csRed(),csCred(dec),csSav(dec)].sort(function(a,b){return b.u-a.u});if(!A.some(function(d){return d.k===cs.sel}))cs.sel=A[0].k;
+  var dec=csDec(),A=[dec,csRed(),csCred(dec),csSav()].sort(function(a,b){return b.u-a.u});if(!A.some(function(d){return d.k===cs.sel}))cs.sel=A[0].k;
   var S=A.filter(function(d){return d.k===cs.sel})[0],h='<div class="cs-top">'+csCard(A[0],true)+'<div class="cs-m">'+A.slice(1).map(function(d){return csCard(d)}).join("")+'</div></div>';
   h+='<section class="cs-d" aria-live="polite"><div class="cs-dl">'+(S===A[0]?'<h3>Le calcul</h3>':'<h3>'+esc(S.h)+'</h3><p>'+esc(S.p)+'</p>')+(S.n?'<p class="note">'+esc(S.n)+'</p>':"")+(S.b?'<button type="button" class="ghost sm" data-csgo="'+S.b[1]+'">'+S.b[0]+'</button>':"")+'</div><div class="cs-dr">'+
     (S.r.length?'<ul>'+S.r.map(function(r){return '<li'+(r[2]?' class="t"':"")+'><span>'+esc(r[0])+'</span><b>'+(r[1]<0?"− ":"")+eur.format(Math.abs(r[1]))+'</b></li>'}).join("")+'</ul>':"")+
