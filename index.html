@@ -1448,6 +1448,12 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
 .dj-t{all:unset; display:flex; gap:10px; color:var(--muted); font-size:.86rem; padding:2px 0} .dj-t b{width:46px; font-weight:500; font-variant-numeric:tabular-nums} .dj-t span{border-left:2px dotted rgba(164,139,255,.55); padding-left:12px} .dj-e{margin:6px 4px 10px; color:var(--muted)}}
 @media (prefers-reduced-motion:reduce){.pg .pg-col,.dj>*{animation:none!important}}
 #goo-box .goo-w{display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:12px; margin:0 0 14px; padding:0 4px 0 2px; font-weight:600; font-size:.9rem; color:var(--ink); text-align:left} #goo-box .goo-w select{width:auto; min-width:0; max-width:60%; flex:0 1 auto; margin:0; text-overflow:ellipsis}
+/* relevé de banque */
+#fin-ops .phead{gap:10px} #fin-ops .phead h3{margin-right:auto}
+.bq-sum{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 12px} .bq-sum div{padding:12px 14px; border-radius:14px; background:rgba(255,255,255,.05)} .bq-sum b{display:block; font-size:1.4rem; font-weight:600; line-height:1.2} .bq-sum small{color:var(--muted)} .bq-sum div:first-child{background:linear-gradient(165deg,#6a49ec,#4a2fb8)} .bq-sum div:first-child small{color:#e4e0f5!important}
+.bq-list{max-height:min(44vh,430px); overflow:auto; padding-right:6px} .bq-list h4{margin:14px 0 4px; font-size:.86rem; font-weight:600; color:var(--muted)} .bq-list h4:first-child{margin-top:0} .bq-list summary{cursor:pointer; padding:12px 0; color:var(--muted); font-size:.88rem}
+.bq-r{display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--line)} .bq-r.off .bq-n,.bq-r.off .bq-a,.bq-r.off select{opacity:.4} .bq-r input{flex:none; width:18px; height:18px; margin:0; accent-color:#7c5cff} .bq-n{flex:1; min-width:0} .bq-n b{display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis} .bq-n small{display:block; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis} #bq-dialog .bq-r select{width:148px; flex:none; margin:0; padding:6px 8px; font-size:.86rem} .bq-a{flex:none; min-width:84px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+@media (max-width:560px){.bq-r{flex-wrap:wrap; gap:6px 10px} .bq-n{flex:1 1 calc(100% - 150px)} #bq-dialog .bq-r select{order:5; margin-left:28px; flex:1 1 100%; width:auto; max-width:calc(100% - 28px)} .bq-a{min-width:0} .bq-sum div{padding:10px} .bq-sum small{font-size:.76rem}}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -1564,7 +1570,7 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
           </div>
           <div data-d="ops">
             <div class="stepper"><button type="button" id="m-prev" aria-label="Mois précédent">‹</button><h2 id="m-label">Mois</h2><button type="button" id="m-next" aria-label="Mois suivant">›</button></div>
-      <div class="panel" id="fin-ops"><div class="phead"><h3 id="fin-lh">Dernières opérations</h3><span class="k-chip" id="fx-count"></span></div>
+      <div class="panel" id="fin-ops"><div class="phead"><h3 id="fin-lh">Dernières opérations</h3><span class="k-chip" id="fx-count"></span><button type="button" class="ghost sm" id="bq-open">Importer un relevé</button></div>
         <div class="fsearch"><input id="fin-q" type="search" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher une opération"></div>
         <div class="chips fx-chips" id="fx-chips" role="group" aria-label="Filtrer par catégorie"></div><div id="fin-list"></div></div>
         <details class="panel" id="bud-p">
@@ -1982,6 +1988,23 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
   <div class="phead"><h3 id="tj-h">Itinéraire</h3><button class="mclose" type="button" id="tj-close" aria-label="Fermer">×</button></div>
   <div id="tj-body"></div>
   <p class="note tj-foot"><span id="tj-upd"></span> · <button type="button" class="linkbtn" id="tj-refresh">Actualiser</button> · Horaires TER : <a href="https://numerique.sncf.com/startup/api/" target="_blank" rel="noopener">API SNCF</a></p>
+</dialog>
+<dialog class="modal" id="bq-dialog" aria-labelledby="bq-h" style="width:min(640px,calc(100vw - 32px))">
+  <div class="phead"><h3 id="bq-h">Importer un relevé</h3><button class="mclose" type="button" id="bq-close" aria-label="Fermer">×</button></div>
+  <div id="bq-1">
+    <ol class="goo-ol"><li>Sur le site de BoursoBank, clique sur ton compte.</li><li>Choisis la période, puis « Rechercher ».</li><li>Sous la liste, clique sur <b>« Exporter en Format CSV »</b>.</li></ol>
+    <input type="file" id="bq-file" accept=".csv,.ofx,.txt,text/csv,text/plain,application/vnd.ms-excel,application/x-ofx" hidden>
+    <button class="primary" type="button" id="bq-pick" style="width:100%">Choisir le fichier</button>
+    <p class="pi-err" id="bq-err" hidden></p>
+    <p class="note" style="margin:12px 0 0">Le numéro de compte n'est pas enregistré. Tu vérifies tout avant d'importer.</p>
+  </div>
+  <div id="bq-2" hidden>
+    <div id="bq-acc" hidden></div>
+    <div class="bq-sum" id="bq-sum"></div>
+    <div class="bq-list" id="bq-list"></div>
+    <label class="check" for="bq-b" id="bq-bl" style="margin-top:12px"><input type="checkbox" id="bq-b"> <span id="bq-bt"></span></label>
+    <div class="pd-foot"><button class="ghost" type="button" id="bq-back">Retour</button><button class="primary" type="button" id="bq-go">Importer</button></div>
+  </div>
 </dialog>
 <dialog class="modal" id="pi-dialog" aria-labelledby="pi-h" style="width:min(520px,calc(100vw - 32px))">
   <div class="phead"><h3 id="pi-h">Importer un agenda</h3><button class="mclose" type="button" id="pi-close" aria-label="Fermer">×</button></div>
@@ -2738,7 +2761,7 @@ function bankInfo(){
     if(m<b.date.slice(0,7)||m>t.slice(0,7))return;
     (state.fin[m]||[]).forEach(function(x){
       if(x.date>t)return;
-      var after=x.date>b.date||(x.date===b.date&&!x.rec&&idTime(x.id)>(b.at||0));
+      var after=x.date>b.date||(x.date===b.date&&!x.rec&&!x.bk&&idTime(x.id)>(b.at||0));
       if(!after)return;
       delta+=x.type==="in"?x.amount:-x.amount;n++;
     });
@@ -6858,6 +6881,115 @@ $("#fin-fab").addEventListener("click",fqOpen);
 $("#fq-close").addEventListener("click",function(){dlgClose(fqDlg)});
 $("#f-type-out").addEventListener("click",function(){fqFreq();fqTopCat();fqChips()});$("#f-type-in").addEventListener("click",function(){fqFreq();fqTopCat();fqChips()});
 $("#fin-form").addEventListener("submit",function(){setTimeout(function(){if($("#f-amount").value===""&&fqDlg.open)dlgClose(fqDlg)},0)});
+/* ---------- relevé de banque (CSV BoursoBank ou OFX) ----------
+   Le fichier est lu sur l'appareil. Seuls la date, le libellé, le montant et la catégorie sont gardés, jamais le numéro de compte. */
+var BQ=null,bqDlg=$("#bq-dialog");
+function bqDecode(buf){
+  var u=new Uint8Array(buf),h=String.fromCharCode.apply(null,u.subarray(0,5));
+  if(h==="%PDF-")throw new Error("C'est un relevé PDF. Prends plutôt « Exporter en Format CSV », sous la liste de tes opérations.");
+  if(h.slice(0,2)==="PK")throw new Error("C'est un fichier Excel. Prends directement le fichier CSV, sans l'enregistrer dans Excel.");
+  try{return new TextDecoder("utf-8",{fatal:true}).decode(u)}catch(e){return new TextDecoder("windows-1252").decode(u)}
+}
+function bqDate(v){v=String(v||"").trim();var m=/^(\d{4})-?(\d{2})-?(\d{2})/.exec(v);if(m)return m[1]+"-"+m[2]+"-"+m[3];m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/.exec(v);return m?(m[3].length===2?"20"+m[3]:m[3])+"-"+pad(+m[2])+"-"+pad(+m[1]):""}
+function bqCsv(txt){
+  txt=txt.replace(/^\uFEFF/,"");var l1=txt.split(/\r?\n/)[0],sep=[";",",","\t"].sort(function(a,b){return l1.split(b).length-l1.split(a).length})[0],R=[],r=[],c="",q=false;
+  for(var i=0;i<txt.length;i++){var ch=txt[i];
+    if(q){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"'&&!c)q=true;else if(ch===sep){r.push(c);c=""}
+    else if(ch==="\n"){r.push(c.replace(/\r$/,""));R.push(r);r=[];c=""}else c+=ch}
+  if(c||r.length){r.push(c.replace(/\r$/,""));R.push(r)}
+  var hi=-1,H=[],key=function(x){return normQ(x).replace(/[^a-z]/g,"")};
+  for(var k=0;k<Math.min(15,R.length);k++){var t=R[k].map(key);if(t.some(function(x){return /^date/.test(x)})&&t.some(function(x){return /^(amount|montant|debit|credit)/.test(x)})){hi=k;H=t;break}}
+  if(hi<0)throw new Error("Je ne reconnais pas ce fichier. Il faut le CSV exporté depuis la liste de tes opérations.");
+  var col=function(re){for(var i=0;i<re.length;i++){var n=H.findIndex(function(x){return re[i].test(x)});if(n>=0)return n}return -1};
+  var D=col([/^dateop/,/^date/]),L=col([/^label$/,/^libelle/,/^description/]),A=col([/^amount/,/^montant/]),DB=col([/^debit/]),CR=col([/^credit/]),C=col([/^category$/,/^categorie$/]),P=col([/^categoryparent/]),S=col([/^supplier/]),N=col([/^accountnum/]),NL=col([/^accountlabel/]),B=col([/^accountbalance/]),g=function(x,i){return i<0?"":String(x[i]||"").trim()};
+  return R.slice(hi+1).map(function(x){var a=A>=0?num(g(x,A)):(num(g(x,CR))||0)-Math.abs(num(g(x,DB))||0);
+    return {d:bqDate(g(x,D)),raw:g(x,L),a:a,cat:g(x,C),par:g(x,P),sup:g(x,S),acc:g(x,N),al:g(x,NL),bal:g(x,B)===""?NaN:num(g(x,B))}}).filter(function(x){return x.d&&isFinite(x.a)&&x.a!==0});
+}
+function bqOfx(txt){
+  var g=function(b,k){var m=new RegExp("<"+k+">([^<\\r\\n]*)","i").exec(b);return m?m[1].trim().replace(/&amp;/g,"&"):""},acc=g(txt,"ACCTID"),bal=num(g((txt.split(/<LEDGERBAL>/i)[1]||""),"BALAMT"));
+  return txt.split(/<STMTTRN>/i).slice(1).map(function(b){return {d:bqDate(g(b,"DTPOSTED")),raw:(g(b,"NAME")+" "+g(b,"MEMO")).trim(),a:num(g(b,"TRNAMT")),cat:"",par:"",sup:"",acc:acc,al:"",bal:bal}}).filter(function(x){return x.d&&isFinite(x.a)&&x.a!==0});
+}
+function bqName(x){
+  var s=x.sup;if(!s){var p=x.raw.split("|"),a=p[0].trim();s=p.length>1&&a.length>2?a:p[p.length-1];
+    s=s.replace(/\b(CARTE|CB|AVOIR|RETRAIT DAB)\s+\d{2}\/\d{2}\/\d{2,4}/gi,"").replace(/\bCB\s?\*+\s?\d+/gi,"").replace(/\b(PRLV|VIR)\s+(SEPA|INST)\b|\bPRLV\b|\bVIREMENT\s+(DE|INSTANTANE)?\b|\bVIR\b/gi,"").replace(/\s+/g," ").trim()}
+  if(!s)s=x.raw||"Opération";return s===s.toUpperCase()||s===s.toLowerCase()?s.toLowerCase().replace(/(^|[\s\-'.])(\p{L})/gu,function(m,a,b){return a+b.toUpperCase()}).slice(0,60):s.slice(0,60);
+}
+var BQC=[[/restaurant|bars|discoth|loisir|sortie|cinema|mcdo|burger|kebab|deliveroo|uber ?eats/,"Restos & sorties"],[/sport|fitness/,"Sport"],[/alimentation|supermarch|epicerie|leclerc|lidl|carrefour|intermarche|super u|auchan|aldi|monoprix|boulangerie/,"Courses"],[/carburant|transport|sncf|ratp|navigo|peage|parking|auto|moto|voyage|train|taxi|blablacar/,"Transport"],[/abonnement|telephon|internet|streaming|netflix|spotify/,"Abonnements"],[/sante|pharmacie|medecin|mutuelle|doctolib|opti/,"Santé"],[/logement|loyer|energie|electricite|\beau\b|habitation/,"Logement"],[/remboursement de credit|emprunt|credit conso|pret /,"Crédit"],[/epargne/,"Épargne"],[/cadeau|\bdons?\b/,"Cadeaux"],[/shopping|vetement|high.?tech|equipement|bricolage|amazon|beaute|achats/,"Shopping"]];
+var BQI=[[/salaire|paie|remuneration/,"Salaire"],[/allocation|aides?|caf\b|france travail|pole emploi|prime|prestations/,"Aides"],[/vinted|leboncoin|vente/,"Ventes"],[/remboursement|avoir|cpam/,"Remboursement"]];
+function bqCat(x,ty,name){
+  var k=normQ(name),h=null;Object.keys(state.fin).forEach(function(m){state.fin[m].forEach(function(o){if(o.type===ty&&!o.rec&&normQ(o.label)===k&&(!h||o.date>=h.date))h=o})});if(h)return h.cat; // même nom déjà classé : même catégorie
+  var T=[normQ(x.cat),normQ(x.sup+" "+x.raw),normQ(x.par)],M=ty==="in"?BQI:BQC;
+  for(var i=0;i<T.length;i++)for(var j=0;j<M.length;j++)if(T[i]&&M[j][0].test(T[i]))return M[j][1];return "Autre";
+}
+function bqDays(a,b){return Math.abs(Math.round((parseYmd(a)-parseYmd(b))/864e5))}
+function bqWords(r){return (normQ(r.label.replace(/^(Échéance|Versement)\s+/,"")).split(/[^a-z0-9]+/).concat(logoSite(r).split(".")[0].split("-"))).filter(function(w){return w.length>2&&!/^(pret|renouvelable|abonnement|carte|par|the|com)$/.test(w)&&!/^\d+$/.test(w)})}
+/* chaque ligne : déjà importée, déjà notée à la main, prélèvement attendu, ou nouvelle */
+function bqMatch(rows){
+  var seen={},have={},used={},out=[],all=[];
+  Object.keys(state.fin).forEach(function(m){state.fin[m].forEach(function(o){if(o.bk)have[o.bk]=1;else all.push({m:m,o:o})})});
+  rows.forEach(function(x){var b=x.d+"|"+x.a.toFixed(2)+"|"+x.raw;seen[b]=(seen[b]||0)+1;x.k=gooHash(b+"|"+seen[b]);x.ty=x.a>0?"in":"out";x.v=Math.round(Math.abs(x.a)*100)/100;x.n=bqName(x);x.w=" "+normQ(x.sup+" "+x.raw).replace(/[^a-z0-9]+/g," ")+" ";var c=/\b(\d{2})\/(\d{2})\/(\d{2})\b/.exec(x.raw);x.d2=c?"20"+c[3]+"-"+c[2]+"-"+c[1]:x.d;x.s=have[x.k]?"old":""});
+  // toutes les paires possibles, de la plus proche à la plus éloignée
+  var P=[];rows.forEach(function(x){if(x.s)return;
+    all.forEach(function(e,i){var o=e.o;if(o.type!==x.ty)return;var df=Math.abs(o.amount-x.v),n=Math.min(bqDays(o.date,x.d),bqDays(o.date,x.d2));if(n>(o.rec?7:4))return;
+      if(df<.011)P.push({x:x,id:"o"+i,s:"dup",o:e,c:n});else if(o.rec&&df<=o.amount*.25&&bqWords({id:o.rec,label:o.label}).some(function(w){return x.w.indexOf(" "+w)>=0}))P.push({x:x,id:"o"+i,s:"dup",o:e,c:n+20})/* prélèvement déjà noté, montant un peu différent */});
+    var m=x.d.slice(0,7);[addMonths(m,-1),m,addMonths(m,1)].forEach(function(mm){prelItems(mm).forEach(function(p){if(p.op||p.skip||p.r.type!==x.ty)return;var n=bqDays(p.date,x.d),df=Math.abs(p.amount-x.v);if(n>7)return;
+      var hit=bqWords(p.r).some(function(w){return x.w.indexOf(" "+w)>=0}),ex=df<.011;if(!(ex&&(hit||p.amount%1||/prlv|prelevement/.test(x.w)))&&!(hit&&df<=p.amount*.25))return;P.push({x:x,id:p.id,s:"rec",p:p,pm:mm,c:n+(ex?0:20)+(hit?0:5)})})})});
+  P.sort(function(a,b){return a.c-b.c}).forEach(function(q){if(q.x.s||used[q.id])return;used[q.id]=1;q.x.s=q.s;q.x.o=q.o;q.x.p=q.p;q.x.pm=q.pm});
+  rows.forEach(function(x){if(!x.s){x.s="new";x.c=bqCat(x,x.ty,x.n)}x.on=x.s==="new"||x.s==="rec"});
+  return rows;
+}
+/* solde du fichier : gardé seulement s'il est cohérent avec les opérations */
+function bqBal(R){
+  var B=R.map(function(x){return x.bal});if(!B.length||B.some(function(v){return !isFinite(v)}))return null;
+  if(B.every(function(v){return Math.abs(v-B[0])<.005}))return B[0];
+  var dn=true,up=true;for(var i=1;i<R.length;i++){if(Math.abs(B[i-1]-R[i-1].a-B[i])>.011)dn=false;if(Math.abs(B[i-1]+R[i].a-B[i])>.011)up=false}
+  return dn?B[0]:up?B[B.length-1]:null;
+}
+function bqErr(t){$("#bq-err").textContent=t||"";$("#bq-err").hidden=!t}
+function bqOpen(){BQ=null;bqErr("");$("#bq-1").hidden=false;$("#bq-2").hidden=true;$("#bq-file").value="";dlgOpen(bqDlg)}
+function bqRead(f){
+  if(!f)return;bqErr("");f.arrayBuffer().then(function(buf){
+    var t=bqDecode(buf),R=/<OFX>|OFXHEADER/i.test(t)?bqOfx(t):bqCsv(t);if(!R.length)throw new Error("Aucune opération trouvée dans ce fichier.");
+    var A={};R.forEach(function(x){(A[x.acc]=A[x.acc]||[]).push(x)});
+    var fd=f.lastModified?new Date(f.lastModified):new Date(),ed=fd.getFullYear()+"-"+pad(fd.getMonth()+1)+"-"+pad(fd.getDate());
+    BQ={A:A,ed:ed>today()?today():ed};bqPick(Object.keys(A).sort(function(a,b){return A[b].length-A[a].length})[0]);
+  }).catch(function(e){bqErr(e&&e.message||"Fichier illisible.")});
+}
+function bqPick(k){
+  BQ.k=k;var R=BQ.A[k],cur=state.settings.bank;BQ.bal=bqBal(R);if(BQ.bal!=null&&(bqDays(BQ.ed,today())>10||(cur&&cur.date>BQ.ed)))BQ.bal=null;
+  BQ.R=bqMatch(R.slice()).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});BQ.sb=BQ.bal!=null;bqErr("");$("#bq-1").hidden=true;$("#bq-2").hidden=false;bqRender();
+}
+function bqRow(x,i){
+  var am='<span class="bq-a'+(x.ty==="in"?" good":"")+'">'+(x.ty==="in"?"+ ":"− ")+eur.format(x.v)+'</span>',nm=x.s==="rec"?x.p.r.label:x.s==="dup"?x.o.o.label:x.n;
+  return '<div class="bq-r'+(x.on||x.s==="dup"?"":" off")+'">'+(x.s==="dup"?"":'<input type="checkbox" data-bq="'+i+'"'+(x.on?" checked":"")+' aria-label="Importer '+esc(nm)+'">')+'<span class="bq-n"><b title="'+esc(x.raw)+'">'+esc(nm)+'</b><small>'+dShort(x.d)+(x.s!=="new"&&normQ(nm)!==normQ(x.n)?" · "+esc(x.n):"")+(x.s==="dup"&&Math.abs(x.o.o.amount-x.v)>.011?" · corrigé, noté "+eur.format(x.o.o.amount):"")+'</small></span>'+
+    (x.s==="new"?'<select data-bc="'+i+'" aria-label="Catégorie de '+esc(nm)+'">'+(cats(x.ty).indexOf(x.c)<0?[x.c]:[]).concat(cats(x.ty)).map(function(c){return '<option'+(c===x.c?" selected":"")+'>'+esc(c)+'</option>'}).join("")+'</select>':"")+am+'</div>';
+}
+function bqRender(){
+  var R=BQ.R,G={"new":[],rec:[],dup:[],old:[]};R.forEach(function(x,i){G[x.s].push(bqRow(x,i))});
+  var ks=Object.keys(BQ.A),dp=G.dup.length+G.old.length,pl=function(n,a,b){return n+" "+(n>1?b:a)};
+  $("#bq-acc").hidden=ks.length<2;$("#bq-acc").innerHTML=ks.length<2?"":'<label for="bq-as">Compte<select id="bq-as">'+ks.map(function(k){var a=BQ.A[k];return '<option value="'+esc(k)+'"'+(k===BQ.k?" selected":"")+'>'+esc(a[0].al||"Compte")+" ("+pl(a.length,"opération","opérations")+")</option>"}).join("")+'</select></label>';
+  $("#bq-sum").innerHTML='<div><b>'+G["new"].length+'</b><small>'+(G["new"].length>1?"nouvelles":"nouvelle")+'</small></div><div><b>'+G.rec.length+'</b><small>'+(G.rec.length>1?"prélèvements reconnus":"prélèvement reconnu")+'</small></div><div><b>'+dp+'</b><small>déjà '+(dp>1?"notées":"notée")+'</small></div>';
+  $("#bq-list").innerHTML=(G.rec.length?'<h4>Prélèvements reconnus</h4>'+G.rec.join(""):"")+(G["new"].length?'<h4>Nouvelles opérations</h4>'+G["new"].join(""):"")+(G.dup.length?'<details><summary>'+pl(G.dup.length,"opération déjà notée","opérations déjà notées")+'</summary>'+G.dup.join("")+'</details>':"")+(!G["new"].length&&!G.rec.length?'<p class="note">Tout ce relevé est déjà dans ton dashboard.</p>':"");
+  $("#bq-bl").hidden=BQ.bal==null;if(BQ.bal!=null)$("#bq-bt").textContent="Mettre mon solde à "+eur.format(BQ.bal);$("#bq-b").checked=BQ.sb;bqBtn();
+}
+function bqBtn(){var n=BQ.R.filter(function(x){return x.on}).length,b=$("#bq-go");b.textContent=n?"Importer "+n+" opération"+(n>1?"s":""):BQ.sb?"Mettre le solde à jour":"Rien à importer";b.disabled=!n&&!BQ.sb}
+function bqGo(){
+  var T={},n=0,S=state.settings,o0={fin:structuredClone(state.fin),bank:S.bank,log:S.bankLog},put=function(m,o){(state.fin[m]=state.fin[m]||[]).push(o);T[m]=1};
+  BQ.R.forEach(function(x){
+    if(x.s==="dup"){x.o.o.bk=x.k;x.o.o.amount=x.v;T[x.o.m]=1;return}if(!x.on)return;n++;
+    if(x.s==="rec")put(x.pm,{id:x.p.id,date:x.d.slice(0,7)===x.pm?x.d:x.d<x.pm?x.pm+"-01":x.pm+"-"+pad(daysIn(x.pm)),label:x.p.r.label,amount:x.v,type:x.ty,cat:x.p.r.cat,rec:x.p.r.id,bk:x.k});
+    else if(x.s==="new")put(x.d.slice(0,7),{id:newId(),date:x.d,label:x.n,amount:x.v,type:x.ty,cat:x.c,bk:x.k})});
+  if(BQ.sb&&BQ.bal!=null){S.bank={amount:Math.round(BQ.bal*100)/100,date:BQ.ed,at:Date.now()};bankLogAdd()}
+  var ks=Object.keys(T);ks.forEach(function(m){persist("fin-"+m)});persist("settings");dlgClose(bqDlg);renderFin();renderHome();
+  toast(n?n+(n>1?" opérations importées.":" opération importée."):"Solde mis à jour.",function(){state.fin=o0.fin;if(o0.bank)S.bank=o0.bank;else delete S.bank;if(o0.log)S.bankLog=o0.log;else delete S.bankLog;ks.forEach(function(m){persist("fin-"+m)});persist("settings");renderFin();renderHome()});
+}
+$("#bq-open").addEventListener("click",bqOpen);$("#bq-close").addEventListener("click",function(){dlgClose(bqDlg)});
+$("#bq-pick").addEventListener("click",function(){$("#bq-file").click()});$("#bq-file").addEventListener("change",function(){bqRead(this.files[0]);this.value=""});
+$("#bq-back").addEventListener("click",bqOpen);$("#bq-go").addEventListener("click",bqGo);
+["dragover","drop"].forEach(function(k){bqDlg.addEventListener(k,function(e){e.preventDefault();if(k==="drop")bqRead(e.dataTransfer.files[0])})});
+bqDlg.addEventListener("change",function(e){var t=e.target;if(t.id==="bq-as")bqPick(t.value);else if(t.id==="bq-b"){BQ.sb=t.checked;bqBtn()}else if(t.dataset.bq){BQ.R[+t.dataset.bq].on=t.checked;t.closest(".bq-r").classList.toggle("off",!t.checked);bqBtn()}
+  else if(t.dataset.bc){var x=BQ.R[+t.dataset.bc];x.c=t.value;BQ.R.forEach(function(y,i){if(y!==x&&y.s==="new"&&y.ty===x.ty&&y.n===x.n){y.c=x.c;var el=$('#bq-list [data-bc="'+i+'"]');if(el)el.value=x.c}})}});
 /* ---------- sous-navigation par espace ---------- */
 Object.keys(GRP).forEach(function(g){
   var T=GRP[g];if(T.length<2)return;
