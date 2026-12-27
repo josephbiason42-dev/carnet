@@ -1418,6 +1418,35 @@ body.m2{font-weight:500; letter-spacing:.012em} small,.note,.k-lbl,.sub,.m2-afte
 .goo-n input{width:100%; margin:0; padding:2px 6px; min-height:0; border:1px solid transparent; background:none; box-shadow:none; border-radius:8px; font-weight:600; color:var(--ink); text-overflow:ellipsis} .goo-n input:hover,.goo-n input:focus{border-color:var(--line); background:rgba(0,0,0,.25)}
 .goo-r.off .goo-c,.goo-r.off .goo-n{opacity:.55} .goo-s{flex:none; width:40px; height:24px; padding:0; border:0; border-radius:99px; background:rgba(255,255,255,.16); position:relative; cursor:pointer; transition:background .2s} .goo-s::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .2s} .goo-s[aria-checked=true]{background:#7c5cff} .goo-s[aria-checked=true]::after{transform:translateX(16px)}
 button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
+/* Planning : semaine entière à l'écran, journée en liste sur téléphone */
+.pw-sum{flex:1; display:flex; align-items:center; justify-content:center; gap:28px} .pw-sum[hidden]{display:none} .pw-s{display:flex; align-items:center; gap:9px; white-space:nowrap} .pw-s b{font-weight:600} .pw-s small{color:var(--muted); font-size:.82rem} .pw-s .ps-bar{width:96px; height:6px; margin:0; background:rgba(255,255,255,.1)} .pw-s .ps-bar i{background:linear-gradient(90deg,#6d47f0,#a48bff); transition:width .6s} .pw-s .ps-dots{margin:0}
+#pl-week .pg{display:grid; grid-template-columns:38px repeat(7,minmax(0,1fr)); gap:8px; align-items:end; background:none; border:0; border-radius:0; box-shadow:none; overflow:visible}
+#pl-week .pg-axis{padding-bottom:8px} .pg-ab span,.pg-ab span:first-child,.pg-ab span:last-child{right:4px; transform:translateY(-50%); font-weight:500; font-size:.72rem}
+#pl-week .pg-col{border:1px solid rgba(255,255,255,.07); border-top-color:rgba(255,255,255,.13); border-radius:20px; background:var(--pan); overflow:hidden; padding-bottom:8px; transition:border-color .2s}
+#pl-week .pg-col:hover{border-color:rgba(255,255,255,.18)} #pl-week .pg-col.today{border-color:rgba(124,92,255,.7); background:linear-gradient(180deg,rgba(124,92,255,.2),rgba(124,92,255,.04) 45%),#141418}
+#pl-week .pg-col.off{background:rgba(255,255,255,.022); border-color:rgba(255,255,255,.05)} #pl-week .pg-col.off.today{border-color:rgba(124,92,255,.7)} #pl-week .pg-col.off .pg-body{background-color:transparent}
+#pl-week .pg-col.past .pg-body,#pl-week .pg-col.past .pg-dh,#pl-week .pg-col.past .pg-ad{opacity:.5}
+#pl-week .pg-head{height:56px; border:0} #pl-week .pg-dh{flex-direction:row; align-items:center; justify-content:flex-start; gap:9px; padding:8px 12px} #pl-week .pg-dh>b{font-size:1.5rem; font-weight:500; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums} #pl-week .pg-dh>span{display:flex; flex-direction:column; min-width:0; line-height:1.25} #pl-week .pg-dh small{font-size:.8rem; font-weight:600; color:var(--ink); white-space:nowrap} #pl-week .pg-dh em{font-style:normal; font-size:.74rem; color:var(--muted); white-space:nowrap} #pl-week .off .pg-dh em{color:var(--good)}
+#pl-week .pg-add{background:#2a2a31; color:var(--ink)}
+#pl-week .pg-ad{position:static; padding:0 5px 2px; box-sizing:border-box; overflow:hidden; gap:2px; display:flex; flex-direction:column} #pl-week .pg-adc{height:22px; line-height:18px; padding:2px 8px; border-radius:7px; border:0; font-size:.74rem; font-weight:600; background:color-mix(in srgb,var(--pc) 24%,#1b1b20)}
+#pl-week .pg-body{background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 1px,transparent 1px var(--pph))}
+#pl-week .pg-b{border:0; border-radius:10px; background:color-mix(in srgb,var(--pc) 27%,#1b1b20); box-shadow:inset 3px 0 0 var(--pc); transition:filter .15s,transform .15s} #pl-week .pg-b:hover{filter:brightness(1.18); z-index:4} #pl-week .pg-b.pt-work{background:linear-gradient(165deg,#6a49ec,#4a2fb8); box-shadow:none} #pl-week .pg-b.ov{z-index:2; box-shadow:inset 3px 0 0 var(--pc),0 0 0 2px #4d32bd} #pl-week .past .pg-b.pt-work{background:#3a2c78}
+#pl-week .pg-bb{padding:5px 8px 5px 10px; gap:0} #pl-week .pg-bt{font-size:.8rem; font-weight:600} #pl-week .pg-bh{font-size:.74rem; font-weight:500; color:#e4e0f5; opacity:.9; flex:none} #pl-week .pg-ck~*{padding-right:26px} #pl-week .pg-b:has(.pg-ck) .pg-bb{padding-right:26px}
+#pl-week .pg-b:not(.xs) .pg-bt{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical} #pl-week .pg-b.one .pg-bt{-webkit-line-clamp:1} #pl-week .pg-b.xs .pg-bb{flex-direction:row; align-items:center; justify-content:flex-start; gap:6px; padding-top:0; padding-bottom:0} #pl-week .pg-b.xs .pg-bt{min-width:0; flex:0 1 auto} #pl-week .pg-b.xs .pg-bh{display:inline} #pl-week .pg-b.xs.nar .pg-bh{display:none}
+#pl-week .pg-trip,#pl-week button.pg-trip{all:unset; box-sizing:border-box; position:absolute; left:10px; right:6px; background:none; border:0; border-left:2px dotted rgba(164,139,255,.55); border-radius:0; display:flex; align-items:center; pointer-events:none} #pl-week button.pg-trip{pointer-events:auto; cursor:pointer} #pl-week button.pg-trip:hover span{color:var(--ink)} #pl-week .pg-trip span{font-size:.72rem; font-weight:500; color:var(--muted); padding:0 0 0 8px}
+#pl-week .pg-now{background:#fff; box-shadow:0 0 10px rgba(164,139,255,.9); z-index:3} #pl-week .pg-now::before{background:#fff; left:2px}
+#pl-week .pg-empty{inset:5px; padding:0; justify-content:center; border:1px dashed rgba(255,255,255,.12)} .pg-gh{position:absolute; left:5px; right:5px; box-sizing:border-box; border-radius:10px; border:1px dashed rgba(164,139,255,.6); background:rgba(124,92,255,.14); color:#cfc2ff; font-size:.74rem; padding:4px 9px; pointer-events:none; overflow:hidden}
+@keyframes plIn{from{opacity:0; transform:translateX(var(--dx,26px))}} .pg.plfw .pg-col,.pg.plbk .pg-col,.dj.plfw>*,.dj.plbk>*{animation:plIn .38s cubic-bezier(.2,.8,.2,1) backwards; animation-delay:calc(var(--i,0)*28ms)} .pg.plbk,.dj.plbk{--dx:-26px}
+#pl-week .pg-trip i{font-style:normal; white-space:pre}
+@media (max-width:1000px){#pl-week .pg-trip i{display:none} #pl-week .pg-bb{padding-left:8px; padding-right:4px}}
+@media (max-width:1120px){#pl-week .pg{gap:5px} #pl-week .pg-dh{padding:8px; gap:7px} #pl-week .pg-dh>b{font-size:1.25rem}}
+@media (max-width:760px){.pw-sum{gap:18px; justify-content:space-between; padding:2px 6px} #pl-week .pg-head{height:auto; padding:0 0 8px} #pl-week .pg-dh{padding:2px 4px} #pl-week .pg-add{opacity:1; right:0}
+.dj{background:var(--pan); border:1px solid rgba(255,255,255,.07); border-top-color:rgba(255,255,255,.13); border-radius:24px; padding:14px; display:flex; flex-direction:column; gap:8px; overflow:hidden} .dj-ad{display:flex; flex-direction:column; gap:5px} #pl-week .dj-ad .pg-adc{height:30px; line-height:26px; padding:2px 12px; font-size:.86rem; border-radius:10px}
+.dj-r{display:flex; align-items:stretch; gap:10px; position:relative} .dj-h{width:46px; flex:none; display:flex; flex-direction:column; justify-content:center; font-variant-numeric:tabular-nums} .dj-h b{font-weight:600; font-size:.92rem} .dj-h small{color:var(--muted); font-size:.8rem}
+.dj-b{all:unset; box-sizing:border-box; flex:1; min-width:0; min-height:54px; padding:9px 40px 9px 14px; border-radius:14px; display:flex; flex-direction:column; justify-content:center; font-weight:600; cursor:pointer; background:color-mix(in srgb,var(--pc) 27%,#1b1b20); box-shadow:inset 3px 0 0 var(--pc)} .dj-b small{font-weight:500; color:#d5d5dd} .pt-work .dj-b{background:linear-gradient(165deg,#6a49ec,#4a2fb8); box-shadow:none} .dj-b:focus-visible{outline:2px solid #fff} .dj-r.done{opacity:.55} .dj-r.done .dj-b span{text-decoration:line-through}
+.dj-r .pg-ck{top:50%; right:12px; transform:translateY(-50%); width:22px; height:22px} .dj-r.done .pg-ck{background:var(--pc)}
+.dj-t{all:unset; display:flex; gap:10px; color:var(--muted); font-size:.86rem; padding:2px 0} .dj-t b{width:46px; font-weight:500; font-variant-numeric:tabular-nums} .dj-t span{border-left:2px dotted rgba(164,139,255,.55); padding-left:12px} .dj-e{margin:6px 4px 10px; color:var(--muted)}}
+@media (prefers-reduced-motion:reduce){.pg .pg-col,.dj>*{animation:none!important}}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -1456,6 +1485,7 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
         <div class="pl-ttl"><h2 id="pl-label">Semaine</h2><small id="pl-sub"></small></div>
         <button type="button" class="pl-arr" id="pl-next" aria-label="Semaine suivante">›</button>
       </div>
+      <div class="pw-sum" id="pl-stats"></div>
       <div class="pl-acts">
         <button class="ghost sm" type="button" id="pl-today" hidden>Aujourd'hui</button>
         <button class="primary sm" type="button" id="pl-hours">Mes horaires</button>
@@ -1476,10 +1506,8 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
       <p class="note">Colle ton planning Boulanger ou saisis tes journées : le Dashboard place ensuite tes séances de sport et calcule ton heure de départ.</p></div>
       <button class="primary" type="button" id="pl-hint-btn">Saisir mes horaires</button>
     </div>
-    <div class="pl-sum" id="pl-stats"></div>
     <div class="pl-strip" id="pl-strip" role="tablist" aria-label="Jours de la semaine"></div>
     <div class="pg-wrap" id="pl-week"></div>
-    <p class="note pl-tip">Touche un créneau vide pour ajouter un bloc, un bloc pour le modifier, le rond pour le cocher.</p>
     <details class="panel" id="pl-cfg">
       <summary><h3>Réglages du planning</h3></summary>
       <div class="grid">
@@ -2505,6 +2533,7 @@ function setTab(t){
   var gg=grpOf(t);if(gg)ui.lastIn[gg]=t;
   document.querySelectorAll(".sbtn").forEach(function(b){b.classList.toggle("on",b.dataset.grp?b.dataset.grp===gg:b.dataset.go===t)});
   document.querySelectorAll(".gnav button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.gt===t&&(!b.dataset.p||b.dataset.p===(ui.finPane==="charges"?"charges":"month"))?"true":"false")});
+  if(t==="plan"&&plui.week){plui.seen="";renderPlan()}
   routeSync(t);m2Sync();if(typeof sbSync==="function")sbSync(true);
 }
 /* l'onglet ouvert est dans l'adresse (#fin, #cal…) : le geste retour et l'actualisation gardent le bon module */
@@ -4918,56 +4947,71 @@ function renderPlan(){
   if(!plui.sel||days.indexOf(plui.sel)<0)plui.sel=days.indexOf(t)>=0?t:days[0];
   $("#pl-label").textContent=weekLabel(w);$("#pl-sub").textContent=weekSub(w);
   $("#pl-today").hidden=w===monday(t);
-  var hours=0,offs=[],sp=0,spd=0,filled=0;
-  days.forEach(function(d){var D=pday(d);if(!D)return;if(D.kind)filled++;hours+=workH(D);if(D.kind==="off"||D.kind==="leave")offs.push(wdShort(d).toLowerCase());
+  var hours=0,sp=0,spd=0,filled=0;
+  days.forEach(function(d){var D=pday(d);if(!D)return;if(D.kind)filled++;hours+=workH(D);
     (D.blocks||[]).forEach(function(b){if(b.t==="sport"){sp++;if(b.done)spd++}})});
   $("#pl-hint").hidden=filled>0;
   var anyB=days.some(function(d){var D=pday(d);return (D&&D.blocks&&D.blocks.length)||gooDay(d).length||gooDay(d,true).length}),blank=!filled&&!anyB;
-  $("#pl-week").hidden=blank;$("#pl-strip").style.visibility=blank?"hidden":"";$(".pl-tip").hidden=blank;if(blank)$("#pl-strip").style.display="none";else $("#pl-strip").style.display="";
+  $("#pl-week").hidden=blank;$("#pl-strip").style.visibility=blank?"hidden":"";if(blank)$("#pl-strip").style.display="none";else $("#pl-strip").style.display="";
   var ct=plContract(),pct=Math.min(100,hours/ct*100),over=hours-ct,goal=Math.max(sp,cfg.n),dots="";
   for(var k=0;k<goal;k++)dots+='<i class="'+(k<spd?"on":k<sp?"plan":"")+'"></i>';
-  var nx=plNext();
   $("#pl-stats").hidden=!filled;
-  $("#pl-stats").innerHTML=!filled?"":'<div class="ps"><small>Heures</small><b>'+nf1.format(hours)+'<span class="u"> / '+nf1.format(ct)+' h</span></b><span class="ps-bar"><i style="width:'+pct.toFixed(0)+'%"></i></span>'+(over>0.05?'<em>+'+nf1.format(over)+' h en plus</em>':'')+'</div>'+
-    '<div class="ps"><small>Repos</small><b>'+offs.length+'</b><em>'+(offs.length?esc(offs.join(", ")):"aucun jour")+'</em></div>'+
-    '<div class="ps"><small>Sport</small><b>'+spd+'<span class="u"> / '+goal+'</span></b><span class="ps-dots">'+dots+'</span></div>'+
-    '<div class="ps ps-next"><small>À venir</small>'+(nx?'<b class="ps-nt"><span class="pl-dot '+PT[nx.b.t].c+'"'+(nx.b.col?' style="--pc:'+nx.b.col+'"':"")+'></span>'+esc(nx.b.label||PT[nx.b.t].n)+'</b><em>'+cap(relDay(nx.i,nx.d))+' à '+esc(nx.b.start)+'</em>':'<b class="ps-nt muted">Rien de prévu</b>')+'</div>';
+  $("#pl-stats").innerHTML=!filled?"":'<div class="pw-s"><span class="ps-bar"><i style="width:'+pct.toFixed(0)+'%"></i></span><b>'+nf1.format(hours)+' h</b><small>sur '+nf1.format(ct)+' h</small></div>'+(goal?'<div class="pw-s"><span class="ps-dots">'+dots+'</span><small>Sport</small></div>':"");
   // bandeau des jours
   $("#pl-strip").innerHTML=days.map(function(d){var D=pday(d),hasSp=D&&(D.blocks||[]).some(function(b){return b.t==="sport"});
     return '<button type="button" role="tab" class="pp'+(d===t?" today":"")+(d===plui.sel?" sel":"")+'" data-sel="'+d+'" aria-selected="'+(d===plui.sel)+'"><small>'+wdShort(d)+'</small><b>'+parseYmd(d).getDate()+'</b>'+miniBar(d,6*60,23*60)+'<span class="pp-sp'+(hasSp?" on":"")+'"></span></button>'}).join("");
-  // grille horaire
-  var R=plRange(days),lo=R[0],hi=R[1],PPH=window.innerWidth<760?54:46,H=(hi-lo)/60*PPH,cm=plCommute(),now=new Date(),nm=now.getHours()*60+now.getMinutes();
-  var y=function(m){return ((m-lo)/60*PPH).toFixed(1)};
-  var ax='';for(var hh=lo;hh<=hi;hh+=60)ax+='<span style="top:'+y(hh)+'px">'+(hh/60)+' h</span>';
-  var cols=days.map(function(d){
-    var D=pday(d),it=dayItemsP(d),kind=D&&D.kind,b="";
-    plLanes(it);
-    if(kind==="work")(D.shifts&&D.shifts.length?D.shifts:[[D.start,D.end]]).forEach(function(x,i,a){var a0=tmin(x[0]),e0=tmin(x[1]);if(a0==null||e0==null)return;
-      if(i===0){var tg=tripGet(d,"go"),pg=trPick(tg);
-        if(pg){var s1=navT(pg.dep).m,e1=navT(pg.arr).m;b+='<button type="button" class="pg-trip rt" data-trip="'+d+'|go" style="top:'+y(s1)+'px;height:'+Math.max(18,(e1-s1)/60*PPH-2).toFixed(1)+'px"><span><b>Départ '+tfmt(s1)+'</b> · '+esc(trModes(pg))+'</span></button>'}
-        else if(cm)b+='<div class="pg-trip" style="top:'+y(a0-cm)+'px;height:'+(cm/60*PPH).toFixed(1)+'px"><span>Départ '+tfmt(a0-cm)+'</span></div>'}
-      if(i===a.length-1){var tb=tripGet(d,"back"),pb=trPick(tb);
-        if(pb){var s2=navT(pb.dep).m,e2=navT(pb.arr).m;b+='<button type="button" class="pg-trip rt" data-trip="'+d+'|back" style="top:'+y(Math.max(e0,s2-10))+'px;height:'+Math.max(18,(e2-Math.max(e0,s2-10))/60*PPH-2).toFixed(1)+'px"><span><b>Retour '+tfmt(s2)+'</b> · arrivée '+tfmt(e2)+'</span></button>'}
-        else if(cm)b+='<div class="pg-trip" style="top:'+y(e0)+'px;height:'+(cm/60*PPH).toFixed(1)+'px"><span>Retour '+tfmt(e0+cm)+'</span></div>'}});
-    it.forEach(function(x){
-      var hpx=(x._e-x._s)/60*PPH,pos='top:'+y(x._s)+'px;height:'+Math.max(22,hpx-2).toFixed(1)+'px;left:calc('+(x._l/x._n*100).toFixed(2)+'% + 2px);width:calc('+(100/x._n).toFixed(2)+'% - 4px)',sz=hpx<30?" xs":hpx<44?" s":"";
-      var tm=esc(x.start)+(x.end?"–"+esc(x.end):"");
-      if(x.t==="work")b+='<button type="button" class="pg-b pt-work'+sz+'" data-wk="'+d+'" style="'+pos+'"><span class="pg-bt">Travail</span><span class="pg-bh">'+tm+(D.pause&&!(D.shifts&&D.shifts.length>1)?' · pause '+durTxt(+D.pause):'')+'</span></button>';
-      else if(x.goo)b+='<button type="button" class="pg-b pt-goo'+sz+'" data-goo="'+esc(gooTxt(x,d))+'" style="--pc:'+x.col+';'+pos+'"><span class="pg-bt">'+esc(x.label)+'</span><span class="pg-bh">'+tm+'</span></button>';
-      else b+='<div class="pg-b '+PT[x.t].c+sz+(x.done?" done":"")+'" style="'+pos+'"><button type="button" class="pg-bb" data-blk="'+esc(x.id)+'" data-d="'+d+'"><span class="pg-bt">'+esc(x.label||PT[x.t].n)+'</span><span class="pg-bh">'+tm+'</span></button><button type="button" class="pg-ck" data-tog="'+esc(x.id)+'" data-d="'+d+'" aria-label="'+(x.done?"Marquer comme non fait":"Marquer comme fait")+'" aria-pressed="'+!!x.done+'"></button></div>';
-    });
-    var ad=(D?(D.blocks||[]).filter(function(x){return x.allDay}):[]).concat(gooDay(d,true));
-    if(ad.length)b+='<div class="pg-ad">'+ad.map(function(x){if(x.goo)return '<button type="button" class="pg-adc pt-goo" style="--pc:'+x.col+'" data-goo="'+esc(gooTxt(x,d))+'">'+esc(x.label)+'</button>';return '<button type="button" class="pg-adc '+PT[x.t].c+'" data-blk="'+esc(x.id)+'" data-d="'+d+'">'+esc(x.label||PT[x.t].n)+'</button>'}).join("")+'</div>';
-    if(!kind&&!it.length)b+='<button type="button" class="pg-empty'+(ad.length?" low":"")+'" data-day="'+d+'"><span>+</span>Saisir la journée</button>';
-    else if(kind&&kind!=="work")b+='<span class="pg-off">'+(kind==="off"?"Repos":"Congé")+'</span>';
-    if(d===t&&nm>=lo&&nm<=hi)b+='<span class="pg-now" style="top:'+y(nm)+'px"></span>';
-    var st=!kind?'<span class="muted">À saisir</span>':kind==="work"?esc(D.start&&D.end?D.start+"–"+D.end:"?")+' <span class="muted">· '+nf1.format(workH(D))+' h</span>':'<span class="ok">'+(kind==="off"?"Repos":"Congé")+'</span>';
-    return '<div class="pg-col'+(d===t?" today":"")+(d===plui.sel?" sel":"")+(kind&&kind!=="work"?" off":"")+'"><div class="pg-head"><button type="button" class="pg-dh" data-day="'+d+'" aria-label="Modifier la journée"><b><span class="pg-wd">'+wdShort(d)+'</span><span class="pg-wl">'+cap(parseYmd(d).toLocaleDateString("fr-FR",{weekday:"long"}))+'</span> '+parseYmd(d).getDate()+'</b><span class="pg-st">'+st+'</span></button><button type="button" class="pg-add" data-add="'+d+'" aria-label="Ajouter un bloc">+</button></div>'+
-      '<div class="pg-body" data-body="'+d+'" style="height:'+H.toFixed(0)+'px;--pph:'+PPH+'px">'+b+'</div></div>';
-  }).join("");
-  $("#pl-week").innerHTML='<div class="pg"><div class="pg-axis"><div class="pg-hs"></div><div class="pg-ab" style="height:'+H.toFixed(0)+'px">'+ax+'</div></div><div class="pg-cols">'+cols+'</div></div>';
-  $("#pl-week").dataset.lo=lo;$("#pl-week").dataset.pph=PPH;
+  var ph=window.innerWidth<760,W=$("#pl-week"),k2=w+(ph?plui.sel:""),mv=plui.seen!==k2?(plui.seen&&k2<plui.seen?" plbk":" plfw"):"";plui.seen=k2;
+  W.innerHTML=ph?plDay(plui.sel):plGrid(days,mv);
+  if(ph&&mv)W.firstChild.className+=mv;
 }
+/* départ et retour : [début, fin, texte, itinéraire à ouvrir] */
+function plTrips(d){
+  var D=pday(d),cm=plCommute(),out=[];if(!D||D.kind!=="work")return out;
+  var S=(D.shifts&&D.shifts.length?D.shifts:[[D.start,D.end]]),a0=tmin(S[0][0]),e0=tmin(S[S.length-1][1]);
+  if(a0!=null&&tmin(S[0][1])!=null){var p=trPick(tripGet(d,"go"));if(p)out.push([navT(p.dep).m,navT(p.arr).m,"Départ "+tfmt(navT(p.dep).m),d+"|go"]);else if(cm)out.push([a0-cm,a0,"Départ "+tfmt(a0-cm),""])}
+  if(e0!=null&&tmin(S[S.length-1][0])!=null){var q=trPick(tripGet(d,"back"));if(q)out.push([Math.max(e0,navT(q.dep).m-10),navT(q.arr).m,"Retour "+tfmt(navT(q.arr).m),d+"|back"]);else if(cm)out.push([e0,e0+cm,"Retour "+tfmt(e0+cm),""])}
+  return out;
+}
+function plAllDay(d){var D=pday(d);return (D?(D.blocks||[]).filter(function(x){return x.allDay}):[]).concat(gooDay(d,true))}
+function plAdc(x,d){return '<button type="button" class="pg-adc '+PT[x.t].c+'"'+(x.goo?' style="--pc:'+x.col+'" data-goo="'+esc(gooTxt(x,d))+'"':' data-blk="'+esc(x.id)+'" data-d="'+d+'"')+'>'+esc(x.label||PT[x.t].n)+'</button>'}
+function plAct(x,d){return x.t==="work"?'data-wk="'+d+'"':x.goo?'data-goo="'+esc(gooTxt(x,d))+'"':'data-blk="'+esc(x.id)+'" data-d="'+d+'"'}
+function plCk(x,d){return x.t==="work"||x.goo?"":'<button type="button" class="pg-ck" data-tog="'+esc(x.id)+'" data-d="'+d+'" aria-label="'+(x.done?"Marquer comme non fait":"Marquer comme fait")+'" aria-pressed="'+!!x.done+'"></button>'}
+function plHead(d,ph){
+  var D=pday(d),k=D&&D.kind,t=today(),st=!k?"À saisir":k==="work"?nf1.format(workH(D))+" h":k==="off"?"Repos":"Congé";
+  return '<div class="pg-head"><button type="button" class="pg-dh" data-day="'+d+'" aria-label="Modifier la journée"><b>'+parseYmd(d).getDate()+'</b><span><small>'+(d===t?(ph||window.innerWidth>=1240?"Aujourd\'hui":"Auj."):ph?cap(parseYmd(d).toLocaleDateString("fr-FR",{weekday:"long"})):wdShort(d))+'</small><em>'+st+'</em></span></button><button type="button" class="pg-add" data-add="'+d+'" aria-label="Ajouter un bloc">+</button></div>';
+}
+/* ordinateur : la semaine entière tient dans l'écran */
+function plGrid(days,mv){
+  var t=today(),R=plRange(days),lo=R[0],hi=R[1],W=$("#pl-week"),top=W.getBoundingClientRect().top+window.scrollY,nAd=Math.min(3,Math.max.apply(null,days.map(function(d){return plAllDay(d).length})));
+  if(top<60)top=100;
+  var PPH=Math.max(27,Math.min(58,(window.innerHeight-top-58-(nAd?nAd*24+6:0)-34)/((hi-lo)/60))),H=(hi-lo)/60*PPH,now=new Date(),nm=now.getHours()*60+now.getMinutes(),y=function(m){return ((m-lo)/60*PPH).toFixed(1)};
+  W.dataset.lo=lo;W.dataset.pph=PPH;
+  var ax="",sp=PPH<36?120:60;for(var h=lo;h<=hi;h+=sp)ax+='<span style="top:'+y(h)+'px">'+(h/60)+' h</span>';
+  return '<div class="pg'+mv+'"><div class="pg-axis"><div class="pg-ab" style="height:'+H.toFixed(0)+'px">'+ax+'</div></div>'+days.map(function(d,i){
+    var D=pday(d),it=dayItemsP(d),kind=D&&D.kind,b="",wk=it.filter(function(x){return x.t==="work"}),ot=it.filter(function(x){return x.t!=="work"});
+    plLanes(wk);plLanes(ot);
+    plTrips(d).forEach(function(x){var tag=x[3]?"button":"span";b+='<'+tag+(x[3]?' type="button" data-trip="'+x[3]+'"':"")+' class="pg-trip" style="top:'+y(Math.max(lo,x[0]))+'px;height:'+Math.max(16,(Math.min(hi,x[1])-Math.max(lo,x[0]))/60*PPH).toFixed(1)+'px"><span>'+x[2].replace(" "," </i>").replace(/^/,"<i>")+'</span></'+tag+'>'});
+    wk.concat(ot).forEach(function(x){
+      var over=x.t!=="work"&&wk.some(function(o){return o._s<x._e&&o._e>x._s}),L=over?34:0,w=100-L,hp=Math.max(20,(x._e-x._s)/60*PPH-3),sz=hp<41?" xs":hp<58?" one":"";
+      b+='<div class="pg-b '+PT[x.t].c+sz+(over?" ov":"")+(x.done?" done":"")+(x._n>1||over||(sz===" xs"&&(x.label||"").length>11)?" nar":"")+'" style="'+(x.col?"--pc:"+x.col+";":"")+'top:'+y(x._s)+'px;height:'+hp.toFixed(1)+'px;left:calc('+(L+x._l/x._n*w).toFixed(2)+'% + 5px);width:calc('+(w/x._n).toFixed(2)+'% - '+(over?13:10)+'px)"><button type="button" class="pg-bb" '+plAct(x,d)+' title="'+esc((x.label||PT[x.t].n)+", "+x.start+(x.end?"–"+x.end:""))+'"><span class="pg-bt">'+esc(x.label||PT[x.t].n)+'</span><span class="pg-bh">'+esc(x.start)+(sz===" xs"||!x.end?"":"–"+esc(x.end))+'</span></button>'+plCk(x,d)+'</div>'});
+    if(!kind&&!it.length)b+='<button type="button" class="pg-empty" data-day="'+d+'">Saisir la journée</button>';
+    if(d===t&&nm>=lo&&nm<=hi)b+='<span class="pg-now" style="top:'+y(nm)+'px"></span>';
+    return '<div class="pg-col'+(d===t?" today":d<t?" past":"")+(kind&&kind!=="work"?" off":"")+'" style="--i:'+i+'">'+plHead(d)+(nAd?'<div class="pg-ad" style="height:'+(nAd*24+2)+'px">'+plAllDay(d).slice(0,3).map(function(x){return plAdc(x,d)}).join("")+'</div>':"")+
+      '<div class="pg-body" data-body="'+d+'" style="height:'+H.toFixed(0)+'px;--pph:'+PPH.toFixed(2)+'px">'+b+'</div></div>';
+  }).join("")+'</div>';
+}
+/* téléphone : la journée en liste, sans heures vides */
+function plDay(d){
+  var ad=plAllDay(d),it=dayItemsP(d),D=pday(d),tr=plTrips(d),L=it.map(function(x){return {m:tmin(x.start)||0,x:x}}).concat(tr.map(function(x,i){return {m:x[0]+(i?.5:0),tr:x}})).sort(function(a,b){return a.m-b.m});
+  return '<div class="dj">'+plHead(d,true)+(ad.length?'<div class="dj-ad">'+ad.map(function(x){return plAdc(x,d)}).join("")+'</div>':"")+(L.length?L.map(function(o,i){
+    if(o.tr){var tag=o.tr[3]?"button":"div";return '<'+tag+(o.tr[3]?' type="button" data-trip="'+o.tr[3]+'"':"")+' class="dj-t" style="--i:'+i+'"><b>'+o.tr[2].split(" ")[1]+'</b><span>'+o.tr[2].split(" ")[0]+'</span></'+tag+'>'}
+    var x=o.x;return '<div class="dj-r '+PT[x.t].c+(x.done?" done":"")+'" style="--i:'+i+(x.col?";--pc:"+x.col:"")+'"><span class="dj-h"><b>'+esc(x.start)+'</b>'+(x.end?'<small>'+esc(x.end)+'</small>':"")+'</span><button type="button" class="dj-b" '+plAct(x,d)+'><span>'+esc(x.label||PT[x.t].n)+'</span>'+(x.loc?'<small>'+esc(x.loc.split("\\n")[0].slice(0,60))+'</small>':"")+'</button>'+plCk(x,d)+'</div>'}).join(""):ad.length?"":'<p class="dj-e">'+(D&&D.kind?"Rien de prévu.":"Journée à saisir.")+'</p>')+'</div>';
+}
+var plRT=0;window.addEventListener("resize",function(){clearTimeout(plRT);plRT=setTimeout(function(){if(ui.tab==="plan"&&!document.querySelector("dialog[open]"))renderPlan()},150)});
+/* survol d'un créneau vide : montre l'heure qui sera ajoutée */
+(function(){var W=$("#pl-week"),g=document.createElement("span");g.className="pg-gh";
+  W.addEventListener("mousemove",function(e){var b=e.target;if(!b.dataset||!b.dataset.body){g.remove();return}var p=+W.dataset.pph,lo=+W.dataset.lo,m=Math.floor((lo+(e.clientY-b.getBoundingClientRect().top)/p*60)/30)*30;g.style.top=(m-lo)/60*p+"px";g.style.height=p-3+"px";g.textContent="+ "+tfmt(m);if(g.parentNode!==b)b.appendChild(g)});
+  W.addEventListener("mouseleave",function(){g.remove()})})();
 $("#pl-prev").addEventListener("click",function(){plui.week=addDays(plui.week,-7);renderPlan()});
 $("#pl-next").addEventListener("click",function(){plui.week=addDays(plui.week,7);renderPlan()});
 $("#pl-today").addEventListener("click",function(){plui.week=monday(today());plui.sel=today();renderPlan()});
@@ -5001,7 +5045,7 @@ function gooLoad(){var K=lsGet("carnet-gcal")||{};GOO.c={};gooL().forEach(functi
 function gooKeep(){var K={};gooL().forEach(function(x){var c=GOO.c[x.id];if(c&&c.at)K[x.id]={k:gooHash(x.u),at:c.at,name:c.name,ev:c.ev}});lsSet("carnet-gcal",Object.keys(K).length?K:null)}
 /* événements du jour ; ceux déjà importés à la main, présents dans deux agendas ou identiques aux horaires de travail ne sont pas répétés */
 function gooDay(d,ad){
-  var L=gooL();if(!L.length)return [];var D=pday(d),B=(D&&D.blocks)||[],S=D&&D.kind==="work"?(D.shifts&&D.shifts.length?D.shifts:[[D.start,D.end]]):[],vu={},out=[];
+  var L=gooL();if(!L.length)return [];var D=pday(d),B=(D&&D.blocks)||[],S=D&&D.kind==="work"?(D.shifts&&D.shifts.length?D.shifts:[[D.start,D.end]]):[],vu={},out=[];if(S.length>1)S=S.concat([[S[0][0],S[S.length-1][1]]]);
   L.forEach(function(x){if(x.off)return;(gooC(x.id).by[d]||[]).forEach(function(e){
     if(!!e.a!==!!ad||B.some(function(b){return b.uid&&b.uid===e.u})||S.some(function(w){return w[0]===e.s&&w[1]===e.e}))return;
     var k=e.u+"|"+(e.s||"");if(e.u&&vu[k])return;vu[k]=1;
