@@ -1,0 +1,1 @@
+corps-m.bin et corps-f.bin : maillages derives du projet MakeHuman (makehumancommunity.org), publies sous licence CC0 1.0 (domaine public).
