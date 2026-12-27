@@ -1484,6 +1484,22 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
 .b3-tl{display:flex; align-items:center; gap:16px; margin-top:14px} .b3-p{all:unset; flex:none; cursor:pointer; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--vio,#7c5cff)} .b3-p:focus-visible{outline:2px solid #fff} .b3-p svg{width:20px; fill:#fff} .b3-p .b,.b3-p.on .a{display:none} .b3-p.on .b{display:block} .b3-d{flex:1; display:flex; justify-content:space-between; position:relative; overflow-x:auto; scrollbar-width:none} .b3-d::before{content:""; position:absolute; left:24px; right:24px; top:10px; height:2px; background:rgba(255,255,255,.12)} .b3-d button{all:unset; cursor:pointer; position:relative; flex:0 0 auto; min-width:52px; text-align:center; font-size:.8rem; color:var(--muted)} .b3-d button i{display:block; width:12px; height:12px; margin:5px auto 6px; border-radius:50%; background:#3a3a44; border:0; transition:background .3s,box-shadow .3s} .b3-d .past i{background:#6d47f0} .b3-d .on{color:#fff} .b3-d .on i{background:#fff; box-shadow:0 0 0 5px rgba(124,92,255,.45)} .b3-d button:focus-visible span{outline:2px solid #fff; border-radius:4px}
 .b3-set{margin-top:16px} .b3-set summary{cursor:pointer} .b3-set .grid{margin:12px 0 0}
 @media (max-width:760px){.b3-s{display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; height:auto; padding-top:min(112vw,470px); min-height:0} #b3-cv,#b3-ln{height:min(112vw,470px); bottom:auto} .b3-l{position:static; width:auto; display:flex; flex-direction:column; gap:4px} .b3-l button{position:static} .b3-l button,.b3-l.r button{text-align:left; padding:8px 10px; background:rgba(255,255,255,.03)} .b3-v{position:static; transform:none; grid-column:1/-1; justify-self:center; order:-1; margin-bottom:6px} .b3-w0{height:470px}}
+/* médicaments : cartes et calendrier */
+.mc-m{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; padding:16px; border-radius:24px; background:var(--pan); border:1px solid rgba(255,255,255,.07); border-top-color:rgba(255,255,255,.13)} .mc-m:has(.mc:nth-child(4)){grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc((100% - 28px)/3); overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none}
+.mc{position:relative; min-width:0; display:flex; flex-direction:column; border-radius:20px; background:linear-gradient(170deg,#262334,#191820); border:1px solid rgba(255,255,255,.08); scroll-snap-align:start; transition:border-color .35s,background .35s} .mc.ok{border-color:rgba(62,207,142,.5); background:linear-gradient(170deg,#1d2b2a,#171b1d)} .mc.late{border-color:rgba(255,90,95,.45)} .mc.off{opacity:.55}
+.mc-b{all:unset; box-sizing:border-box; cursor:pointer; flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; padding:10px 14px 12px; border-radius:20px; transition:transform .15s} .mc-b:active{transform:scale(.985)} .mc-b:disabled{cursor:default} .mc-b:focus-visible,.mc-e:focus-visible,.mc-d:focus-visible,.mk:focus-visible,.mk-r:focus-visible,.mc-a:focus-visible{outline:2px solid #fff; outline-offset:2px}
+.mc-v{display:grid; place-items:center; width:100%; height:168px} .mc-v canvas{width:100%; height:100%; display:block} .mc-b>b{font-size:1.16rem; font-weight:600; overflow-wrap:anywhere} .mc-p{color:var(--muted); font-size:.9rem; line-height:1.45; margin-top:2px}
+.mc-s{display:flex; align-items:center; gap:9px; margin-top:12px; padding:8px 14px; border-radius:12px; background:rgba(255,255,255,.07); font-weight:600; font-size:.9rem} .mc-s i{flex:none; width:18px; height:18px; box-sizing:border-box; border-radius:50%; border:2px solid rgba(255,255,255,.45)} .mc:not(.ok) .mc-b:hover:not(:disabled) .mc-s{background:rgba(124,92,255,.35)} .mc.late .mc-s{color:#ff9d97} .mc.ok .mc-s{background:rgba(62,207,142,.16); color:#7be3b4} .mc.ok .mc-s i,.mk-r.ok em{border-color:#3ecf8e; background:#3ecf8e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101614' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4L18 8'/%3E%3C/svg%3E") center/100%}
+.mc-e{all:unset; cursor:pointer; position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:11px; display:grid; place-items:center; color:var(--muted)} .mc-e:hover{background:rgba(255,255,255,.1); color:#fff} .mc-e svg{width:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round} .mc-n{position:absolute; top:17px; left:16px; font-size:.8rem; color:var(--muted)} .mc-n.low{color:#ffc27a}
+.mc-w{display:flex; justify-content:space-between; padding:10px 14px 14px; border-top:1px solid rgba(255,255,255,.07)} .mc-d{all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; padding:4px 0; text-align:center; border-radius:10px} .mc-d:hover:not(:disabled){background:rgba(255,255,255,.08)} .mc-d:disabled{cursor:default; opacity:.3} .mc-d small{display:block; font-size:.74rem; color:var(--muted); margin-bottom:5px} .mc-d.now small{color:#fff; font-weight:600} .mc-d i{display:block; width:16px; height:16px; margin:0 auto; box-sizing:border-box; border-radius:50%; border:2px solid rgba(255,255,255,.3)} .mc-d.ok i{background:#3ecf8e; border-color:#3ecf8e} .mc-d.part i{background:linear-gradient(90deg,#3ecf8e 50%,transparent 50%); border-color:#3ecf8e}
+button.mc-a{all:unset; box-sizing:border-box; cursor:pointer; min-height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border-radius:20px; border:1.5px dashed rgba(255,255,255,.14); color:var(--muted); font-size:.94rem} .mc-a:hover{border-color:rgba(164,139,255,.6); color:#cfc2ff} .mc-a span{width:48px; height:48px; border-radius:15px; display:grid; place-items:center; background:rgba(255,255,255,.07); font-size:1.5rem}
+.mc-f{display:block; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle at 35% 28%,#fff8,transparent 45%),linear-gradient(90deg,var(--a) 50%,var(--b) 50%); box-shadow:inset -6px -8px 14px #0004} .mc-f.ovale{width:110px; height:74px} .mc-f.gelule,.mc-f.molle{width:120px; height:50px; border-radius:30px} .mc-f.sm{flex:none; width:26px; height:26px; box-shadow:inset -2px -3px 5px #0004} .mc-f.sm.ovale{height:18px} .mc-f.sm.gelule,.mc-f.sm.molle{height:13px}
+.mk-p:not([hidden]){display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:34px} .mk-h{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px} .mk-h h3{margin:0} .mk-h .pl-arr:disabled{opacity:.3; cursor:default} .mk-g{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center} .mk-g small{color:var(--muted); font-size:.78rem; padding-bottom:2px}
+.mk{all:unset; box-sizing:border-box; cursor:pointer; height:42px; display:grid; place-items:center; border-radius:12px; font-size:.94rem; font-variant-numeric:tabular-nums; border:1.5px dashed rgba(255,255,255,.24); transition:background .2s} .mk:hover:not(:disabled){background:rgba(255,255,255,.09)} .mk.ok{background:rgba(62,207,142,.2); border:1.5px solid transparent; color:#a5efcd} .mk.part{background:linear-gradient(90deg,rgba(62,207,142,.22) 50%,transparent 50%); border:1.5px solid rgba(62,207,142,.4)} .mk.none,.mk.fut{cursor:default; color:rgba(255,255,255,.28); border-color:transparent} .mk.now{font-weight:700} .mk.sel{border:1.5px solid #a48bff; box-shadow:0 0 0 3px rgba(124,92,255,.28)}
+#md-day{display:flex; flex-direction:column; gap:10px} #md-day h3{margin:6px 0 4px} .mk-r{all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); transition:background .2s} .mk-r:hover{background:rgba(255,255,255,.09)} .mk-r span{flex:1; min-width:0} .mk-r b{display:block; font-weight:600} .mk-r small{color:var(--muted)} .mk-r em{flex:none; width:26px; height:26px; box-sizing:border-box; border-radius:50%; border:2px solid rgba(255,255,255,.35)} .mk-r.ok{background:rgba(62,207,142,.1); border-color:rgba(62,207,142,.35)} #md-day>.primary,#md-day>.ghost{align-self:flex-start}
+.md-lk{display:grid; grid-template-columns:128px minmax(0,1fr); gap:14px; align-items:center; padding:10px 14px 12px 6px; border-radius:16px; background:rgba(255,255,255,.04)} #md-pv{width:128px; height:128px} #md-shape{grid-template-columns:repeat(4,1fr)} #md-shape button{padding-left:4px; padding-right:4px; font-size:.84rem} #md-col>div{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px} #md-col .check{margin-top:10px} .md-sw{all:unset; cursor:pointer; width:24px; height:24px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)} .md-sw[aria-pressed=true]{outline:2px solid #fff; outline-offset:2px} .md-sw:focus-visible{outline:2px solid #a48bff; outline-offset:2px}
+@media (max-width:1100px){.mc-m,.mc-m:has(.mc:nth-child(4)){grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(290px,78vw); overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none}} @media (max-width:760px){.mc-m{padding:12px; gap:12px} .mk-p:not([hidden]){grid-template-columns:1fr; gap:18px} .mk{height:40px} .md-lk{grid-template-columns:96px minmax(0,1fr)} #md-pv{width:96px; height:96px}}
+@media (prefers-reduced-motion:reduce){.mc,.mc-b{transition:none}}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -1789,11 +1805,9 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
 
   <section class="view" id="v-meds" aria-label="Médicaments">
     <button class="back" type="button" data-go="home">← Accueil</button>
-    <div class="phead" style="margin:0"><h2 style="text-align:left">Médicaments</h2><button class="plus" type="button" id="md-add" aria-label="Ajouter un traitement" title="Ajouter un traitement">+</button></div>
-    <div class="panel" id="md-today"></div>
-    <div class="panel" id="md-yday" hidden></div>
-    <div class="panel"><h3>Les 14 derniers jours</h3><div id="md-hist"></div></div>
-    <div class="panel"><h3>Mes traitements</h3><div id="md-list"></div><p class="note" style="margin-top:8px">Touche un traitement pour le modifier, le mettre en pause ou suivre ton stock.</p></div>
+    <div class="phead" style="margin:0"><h2 style="text-align:left">Médicaments</h2></div>
+    <div class="mc-m" id="md-cards"></div>
+    <div class="panel mk-p" id="md-hist" hidden><div id="md-month"></div><div id="md-day" aria-live="polite"></div></div>
   </section>
 
   <section class="view" id="v-shop" aria-label="Courses">
@@ -2179,8 +2193,11 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
   <form id="md-form" novalidate style="display:flex;flex-direction:column;gap:12px">
     <div class="grid">
       <label for="md-name">Nom<input id="md-name" maxlength="40" autocomplete="off"></label>
-      <label for="md-dose">Dose (facultatif)<input id="md-dose" maxlength="30" autocomplete="off" placeholder="1 comprimé"></label>
+      <label for="md-dose">Par prise<input id="md-dose" maxlength="30" autocomplete="off" placeholder="1 comprimé"></label>
+      <label for="md-str">Dosage (sur la boîte)<input id="md-str" maxlength="20" autocomplete="off" placeholder="ex. 80 mg"></label>
+      <label for="md-how">Précision (facultatif)<input id="md-how" maxlength="50" autocomplete="off" placeholder="ex. avec un verre d'eau"></label>
     </div>
+    <div class="md-lk" id="md-look"><canvas id="md-pv" aria-hidden="true"></canvas><div><div class="ai-sec">Aspect</div><div class="seg" id="md-shape"></div><div id="md-col"></div></div></div>
     <label class="check" for="md-need"><input type="checkbox" id="md-need"> Seulement si besoin (pas d'heure fixe)</label>
     <div id="md-sched" style="display:flex;flex-direction:column;gap:12px">
       <div><div class="ai-sec">Heure(s) de prise</div><div class="grid" style="grid-template-columns:repeat(4,1fr)">
@@ -6933,11 +6950,11 @@ function mdLog(d){return state.meds.log[d]||{}}
 function mdTaken(d,key){return mdLog(d)[key]||null}
 function mdNowM(){var n=new Date();return n.getHours()*60+n.getMinutes()}
 function mdState(d,s){
-  var tk=mdTaken(d,s.key);if(tk)return {k:"ok",txt:"Pris à "+tk.at};
-  if(d<today())return {k:"miss",txt:"Oublié"};
+  var tk=mdTaken(d,s.key);if(tk)return {k:"ok",txt:tk.at&&tk.at!=="—"?"Pris à "+mdHour(tk.at):"Pris"};
+  if(d<today())return {k:"miss",txt:"Non coché"};
   if(d>today())return {k:"todo",txt:"À "+s.t};
   var late=mdNowM()-tmin(s.t);
-  if(late>60)return {k:"late",txt:"En retard ("+s.t+")"};
+  if(late>60)return {k:"late",txt:"Pas encore coché"};
   if(late>=-30)return {k:"now",txt:"À prendre maintenant"};
   return {k:"todo",txt:"À "+s.t};
 }
@@ -6956,60 +6973,129 @@ function mdTakeNeed(m){
 }
 function mdPerDay(m){return (m.times||[]).length*(m.days&&m.days.length?m.days.length/7:1)}
 function mdStockInfo(m){if(typeof m.stock!=="number")return null;var pd=mdPerDay(m);return {n:m.stock,days:pd?Math.floor(m.stock/pd):null}}
-var mdui={hist:false};
-function renderMeds(){
-  if(!$("#v-meds"))return;
-  var d=today(),S=mdSlots(d),M=state.meds.list;
-  // aujourd'hui
-  var done=S.filter(function(s){return mdTaken(d,s.key)}).length,h="";
-  if(!M.length)h='<p class="empty">Ajoute ton traitement avec le + : nom, heure(s) de prise et jours. Tu n\'auras plus qu\'à toucher « Pris » chaque jour.</p>';
-  else{
-    h='<div class="phead"><h3>Aujourd\'hui</h3><span class="k-chip'+(S.length&&done===S.length?" ok":"")+'">'+(S.length?done+" / "+S.length+" prise"+(S.length>1?"s":""):"Rien de prévu")+'</span></div>';
-    h+=S.map(function(s){var st=mdState(d,s);
-      return '<button type="button" class="md-take md-'+st.k+'" data-mk="'+esc(s.key)+'" data-mid="'+esc(s.m.id)+'" aria-pressed="'+(st.k==="ok")+'"><span class="md-ic" aria-hidden="true">'+(st.k==="ok"?"✓":"")+'</span><span class="md-tx"><b>'+esc(s.m.name)+'</b><small>'+esc([s.m.dose,st.txt].filter(Boolean).join(" · "))+'</small></span><span class="md-act">'+(st.k==="ok"?"Annuler":"Pris")+'</span></button>'}).join("");
-    var need=M.filter(function(m){return !m.paused&&!(m.times||[]).length});
-    if(need.length){h+='<div class="day" style="margin-top:14px">Si besoin</div>'+need.map(function(m){var L=mdLog(d),n=Object.keys(L).filter(function(k){return k.indexOf(m.id+"@b")===0}).map(function(k){return L[k].at});
-      return '<div class="row"><div class="lbl">'+esc(m.name)+'<small>'+(n.length?"Pris aujourd'hui à "+n.join(", "):"Pas pris aujourd'hui")+(m.dose?" · "+esc(m.dose):"")+'</small></div><button class="ghost sm" type="button" data-mneed="'+esc(m.id)+'">J\'en prends un</button><span></span></div>'}).join("")}
-  }
-  $("#md-today").innerHTML=h;
-  // traitements
-  $("#md-list").innerHTML=M.length?M.map(function(m){var si=mdStockInfo(m);
-    var sched=(m.times||[]).length?(m.days&&m.days.length&&m.days.length<7?m.days.map(function(i){return ["lun","mar","mer","jeu","ven","sam","dim"][i]}).join(", "):"Tous les jours")+" · "+m.times.join(", "):"Si besoin";
-    return '<div class="row" data-medit="'+esc(m.id)+'" style="cursor:pointer"><div class="lbl" style="font-weight:600">'+esc(m.name)+(m.paused?'<span class="tag" style="color:var(--muted)">en pause</span>':'')+'<small>'+esc([m.dose,sched].filter(Boolean).join(" · "))+(m.end?" · jusqu'au "+esc(fd(m.end)):"")+'</small></div><span class="num'+(si&&si.days!=null&&si.days<=5?" bad":"")+'">'+(si?si.n+" restant"+(si.n>1?"s":"")+(si.days!=null?'<span class="sub" style="display:block;font-size:.72rem;color:var(--muted)">≈ '+si.days+' j</span>':''):"")+'</span><span></span></div>'}).join(""):'<p class="empty">Aucun traitement.</p>';
-  // historique 14 jours
-  var days=[];for(var i=13;i>=0;i--)days.push(addDays(d,-i));
-  var sched=M.filter(function(m){return (m.times||[]).length});
-  $("#md-hist").innerHTML=sched.length?'<div class="md-grid" style="grid-template-columns:minmax(90px,1.2fr) repeat(14,1fr)"><span></span>'+days.map(function(x){return '<span class="md-dh">'+MDAYS[mdDow(x)]+'<br>'+(+x.slice(8))+'</span>'}).join("")+
-    sched.map(function(m){return '<span class="md-n">'+esc(m.name)+'</span>'+days.map(function(x){if(!mdOnDay(m,x)||(m.added&&x<m.added))return '<i class="md-c none"></i>';var tot=m.times.length,ok=m.times.filter(function(t){return mdTaken(x,m.id+"@"+t)}).length;
-      var cls=ok===tot?"ok":x===today()?(ok?"part":"none2"):ok?"part":"miss";return '<i class="md-c '+cls+'" title="'+esc(fd(x)+" : "+ok+"/"+tot)+'"></i>'}).join("")}).join("")+'</div><p class="note" style="margin-top:8px">Vert : toutes les prises · orange : en partie · rouge : oubliée. Touche « Pris » même en retard : la prise compte pour la journée.</p>':'<p class="note">L\'historique apparaît pour les traitements à heures fixes.</p>';
-  // rattrapage d'hier
-  var y=addDays(d,-1),YS=mdSlots(y).filter(function(s){return !mdTaken(y,s.key)&&(!s.m.added||y>=s.m.added)});
-  $("#md-yday").hidden=!YS.length;
-  $("#md-yday").innerHTML=YS.length?'<p class="note" style="margin-bottom:8px">Hier, non coché : '+esc(YS.map(function(s){return s.m.name+" ("+s.t+")"}).join(", "))+'. Si tu l\'avais pris, coche-le :</p>'+YS.map(function(s){return '<button class="ghost sm" type="button" data-myk="'+esc(s.key)+'" data-mid="'+esc(s.m.id)+'" style="margin:0 6px 6px 0">✓ '+esc(s.m.name+" "+s.t)+'</button>'}).join(""):"";
+/* ---------- comprimés en 3D : une seule scène, recopiée dans chaque carte ---------- */
+var P3={cv:null,g:null,u:{},fail:false,it:{},raf:0},MSH=[["ovale","Ovale","comprimé"],["rond","Rond","comprimé"],["gelule","Gélule","gélule"],["molle","Capsule","capsule"]],MCO=["#f4f1ec","#f2dcb0","#f0b04a","#e58a72","#c4474a","#8fb7e8","#8fcfae","#a58be0"];
+function mdLook(m){ // aspect choisi, sinon aspect courant du médicament
+  var n=normQ(m.name||""),d=/escitalopram|seroplex/.test(n)?["ovale","#f4f1ec","",1]:/^fer\b|tardyferon|ferreux|ferograd|timoferol/.test(n)?["rond","#e58a72","",0]:/omega|vitamine d\b|d3/.test(n)?["molle","#f0b04a","",0]:/gelule/.test(normQ(m.dose||""))?["gelule","#f4f1ec","#8fb7e8",0]:["rond","#f4f1ec","",0];
+  return {s:m.sh||d[0],a:m.c1||d[1],b:m.c2||d[2]||"#8fb7e8",cut:m.cut!=null?m.cut:d[3]};
 }
-$("#md-today").addEventListener("click",function(e){
-  var b=e.target.closest("[data-mk]");if(b){mdTake(today(),b.dataset.mk,mdFind(b.dataset.mid));return}
-  var n=e.target.closest("[data-mneed]");if(n){var m=mdFind(n.dataset.mneed);if(m)mdTakeNeed(m)}
+function mdUnit(m){return (MSH.filter(function(x){return x[0]===mdLook(m).s})[0]||MSH[0])[2]}
+function mdDose(m){var t=String(m.dose||"").trim(),n=num(t);if(/^\d+([.,]\d+)?$/.test(t))t=nf1.format(n)+" "+mdUnit(m)+(n>=2?"s":"");return [t||"1 "+mdUnit(m),m.str].filter(Boolean).join(", ")}
+function mdHour(t){return t.replace(/^0/,"").replace(":00"," h").replace(":"," h ")}
+function mdWhen(m){var T=m.times||[];if(!T.length)return "Si besoin";return (m.days&&m.days.length&&m.days.length<7?cap(m.days.map(function(i){return ["lun","mar","mer","jeu","ven","sam","dim"][i]}).join(", ")):"Chaque jour")+" à "+T.map(mdHour).join(T.length===2?" et ":", ")}
+var P3F="precision highp float;uniform vec2 rs;uniform mat3 m;uniform vec3 ca,cb;uniform float sh,ct,y,ok;float smax(float a,float b,float k){float h=clamp(.5-.5*(b-a)/k,0.,1.);return mix(b,a,h)+k*h*(1.-h);}"+
+"float bd(vec3 p){if(sh<1.5){float sx=sh<.5?1.42:1.;vec3 q=vec3(p.x/sx,p.y,p.z);float r=length(q.xz);float c=r-.72;vec3 s=vec3(q.x,abs(q.y)+1.62,q.z);float d=smax(smax(c,length(s)-2.,.05),abs(q.y)-.33,.04);if(ct>.5){float g=length(vec2(p.x,p.y-.385))-.075;d=smax(d,-g,.03);}return d*(sh<.5?.72:.95);}"+
+"if(sh<2.5){vec3 q=p;q.x-=clamp(q.x,-.62,.62);float d=length(q)-.4;vec3 e=p;e.x-=clamp(e.x,-.04,.62);float k=length(e)-.425;k=max(k,-(p.x+.04));return min(d,k)*.95;}vec3 r=vec3(1.02,.6,.6);float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1*.8;}"+
+"float mp(vec3 p){return bd(m*(p-vec3(0.,y,0.)));}vec3 nr(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*mp(p+e.xyy)+e.yyx*mp(p+e.yyx)+e.yxy*mp(p+e.yxy)+e.xxx*mp(p+e.xxx));}"+
+"float hit(vec3 o,vec3 d,float mx){float t=0.;for(int i=0;i<72;i++){float h=mp(o+d*t);if(h<.0008)return t;t+=h;if(t>mx)break;}return -1.;}"+
+"void main(){vec2 v=(gl_FragCoord.xy*2.-rs)/rs.y;vec3 o=vec3(0.,1.5,4.6),f=normalize(vec3(0.,-.36,-1.)*1.),r=vec3(1.,0.,0.),u=cross(r,f);o=vec3(0.,.02,0.)-f*5.;vec3 d=normalize(f*3.55+r*v.x+u*v.y);vec3 L=normalize(vec3(-.55,.95,.5));float t=hit(o,d,8.);vec4 c=vec4(0.);"+
+"if(t>0.){vec3 p=o+d*t,n=nr(p),q=m*(p-vec3(0.,y,0.));vec3 al=ca;if(sh>1.5&&sh<2.5)al=q.x>-.04?cb:ca;al=pow(al,vec3(2.2));float ao=clamp(mp(p+n*.12)/.12,0.,1.)*.5+.5;ao*=clamp(mp(p+n*.3)/.3,0.,1.)*.35+.65;float df=max(0.,(dot(n,L)+.3)/1.3);df*=df;vec3 h=normalize(L-d);float ns=max(0.,dot(n,h)),fr=pow(1.-max(0.,-dot(n,d)),4.);"+
+"vec3 x=al*(vec3(1.5,1.44,1.38)*df+mix(vec3(.13,.11,.2),vec3(.3,.29,.38),n.y*.5+.5))*ao;x+=vec3(.42,.3,1.)*fr*.55+vec3(.42,.3,1.)*.10*max(0.,dot(n,normalize(vec3(.9,.1,-.3))));float g=sh>1.5?1.:0.;x+=(pow(ns,mix(38.,120.,g))*mix(.20,.75,g)+pow(ns,8.)*.05);"+
+"if(sh>1.5){vec3 w=reflect(d,n);x+=smoothstep(.02,.06,.16-abs(w.x+.35))*smoothstep(.45,.7,w.y)*.35;}if(sh>2.5){float th=clamp(-dot(n,d),0.,1.);x+=al*pow(th,1.5)*.5*max(0.,.6-q.y)+al*vec3(1.2,.8,.3)*max(0.,-dot(n,L)+.4)*.5;}x=x/(x*.35+.8);c=vec4(pow(x,vec3(.4545)),1.);}"+
+"else{float k=(-.86-o.y)/d.y;vec3 p=o+d*k;float a=1.,s=.03;for(int i=0;i<26;i++){float h=mp(p+L*s);a=min(a,6.*h/s);s+=clamp(h,.04,.3);if(s>4.)break;}a=clamp(a,0.,1.);float l=length(p.xz*vec2(.8,1.)),e=smoothstep(1.75,.2,l);vec3 gl=mix(vec3(.36,.24,1.),vec3(.16,.72,.46),ok)*e*e*mix(.34,.42,ok);float oc=(1.-a)*.62*smoothstep(1.9,.8,l);oc=max(oc,(1.-clamp(mp(p)/.35,0.,1.))*.5);c=vec4(gl*(1.-oc),max(oc,e*e*.12));}gl_FragColor=c;}";
+function p3Init(){
+  if(P3.g||P3.fail)return !!P3.g;try{var cv=document.createElement("canvas"),g=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});if(!g)throw 0;
+    var p=g.createProgram();[["attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",g.VERTEX_SHADER],[P3F,g.FRAGMENT_SHADER]].forEach(function(x){var s=g.createShader(x[1]);g.shaderSource(s,x[0]);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(s));g.attachShader(p,s)});
+    g.bindAttribLocation(p,0,"a");g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+    ["rs","m","ca","cb","sh","ct","y","ok"].forEach(function(k){P3.u[k]=g.getUniformLocation(p,k)});cv.addEventListener("webglcontextlost",function(){P3.g=null;P3.cv=null});P3.cv=cv;P3.g=g;return true}catch(e){P3.fail=true;return false}
+}
+function p3Rgb(h){var n=parseInt(String(h).replace("#",""),16);return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
+function p3Mul(a,b){var o=[];for(var c=0;c<3;c++)for(var r=0;r<3;r++)o.push(a[r]*b[c*3]+a[3+r]*b[c*3+1]+a[6+r]*b[c*3+2]);return o}
+/* un comprimé animé : il flotte et tourne ; une fois pris, il se pose */
+function p3Item(k,cv,look,ok){
+  var I=P3.it[k];if(!I)I=P3.it[k]={yaw:Object.keys(P3.it).length*.9-.5,ok:ok?1:0,to:ok?1:0,sp:0,px:0,py:0,tx:0,ty:0,d:true};
+  if(I.to!==(ok?1:0)){I.to=ok?1:0;I.sp=RM?0:6.2832}I.cv=cv;if(JSON.stringify(I.look)!==JSON.stringify(look)){I.look=look;I.d=true}
+  if(!P3.raf)P3.raf=requestAnimationFrame(p3Loop);return I;
+}
+function p3Draw(I,now){
+  var cv=I.cv,w=cv.clientWidth,h=cv.clientHeight,r=Math.min(2,Math.max(1.6,window.devicePixelRatio||1));if(!w||!h||!p3Init())return;var W=Math.round(w*r),H=Math.round(h*r),g=P3.g;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  if(P3.cv.width<W||P3.cv.height<H){P3.cv.width=Math.max(P3.cv.width,W);P3.cv.height=Math.max(P3.cv.height,H)}
+  var L=I.look,e=I.ok*I.ok*(3-2*I.ok),y=I.yaw+I.px*.5,x=(1-e)*(.62+I.py*.35)+e*0,z=(1-e)*(-.22+.05*Math.sin(now/1300)),c=Math.cos,s=Math.sin,Ry=[c(y),0,s(y),0,1,0,-s(y),0,c(y)],Rx=[1,0,0,0,c(x),-s(x),0,s(x),c(x)],Rz=[c(z),-s(z),0,s(z),c(z),0,0,0,1],M=p3Mul(Ry,p3Mul(Rx,Rz)),lo=L.s==="gelule"?-.44:L.s==="molle"?-.26:-.5;
+  g.viewport(0,0,W,H);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(P3.u.rs,W,H);g.uniformMatrix3fv(P3.u.m,false,new Float32Array(M));g.uniform3fv(P3.u.ca,p3Rgb(L.a));g.uniform3fv(P3.u.cb,p3Rgb(L.b));g.uniform1f(P3.u.sh,["ovale","rond","gelule","molle"].indexOf(L.s));g.uniform1f(P3.u.ct,L.cut?1:0);g.uniform1f(P3.u.y,(1-e)*(.14+(RM?0:.05*Math.sin(now/900+I.yaw)))+e*lo);g.uniform1f(P3.u.ok,e);g.drawArrays(g.TRIANGLES,0,3);
+  var X=cv.getContext("2d");X.clearRect(0,0,W,H);X.drawImage(P3.cv,0,P3.cv.height-H,W,H,0,0,W,H);
+}
+function p3Loop(now){
+  var any=false,dt=Math.min(60,now-(P3.last||now));P3.last=now;
+  Object.keys(P3.it).forEach(function(k){var I=P3.it[k];if(!I.cv||!I.cv.isConnected)return;any=true;if(!I.cv.offsetParent||document.hidden)return;
+    var mv=!RM||I.d;if(I.ok!==I.to){I.ok=RM?I.to:Math.abs(I.to-I.ok)<.01?I.to:I.ok+(I.to-I.ok)*(1-Math.exp(-dt/160));mv=true}if(I.sp>0){var q=Math.min(I.sp,I.sp*dt/190+.01);I.sp-=q;I.yaw+=q}
+    I.px+=(I.tx-I.px)*(1-Math.exp(-dt/120));I.py+=(I.ty-I.py)*(1-Math.exp(-dt/120));if(!RM)I.yaw+=dt*.00042*(1-I.ok*.75);if(mv){I.d=false;p3Draw(I,now)}});
+  P3.raf=any?requestAnimationFrame(p3Loop):0;
+}
+/* ---------- page Médicaments ---------- */
+var mdui={m:"",d:""};
+function mdDue(x){return mdSlots(x).filter(function(s){return !s.m.added||x>=s.m.added})}
+function mdDayState(x){var S=mdDue(x),n=S.filter(function(s){return mdTaken(x,s.key)}).length;return !S.length?"none":n===S.length?"ok":n?"part":"no"}
+function mdSave(){persist("meds");mdRefresh()}
+/* cocher ou décocher une prise, pour n'importe quel jour passé */
+function mdSet(x,L,on){
+  var ch=L.filter(function(s){return !!mdTaken(x,s.key)!==on});if(!ch.length)return;var old=structuredClone(state.meds.log[x]||{}),st=ch.map(function(s){return [s.m,s.m.stock]});
+  ch.forEach(function(s){var D=state.meds.log[x]=state.meds.log[x]||{};if(on){D[s.key]={at:x===today()?hhmm():"—"};if(typeof s.m.stock==="number"&&s.m.stock>0)s.m.stock--}else{delete D[s.key];if(typeof s.m.stock==="number")s.m.stock++}});
+  if(!Object.keys(state.meds.log[x]).length)delete state.meds.log[x];mdSave();
+  var nm=ch.length===1?ch[0].m.name:ch.length+" prises",dl=x===today()?"":" le "+dShort(x).replace(/\.$/,"");
+  toast(on?nm+(ch.length>1?" notées":" : pris")+dl+".":nm+(ch.length>1?" décochées":" : décoché")+dl+".",function(){if(Object.keys(old).length)state.meds.log[x]=old;else delete state.meds.log[x];st.forEach(function(q){if(q[1]===undefined)delete q[0].stock;else q[0].stock=q[1]});mdSave()});
+}
+function mdCard(m){
+  var d=today(),S=mdSlots(d).filter(function(s){return s.m===m}),need=!(m.times||[]).length,n=S.filter(function(s){return mdTaken(d,s.key)}).length,ok=!!S.length&&n===S.length,si=mdStockInfo(m),nd=need?Object.keys(mdLog(d)).filter(function(k){return k.indexOf(m.id+"@b")===0}).length:0,
+    st=m.paused?"En pause":need?(nd?"Pris "+nd+" fois aujourd'hui":"Touche pour noter une prise"):!S.length?"Rien aujourd'hui":ok?(S.length>1?"Tout est pris":mdState(d,S[0]).txt):S.length>1?n+" sur "+S.length+" pris":mdState(d,S[0]).txt,late=S.some(function(s){return mdState(d,s).k==="late"});
+  var w="";if(!need)for(var i=6;i>=0;i--){var x=addDays(d,-i),Q=mdDue(x).filter(function(s){return s.m===m}),k=Q.filter(function(s){return mdTaken(x,s.key)}).length;w+='<button type="button" class="mc-d'+(!Q.length?" none":k===Q.length?" ok":k?" part":"")+(i?"":" now")+'" data-mday="'+x+'"'+(Q.length?"":" disabled")+' aria-pressed="'+(Q.length>0&&k===Q.length)+'" aria-label="'+esc(m.name+", "+fd(x)+" : "+(k===Q.length&&k?"pris":"non coché"))+'" title="'+esc(fd(x))+'"><small>'+MDAYS[mdDow(x)]+'</small><i></i></button>'}
+  return '<article class="mc'+(ok||nd?" ok":late?" late":"")+(m.paused?" off":"")+'" data-mid="'+esc(m.id)+'"><button type="button" class="mc-b" data-mtake'+(m.paused||(!need&&!S.length)?" disabled":"")+' aria-pressed="'+ok+'" aria-label="'+esc(m.name+", "+mdDose(m)+", "+mdWhen(m)+". "+st)+'"><span class="mc-v"></span><b>'+esc(m.name)+'</b><span class="mc-p">'+esc(mdDose(m))+'<br>'+esc(mdWhen(m))+(m.how?"<br>"+esc(m.how):"")+'</span><span class="mc-s"><i aria-hidden="true"></i>'+esc(st)+'</span></button>'+
+    '<button type="button" class="mc-e" data-medit aria-label="Modifier '+esc(m.name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18Z"/></svg></button>'+(si?'<span class="mc-n'+(si.days!=null&&si.days<=5?" low":"")+'">reste '+si.n+'</span>':"")+(w?'<div class="mc-w">'+w+'</div>':"")+'</article>';
+}
+function renderMeds(){
+  if(!$("#v-meds"))return;var d=today(),M=state.meds.list,box=$("#md-cards"),sx=box.scrollLeft,f=document.activeElement,fk=f&&box.contains(f)?[f.closest("[data-mid]")?f.closest("[data-mid]").dataset.mid:"",f.dataset.mday||"",f.hasAttribute("data-mtake")]:null;
+  box.innerHTML=M.map(mdCard).join("")+'<button type="button" class="mc mc-a" id="md-add"><span>+</span>Ajouter un traitement</button>';box.scrollLeft=sx;
+  M.forEach(function(m){var A=box.querySelector('[data-mid="'+m.id+'"]'),V=A.querySelector(".mc-v"),I=P3.it[m.id],cv=I&&I.cv||document.createElement("canvas"),L=mdLook(m);cv.setAttribute("aria-hidden","true");V.appendChild(cv);if(P3.fail||!p3Init()){V.innerHTML='<i class="mc-f '+L.s+'" style="--a:'+esc(L.a)+';--b:'+esc(L.s==="gelule"?L.b:L.a)+'"></i>';return}p3Item(m.id,cv,L,A.classList.contains("ok"))});
+  if(fk){var A2=box.querySelector('[data-mid="'+fk[0]+'"]'),q=A2&&(fk[1]?A2.querySelector('[data-mday="'+fk[1]+'"]'):fk[2]?A2.querySelector("[data-mtake]"):null);if(q)q.focus({preventScroll:true})}
+  mdCal();
+}
+function mdCal(){
+  var P=$("#md-hist"),H=state.meds.list.some(function(m){return (m.times||[]).length&&!m.paused}),d=today();P.hidden=!H;if(!H)return;
+  if(!mdui.m||mdui.m>d.slice(0,7))mdui.m=d.slice(0,7);var m=mdui.m,n=daysIn(m),first=state.meds.list.map(function(q){return q.added||d}).sort()[0].slice(0,7);
+  if(!mdui.d||mdui.d>d||mdui.d.slice(0,7)!==m){mdui.d="";if(m===d.slice(0,7)){for(var i=1;i<=+d.slice(8);i++){var y=addDays(d,-i);if(y.slice(0,7)!==m)break;if(/no|part/.test(mdDayState(y))&&mdDayState(y)!=="none"){mdui.d=y;break}}if(!mdui.d)mdui.d=d}else for(var j=n;j>=1;j--){var z=m+"-"+pad(j);if(mdDue(z).length&&mdDayState(z)!=="ok"){mdui.d=z;break}}if(!mdui.d)mdui.d=m+"-"+pad(n)}
+  var c="";for(var b=0;b<mdDow(m+"-01");b++)c+="<span></span>";
+  for(var k=1;k<=n;k++){var x=m+"-"+pad(k),s=x>d?"fut":mdDayState(x);c+='<button type="button" class="mk '+s+(x===d?" now":"")+(x===mdui.d?" sel":"")+'" data-mcal="'+x+'"'+(s==="fut"||s==="none"?" disabled":"")+' aria-pressed="'+(x===mdui.d)+'" aria-label="'+esc(fd(x)+" : "+({ok:"tout pris",part:"pris en partie",no:"non coché",fut:"à venir",none:"rien de prévu"})[s])+'">'+k+'</button>'}
+  $("#md-month").innerHTML='<div class="mk-h"><button type="button" class="pl-arr" data-mm="-1" aria-label="Mois précédent"'+(m<=first?" disabled":"")+'>‹</button><h3>'+esc(monthLabel(m))+'</h3><button type="button" class="pl-arr" data-mm="1" aria-label="Mois suivant"'+(m>=d.slice(0,7)?" disabled":"")+'>›</button></div><div class="mk-g">'+MDAYS.map(function(q){return '<small>'+q+'</small>'}).join("")+c+'</div>';
+  var S=mdDue(mdui.d),all=S.every(function(q){return mdTaken(mdui.d,q.key)});
+  $("#md-day").innerHTML='<h3>'+esc(mdui.d===d?"Aujourd'hui":cap(parseYmd(mdui.d).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})))+'</h3>'+(S.length?S.map(function(q){var t=mdTaken(mdui.d,q.key),L=mdLook(q.m);return '<button type="button" class="mk-r'+(t?" ok":"")+'" data-mset="'+esc(q.key)+'" aria-pressed="'+!!t+'"><i class="mc-f sm '+L.s+'" style="--a:'+esc(L.a)+';--b:'+esc(L.s==="gelule"?L.b:L.a)+'"></i><span><b>'+esc(q.m.name)+'</b><small>'+(t?(t.at&&t.at!=="—"?"Pris à "+esc(mdHour(t.at)):"Pris"):"Non coché, prévu à "+esc(mdHour(q.t)))+'</small></span><em aria-hidden="true"></em></button>'}).join("")+(S.length>1?'<button type="button" class="'+(all?"ghost":"primary")+'" data-mall="'+(all?0:1)+'">'+(all?"Tout décocher":"J'ai tout pris ce jour-là")+'</button>':""):'<p class="note">Rien de prévu ce jour-là.</p>');
+}
+$("#md-cards").addEventListener("click",function(e){
+  if(e.target.closest("#md-add")){mdOpen(null);return}var A=e.target.closest("[data-mid]");if(!A)return;var m=mdFind(A.dataset.mid);if(!m)return;if(e.target.closest("[data-medit]")){mdOpen(m);return}
+  var q=e.target.closest("[data-mday]");if(q){var x=q.dataset.mday,Q=mdDue(x).filter(function(s){return s.m===m});mdSet(x,Q,!Q.every(function(s){return mdTaken(x,s.key)}));return}
+  if(!e.target.closest("[data-mtake]"))return;var d=today();if(!(m.times||[]).length){mdTakeNeed(m);return}
+  var S=mdSlots(d).filter(function(s){return s.m===m}),nx=S.filter(function(s){return !mdTaken(d,s.key)})[0];if(nx)mdSet(d,[nx],true);else mdSet(d,S.slice(-1),false);
 });
-$("#md-yday").addEventListener("click",function(e){var b=e.target.closest("[data-myk]");if(!b)return;var y=addDays(today(),-1),L=state.meds.log[y]=state.meds.log[y]||{};L[b.dataset.myk]={at:"—"};var m=mdFind(b.dataset.mid);if(m&&typeof m.stock==="number"&&m.stock>0)m.stock--;persist("meds");renderMeds();renderHome()});
-$("#md-list").addEventListener("click",function(e){var r=e.target.closest("[data-medit]");if(r)mdOpen(mdFind(r.dataset.medit))});
+["pointermove","pointerleave"].forEach(function(k){$("#md-cards").addEventListener(k,function(e){if(e.pointerType!=="mouse")return;var A=k==="pointermove"&&e.target.closest("[data-mid]");Object.keys(P3.it).forEach(function(q){var I=P3.it[q];if(A&&A.dataset.mid===q){var r=A.getBoundingClientRect();I.tx=((e.clientX-r.left)/r.width-.5)*2;I.ty=((e.clientY-r.top)/r.height-.5)*2}else{I.tx=0;I.ty=0}})},true)});
+$("#md-hist").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.mm){mdui.m=addMonths(mdui.m,+b.dataset.mm);mdui.d="";mdCal();var a=$('#md-month [data-mm="'+b.dataset.mm+'"]');if(a)a.focus({preventScroll:true});return}
+  if(b.dataset.mcal){mdui.d=b.dataset.mcal;mdCal();var c=$('#md-month [data-mcal="'+mdui.d+'"]');if(c)c.focus({preventScroll:true});return}
+  var S=mdDue(mdui.d);if(b.dataset.mset){var s=S.filter(function(q){return q.key===b.dataset.mset})[0];if(s)mdSet(mdui.d,[s],!mdTaken(mdui.d,s.key));var f=$('#md-day [data-mset="'+CSS.escape(b.dataset.mset)+'"]');if(f)f.focus({preventScroll:true})}else if(b.dataset.mall)mdSet(mdui.d,S,b.dataset.mall==="1");
+});
+/* aspect du médicament dans la fenêtre de réglage */
+var mdL={s:"rond",a:"#f4f1ec",b:"#8fb7e8",cut:0};
+function mdLookUi(){
+  $("#md-shape").innerHTML=MSH.map(function(x){return '<button type="button" data-sh="'+x[0]+'" aria-pressed="'+(mdL.s===x[0])+'">'+x[1]+'</button>'}).join("");
+  var sw=function(k,v){return MCO.concat(MCO.indexOf(v)<0?[v]:[]).map(function(c){return '<button type="button" class="md-sw" data-c'+k+'="'+c+'" aria-pressed="'+(c===v)+'" aria-label="Couleur '+c+'" style="background:'+esc(c)+'"></button>'}).join("")};
+  $("#md-col").innerHTML='<div>'+sw("a",mdL.a)+'</div>'+(mdL.s==="gelule"?'<div>'+sw("b",mdL.b)+'</div>':"")+(/ovale|rond/.test(mdL.s)?'<label class="check" for="md-cut"><input type="checkbox" id="md-cut"'+(mdL.cut?" checked":"")+'> Barre au milieu</label>':"");
+  if(p3Init())p3Item("*",$("#md-pv"),Object.assign({},mdL),false);else $("#md-pv").hidden=true;
+}
+$("#md-look").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.sh)mdL.s=b.dataset.sh;if(b.dataset.ca)mdL.a=b.dataset.ca;if(b.dataset.cb)mdL.b=b.dataset.cb;mdL.t=1;mdLookUi()});
+$("#md-look").addEventListener("change",function(e){if(e.target.id==="md-cut"){mdL.cut=e.target.checked?1:0;mdL.t=1;mdLookUi()}});
 // fenêtre ajout / modification
 var mdDlg=$("#md-dialog"),mdEdit=null;
 function mdOpen(m){
   mdEdit=m||null;$("#md-h").textContent=m?"Modifier "+m.name:"Nouveau traitement";
-  $("#md-name").value=m?m.name:"";$("#md-dose").value=m?m.dose||"":"";
+  $("#md-name").value=m?m.name:"";$("#md-dose").value=m?m.dose||"":"";$("#md-str").value=m?m.str||"":"";$("#md-how").value=m?m.how||"":"";mdL=Object.assign({t:0},mdLook(m||{name:""}));
   var T=m?(m.times||[]):["08:00"];[0,1,2,3].forEach(function(i){$("#md-t"+i).value=T[i]||""});
   $("#md-need").checked=!!(m&&!(m.times||[]).length);mdNeedToggle();
   var D=m&&m.days&&m.days.length?m.days:[0,1,2,3,4,5,6];
   document.querySelectorAll("#md-days [data-dw]").forEach(function(b){b.setAttribute("aria-pressed",D.indexOf(+b.dataset.dw)>=0?"true":"false")});
   $("#md-stock").value=m&&typeof m.stock==="number"?m.stock:"";$("#md-end").value=m&&m.end||"";$("#md-pause").checked=!!(m&&m.paused);
   $("#md-pausew").hidden=!m;$("#md-del").hidden=!m;
-  dlgOpen(mdDlg);setTimeout(function(){$(m?"#md-t0":"#md-name").focus()},30);
+  dlgOpen(mdDlg);mdLookUi();setTimeout(function(){$(m?"#md-t0":"#md-name").focus()},30);
 }
 function mdNeedToggle(){var on=$("#md-need").checked;$("#md-sched").hidden=on}
 $("#md-need").addEventListener("change",mdNeedToggle);
 $("#md-days").addEventListener("click",function(e){var b=e.target.closest("[data-dw]");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});
-$("#md-add").addEventListener("click",function(){mdOpen(null)});
 $("#md-close").addEventListener("click",function(){dlgClose(mdDlg)});
 dlgBackdrop(mdDlg);
 $("#md-form").addEventListener("submit",function(e){
@@ -7020,7 +7106,7 @@ $("#md-form").addEventListener("submit",function(e){
   if(!need&&!D.length){toast("Choisis au moins un jour.");return}
   var st=$("#md-stock").value.trim(),sn=st===""?null:Math.round(num(st));if(st!==""&&!(sn>=0)){flash("#md-stock");return}
   var m=mdEdit||{id:newId(),added:today()};
-  m.name=name;m.dose=$("#md-dose").value.trim();m.times=need?[]:T;m.days=D.length===7?[]:D;m.end=$("#md-end").value||"";
+  m.name=name;m.dose=$("#md-dose").value.trim();[["str","#md-str"],["how","#md-how"]].forEach(function(k){var v=$(k[1]).value.trim();if(v)m[k[0]]=v;else delete m[k[0]]});if(mdL.t){m.sh=mdL.s;m.c1=mdL.a;m.c2=mdL.b;m.cut=mdL.cut}m.times=need?[]:T;m.days=D.length===7?[]:D;m.end=$("#md-end").value||"";
   if(sn==null)delete m.stock;else m.stock=sn;m.paused=mdEdit?$("#md-pause").checked:false;
   if(!mdEdit)state.meds.list.push(m);
   persist("meds");dlgClose(mdDlg);renderMeds();renderHome();toast(name+(mdEdit?" mis à jour.":" ajouté."));
