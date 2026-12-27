@@ -1447,6 +1447,7 @@ button.pg-b.pt-goo{border-style:dashed} .note.bad{color:var(--bad)!important}
 .dj-r .pg-ck{top:50%; right:12px; transform:translateY(-50%); width:22px; height:22px} .dj-r.done .pg-ck{background:var(--pc)}
 .dj-t{all:unset; display:flex; gap:10px; color:var(--muted); font-size:.86rem; padding:2px 0} .dj-t b{width:46px; font-weight:500; font-variant-numeric:tabular-nums} .dj-t span{border-left:2px dotted rgba(164,139,255,.55); padding-left:12px} .dj-e{margin:6px 4px 10px; color:var(--muted)}}
 @media (prefers-reduced-motion:reduce){.pg .pg-col,.dj>*{animation:none!important}}
+#goo-box .goo-w{display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:12px; margin:0 0 14px; padding:0 4px 0 2px; font-weight:600; font-size:.9rem; color:var(--ink); text-align:left} #goo-box .goo-w select{width:auto; min-width:0; max-width:60%; flex:0 1 auto; margin:0; text-overflow:ellipsis}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -4756,7 +4757,14 @@ function tmin(t){if(!t)return null;var p=t.split(":");return (+p[0])*60+(+p[1]||
 function tfmt(m){m=Math.max(0,Math.min(24*60-1,Math.round(m)));return pad(Math.floor(m/60))+":"+pad(m%60)}
 function monday(d){return addDays(d,-((parseYmd(d).getDay()+6)%7))}
 function wdays(w){var a=[];for(var i=0;i<7;i++)a.push(addDays(w,i));return a}
-function pday(d){return state.plan[d]||null}
+/* journée : l'agenda Google choisi pour le travail passe avant les horaires saisis à la main */
+function pday(d){
+  var P=state.plan[d]||null,G=gooWork(d);if(!G||(!G.kind&&P&&P.kind))return P;
+  var D={kind:G.kind||"off",src:"goo"};if(D.kind==="off"&&P&&P.kind==="leave")D.kind="leave";
+  if(D.kind==="work"){var S=G.shifts;D.start=S[0][0];D.end=S[S.length-1][1];D.shifts=S.map(function(x){return x.slice()});D.pause=G.pause}
+  Object.defineProperty(D,"blocks",{enumerable:true,get:function(){return P&&P.blocks||[]},set:function(v){pdayW(d).blocks=v}});
+  return D;
+}
 function pdayW(d){if(!state.plan[d])state.plan[d]={kind:"",blocks:[]};if(!state.plan[d].blocks)state.plan[d].blocks=[];return state.plan[d]}
 var PL_DEF_DAYS={0:"auto",2:"auto",4:"auto"};
 function plDays(){var d=state.settings.sportDays;return d&&typeof d==="object"?d:PL_DEF_DAYS}
@@ -5035,7 +5043,7 @@ function gooL(){var g=state.settings.gcal;return Array.isArray(g)?g.filter(funct
 function gooOf(id){return gooL().filter(function(x){return x.id===id})[0]}
 function gooC(id){return GOO.c[id]=GOO.c[id]||{at:0,name:"",err:"",busy:false,by:{},ev:[]}}
 function gooCol(x){return GOC[x.c]||GOC[0]}
-function gooSave(L){if(L.length)state.settings.gcal=L;else delete state.settings.gcal;gooSeen=JSON.stringify(gooL());persist("settings")}
+function gooSave(L){if(L.length)state.settings.gcal=L;else delete state.settings.gcal;gooSeen=gooK();persist("settings")}
 function gooEdit(id,f){gooSave(gooL().map(function(x){if(x.id!==id)return x;x=Object.assign({},x);f(x);return x}))}
 function gooName(x){return x.n||gooC(x.id).name||"Agenda"}
 function gooUrlOk(u){return /^https:\/\/calendar\.google\.com\/calendar\/ical\/[^\/\s]+\/[^\/\s]+\/(basic|full)\.ics$/.test(u)}
@@ -5043,10 +5051,34 @@ function gooIndex(L){var by={};(L||[]).forEach(function(e){(by[e.d]=by[e.d]||[])
 function gooHash(u){var h=5381;for(var i=0;i<u.length;i++)h=((h*33)^u.charCodeAt(i))>>>0;return h.toString(36)}
 function gooLoad(){var K=lsGet("carnet-gcal")||{};GOO.c={};gooL().forEach(function(x){var k=K[x.id];if(k&&k.k===gooHash(x.u)&&Array.isArray(k.ev))GOO.c[x.id]={at:k.at||0,name:k.name||"",err:"",busy:false,ev:k.ev,by:gooIndex(k.ev)}})}
 function gooKeep(){var K={};gooL().forEach(function(x){var c=GOO.c[x.id];if(c&&c.at)K[x.id]={k:gooHash(x.u),at:c.at,name:c.name,ev:c.ev}});lsSet("carnet-gcal",Object.keys(K).length?K:null)}
+/* agenda des horaires de travail : celui choisi dans les réglages, sinon celui qui s'appelle « vente » ou « Boulanger » */
+function gooWid(){
+  var v=state.settings.gcalW,L=gooL().filter(function(x){return !x.off});if(v==="0"||!L.length)return "";
+  if(v)return L.some(function(x){return x.id===v})?v:"";
+  var f=function(re){return (L.filter(function(x){return re.test(gooName(x))})[0]||{}).id||""};return f(/vente/i)||f(/boulanger/i);
+}
+var GOFF=/repos|cong[ée]|f[ée]ri[ée]|vacances|\brtt\b|absen|\boff\b/i,GLEAVE=/cong[ée]|vacances|\brtt\b|absen/i,GBRK=/^\W*(pause|d[ée]jeuner|coupure)/i;
+function gooWork(d){
+  var id=gooWid();if(!id)return null;var c=gooC(id);if(!c.at)return null;
+  if(c.wb!==c.by){c.wb=c.by;var M={},W={};
+    Object.keys(c.by).forEach(function(k){var off="",S=[];
+      c.by[k].forEach(function(e){if(GOFF.test(e.l)){off=GLEAVE.test(e.l)?"leave":off||"off";return}if(!e.a&&!GBRK.test(e.l))S.push([tmin(e.s),tmin(e.e)])});
+      if(S.length){S.sort(function(a,b){return a[0]-b[0]});var T=[],p=0;S.forEach(function(x){var l=T[T.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else{if(l)p+=x[0]-l[1];T.push(x)}});
+        M[k]={kind:"work",shifts:T.map(function(x){return [tfmt(x[0]),tfmt(x[1])]}),pause:p};W[monday(k)]=1}
+      else if(off){M[k]={kind:off};W[monday(k)]=1}});
+    c.wm=M;c.ww=W}
+  if(c.wm[d])return c.wm[d];
+  return c.ww[monday(d)]?{kind:d<today()?"":"off"}:null; // semaine présente dans l'agenda : un jour sans horaire est un repos
+}
+/* les deux dernières semaines sont recopiées dans le planning, pour garder l'historique */
+function gooPast(){var n=0,t=today();for(var i=1;i<=14;i++){var d=addDays(t,-i),G=gooWork(d),P=state.plan[d];if(!G||(P&&P.kind))continue;var D=pday(d),w=pdayW(d);w.kind=D.kind;w.src="Google Agenda";if(D.kind==="work"){w.start=D.start;w.end=D.end;w.pause=D.pause;if(D.shifts.length>1)w.shifts=D.shifts;else delete w.shifts}n++}if(n)persist("plan")}
+function gooLock(d){var D=pday(d);if(!D||D.src!=="goo")return false;var x=gooOf(gooWid());toast("Ces horaires viennent de l'agenda "+gooName(x)+". Modifie-les dans Google Agenda.");return true}
 /* événements du jour ; ceux déjà importés à la main, présents dans deux agendas ou identiques aux horaires de travail ne sont pas répétés */
 function gooDay(d,ad){
   var L=gooL();if(!L.length)return [];var D=pday(d),B=(D&&D.blocks)||[],S=D&&D.kind==="work"?(D.shifts&&D.shifts.length?D.shifts:[[D.start,D.end]]):[],vu={},out=[];if(S.length>1)S=S.concat([[S[0][0],S[S.length-1][1]]]);
+  var wid=gooWid();
   L.forEach(function(x){if(x.off)return;(gooC(x.id).by[d]||[]).forEach(function(e){
+    if(x.id===wid&&(!e.a||GOFF.test(e.l)))return;
     if(!!e.a!==!!ad||B.some(function(b){return b.uid&&b.uid===e.u})||S.some(function(w){return w[0]===e.s&&w[1]===e.e}))return;
     var k=e.u+"|"+(e.s||"");if(e.u&&vu[k])return;vu[k]=1;
     out.push({t:"goo",start:e.s,end:e.e,label:e.l,loc:e.p,allDay:!!e.a,goo:true,col:gooCol(x),cal:L.length>1?gooName(x):""})})});
@@ -5095,7 +5127,7 @@ function gooShow(){if(ui.tab==="plan")renderPlan();renderHello();renderGoo()}
 function gooOne(x){
   if(!gooOf(x.id))return;var c=gooC(x.id);c.busy=true;renderGoo();
   return authFetch("/functions/v1/agenda",{method:"POST",body:JSON.stringify({url:x.u})}).then(function(r){
-    var t=today(),P=gooParse(r.ics,addDays(t,-90),addDays(t,400));c.at=Date.now();c.err="";c.name=P.name;c.ev=P.ev;c.by=gooIndex(P.ev);gooKeep();
+    var t=today(),P=gooParse(r.ics,addDays(t,-90),addDays(t,400));c.at=Date.now();c.err="";c.name=P.name;c.ev=P.ev;c.by=gooIndex(P.ev);gooKeep();if(x.id===gooWid())gooPast();
   }).catch(function(e){
     c.err=e&&e.auth?"Reconnecte-toi dans « Synchronisation ».":e&&e.status===404?"Adresse introuvable, recopie-la depuis Google.":e&&e.status===400?"Adresse non reconnue.":navigator.onLine===false?"Hors ligne, dernière version gardée.":"Google ne répond pas, nouvel essai plus tard.";
   }).then(function(){c.busy=false;gooShow()});
@@ -5110,9 +5142,10 @@ function gooPull(force,id){
 }
 function renderGoo(){
   var el=$("#goo-box");if(!el)return;var f=document.activeElement;if(f&&f.tagName==="INPUT"&&el.contains(f))return;
-  var L=gooL(),form=!L.length||GOO.add,h="",t=today();
+  var L=gooL(),form=!L.length||GOO.add,h="",t=today(),wid=gooWid();
   if(L.length)h+='<ul class="goo-l">'+L.map(function(x){var c=gooC(x.id),n=0,nm=esc(gooName(x));Object.keys(c.by).forEach(function(d){if(d>=t)n+=c.by[d].length});
-    return '<li class="goo-r'+(x.off?" off":"")+'" data-id="'+esc(x.id)+'"><button type="button" class="goo-c" data-ga="col" style="--pc:'+gooCol(x)+'" aria-label="Changer la couleur de '+nm+'" title="Changer la couleur"><i></i></button><div class="goo-n"><input type="text" maxlength="40" value="'+nm+'" aria-label="Nom de l\'agenda"><small class="'+(c.err&&!x.off?"bad":"")+'">'+(x.off?"Masqué":c.busy?"Lecture en cours…":c.err?esc(c.err):c.at?n+" à venir, lu à "+new Date(c.at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"Pas encore lu")+'</small></div><button type="button" class="goo-s" role="switch" data-ga="off" aria-checked="'+!x.off+'" aria-label="Afficher '+nm+' dans le planning"></button><button type="button" class="goo-x" data-ga="del" aria-label="Déconnecter '+nm+'" title="Déconnecter">×</button></li>'}).join("")+'</ul>';
+    return '<li class="goo-r'+(x.off?" off":"")+'" data-id="'+esc(x.id)+'"><button type="button" class="goo-c" data-ga="col" style="--pc:'+(x.id===wid?"#7c5cff":gooCol(x))+'" aria-label="Changer la couleur de '+nm+'" title="Changer la couleur"><i></i></button><div class="goo-n"><input type="text" maxlength="40" value="'+nm+'" aria-label="Nom de l\'agenda"><small class="'+(c.err&&!x.off?"bad":"")+'">'+(x.off?"Masqué":c.busy?"Lecture en cours…":c.err?esc(c.err):c.at?(x.id===wid?"Horaires de travail, ":n+" à venir, ")+"lu à "+new Date(c.at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"Pas encore lu")+'</small></div><button type="button" class="goo-s" role="switch" data-ga="off" aria-checked="'+!x.off+'" aria-label="Afficher '+nm+' dans le planning"></button><button type="button" class="goo-x" data-ga="del" aria-label="Déconnecter '+nm+'" title="Déconnecter">×</button></li>'}).join("")+'</ul>';
+  if(L.length)h+='<label class="goo-w" for="goo-wk">Horaires de travail<select id="goo-wk"><option value="0">Saisis à la main</option>'+L.filter(function(x){return !x.off}).map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===wid?" selected":"")+'>'+esc(gooName(x))+'</option>'}).join("")+'</select></label>';
   if(L.length&&!form)h+='<div class="btnrow"><button class="ghost" type="button" data-ga="add">Ajouter un agenda</button><button class="ghost" type="button" data-ga="now">Actualiser</button></div>';
   if(form)h+=(L.length?"":'<p class="note" style="margin:0 0 12px">Tes événements Google s\'affichent dans le planning, en lecture seule.</p>')+'<ol class="goo-ol"><li>Sur ordinateur, ouvre <a class="link" href="https://calendar.google.com/calendar/r/settings" target="_blank" rel="noopener noreferrer">les paramètres de Google Agenda</a>.</li><li>À gauche, clique sur '+(L.length?"l\'autre":"ton")+' agenda, puis «&nbsp;Intégrer l\'agenda&nbsp;».</li><li>Copie l\'<b>adresse secrète au format iCal</b> et colle-la ici.</li></ol>'+
     '<form id="goo-form" novalidate><label for="goo-url">Adresse secrète<input id="goo-url" type="password" placeholder="https://calendar.google.com/calendar/ical/…" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true"></label><p class="note bad" id="goo-e" hidden></p><div class="btnrow" style="margin-top:12px"><button class="primary" type="submit">'+(L.length?"Ajouter":"Connecter")+'</button>'+(L.length?'<button class="ghost" type="button" data-ga="cancel">Annuler</button>':"")+'</div></form><p class="note" style="margin-top:12px">'+(L.length?"":"Tu pourras en ajouter d\'autres ensuite. ")+'Cette adresse permet de lire ton agenda : ne la partage pas. Elle est gardée sur ton compte, pas dans les sauvegardes.</p>';
@@ -5124,7 +5157,7 @@ $("#goo-box").addEventListener("submit",function(e){e.preventDefault();var v=$("
   if(L.some(function(x){return x.u===v}))return bad("Cet agenda est déjà connecté.");
   document.activeElement.blur();var c=0,id="g"+Date.now().toString(36);while(c<GOC.length-1&&L.some(function(x){return x.c===c}))c++;if(L.some(function(x){return x.c===c}))c=L.length%GOC.length;
   GOO.add=false;gooSave(L.concat([{id:id,u:v,c:c}]));renderGoo();gooPull(true,id).then(function(){var x=gooOf(id);if(x&&!gooC(id).err)toast(gooName(x)+" est connecté.")})});
-$("#goo-box").addEventListener("change",function(e){var r=e.target.closest(".goo-r");if(!r||e.target.tagName!=="INPUT")return;var v=e.target.value.trim();gooEdit(r.dataset.id,function(x){if(v&&v!==gooC(x.id).name)x.n=v;else delete x.n})});
+$("#goo-box").addEventListener("change",function(e){if(e.target.id==="goo-wk"){state.settings.gcalW=e.target.value;gooSeen=gooK();persist("settings");e.target.blur();if(gooWid())gooPast();gooShow();var x=gooOf(gooWid());toast(x?"Tes horaires viennent de l'agenda "+gooName(x)+".":"Tes horaires sont saisis à la main.");return}var r=e.target.closest(".goo-r");if(!r||e.target.tagName!=="INPUT")return;var v=e.target.value.trim();gooEdit(r.dataset.id,function(x){if(v&&v!==gooC(x.id).name)x.n=v;else delete x.n})});
 $("#goo-box").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.closest(".goo-r")&&e.target.tagName==="INPUT")e.target.blur()});
 $("#goo-box").addEventListener("focusout",function(e){if(e.target.closest(".goo-r")&&e.target.tagName==="INPUT")setTimeout(renderGoo,250)});
 $("#goo-box").addEventListener("click",function(e){
@@ -5140,7 +5173,8 @@ $("#goo-box").addEventListener("click",function(e){
 $("#pl-goo").addEventListener("click",function(){setTab("set");var d=openIn("#goo-box");if(d)setTimeout(function(){$("#sp-goo").scrollIntoView({block:"center"})},80)});
 $("#pl-week").addEventListener("click",function(e){var b=e.target.closest("[data-goo]");if(!b)return;e.stopImmediatePropagation();toast(b.dataset.goo)},true);
 var gooSeen=null;
-function gooSync(){var k=JSON.stringify(gooL());if(k===gooSeen)return;gooSeen=k;gooLoad();renderGoo()} // réglages reçus d'un autre appareil
+function gooK(){return JSON.stringify([gooL(),state.settings.gcalW])}
+function gooSync(){var k=gooK();if(k===gooSeen)return;gooSeen=k;gooLoad();renderGoo()} // réglages reçus d'un autre appareil
 setInterval(function(){if(!document.hidden)gooPull()},15*6e4);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)gooPull()});
 
@@ -5265,6 +5299,7 @@ $("#pi-go").addEventListener("click",function(){
 $("#pl-cfg-open").addEventListener("click",function(){var c=$("#pl-cfg");c.open=true;c.scrollIntoView({behavior:"smooth",block:"start"})});
 $("#pl-suggest").addEventListener("click",function(){var m=suggestWeek(plui.week);plSave();toast(m)});
 $("#pl-copy").addEventListener("click",function(){
+  var lk=wdays(plui.week).filter(function(d){return (gooWork(d)||{}).kind==="work"})[0];if(lk){gooLock(lk);return}
   var n=0;wdays(plui.week).forEach(function(d){var P=pday(addDays(d,-7));if(P&&P.kind){var D=pdayW(d);D.kind=P.kind;D.start=P.start;D.end=P.end;D.pause=P.pause;if(P.shifts)D.shifts=P.shifts.slice();else delete D.shifts;n++}});
   if(!n){toast("Rien à copier : la semaine dernière est vide.");return}
   plSave();toast("Horaires de la semaine dernière copiés.");
@@ -5282,7 +5317,7 @@ $("#pl-week").addEventListener("click",function(e){
 // saisie de la semaine
 var wDlg=$("#pw-dialog");
 function weekOpen(){
-  var days=wdays(plui.week);
+  var days=wdays(plui.week);if(days.some(function(d){return (gooWork(d)||{}).kind==="work"})){gooLock(days.filter(function(d){return (gooWork(d)||{}).kind==="work"})[0]);return}
   $("#pw-rows").innerHTML=days.map(function(d,i){var D=pday(d)||{};return '<div class="pw-row"><b>'+esc(cap(parseYmd(d).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})))+'</b>'+
     '<select data-i="'+i+'" data-k="kind" aria-label="Type de journée"><option value="">—</option><option value="work"'+(D.kind==="work"?" selected":"")+'>Travail</option><option value="off"'+(D.kind==="off"?" selected":"")+'>Repos</option><option value="leave"'+(D.kind==="leave"?" selected":"")+'>Congé</option></select>'+
     '<input type="time" data-i="'+i+'" data-k="start" value="'+esc(D.start||"")+'" aria-label="Début">'+'<input type="time" data-i="'+i+'" data-k="end" value="'+esc(D.end||"")+'" aria-label="Fin">'+
@@ -5358,6 +5393,7 @@ function pdApply(){
   persist("plan");pdView();
 }
 function dayOpen(d){
+  if(gooLock(d))return;
   plui.edit=d;plui.sel=d;var D=pday(d)||{blocks:[]};
   $("#pd-title").textContent=cap(parseYmd(d).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}));
   $("#pd-kind").value=D.kind||"";$("#pd-start").value=D.start||"";$("#pd-end").value=D.end||"";$("#pd-pause").value=D.pause!=null?D.pause:"";
@@ -5559,6 +5595,9 @@ function helloMessage(){
 }
 function helloBrief(){
   var out=[],td=today(),nowH=new Date().getHours();
+  // travail du jour avant la prise de poste, sinon celui de demain à partir de 18 h
+  [td,addDays(td,1)].some(function(d,i){var W=pday(d),n=new Date(),nm=n.getHours()*60+n.getMinutes();if(!W||W.kind!=="work"||!W.start||!W.end||(i?nowH<18:nm>=tmin(W.start)))return false;
+    var g=trPick(tripGet(d,"go")),cm=plCommute(),dp=g?navT(g.dep).m:cm?tmin(W.start)-cm:null;out.push({go:"plan",c:"#7c5cff",t:(i?"Demain, travail ":"Travail ")+W.start+"–"+W.end+(dp!=null?", pars à "+tfmt(dp):"")});return true});
   // relances
   var due=state.jobs.filter(jDue).sort(function(a,b){return jRelDate(a)<jRelDate(b)?-1:1});
   if(due.length)out.push({go:"job",c:"#ffb454",t:due.length+" candidature"+(due.length>1?"s":"")+" à relancer ("+due.slice(0,2).map(function(j){return j.co}).join(", ")+(due.length>2?"…":"")+")"});
