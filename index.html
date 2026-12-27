@@ -2842,7 +2842,7 @@ function bankInfo(){
     if(m<b.date.slice(0,7)||m>t.slice(0,7))return;
     (state.fin[m]||[]).forEach(function(x){
       if(x.date>t)return;
-      var after=x.date>b.date||(x.date===b.date&&!x.rec&&!x.bk&&idTime(x.id)>(b.at||0));
+      var after=x.at&&!x.bk?x.at>(b.at||0):x.date>b.date||(x.date===b.date&&!x.rec&&!x.bk&&idTime(x.id)>(b.at||0));
       if(!after)return;
       delta+=x.type==="in"?x.amount:-x.amount;n++;
     });
@@ -3123,7 +3123,7 @@ function renderM2(){
 function prelFind(m,id){return prelItems(m).filter(function(x){return x.id===id})[0]}
 function prelAct(m,id,a){
   var x=prelFind(m,id);if(!x)return;
-  if(a==="ok"){var d=x.date>today()?today():x.date;(state.fin[m]=state.fin[m]||[]).push({id:x.id,date:d,label:x.r.label,amount:x.amount,type:x.r.type,cat:x.r.cat,rec:x.r.id});
+  if(a==="ok"){var d=x.date>today()?today():x.date;(state.fin[m]=state.fin[m]||[]).push({id:x.id,date:d,label:x.r.label,amount:x.amount,type:x.r.type,cat:x.r.cat,rec:x.r.id,at:Date.now()});
     persist("fin-"+m);renderFin();toast(x.r.label+" : passé",function(){state.fin[m]=state.fin[m].filter(function(o){return o.id!==x.id});persist("fin-"+m);renderFin()})}
   else if(a==="skip"){(state.finSkip[m]=state.finSkip[m]||[]).push(x.id);persist("fin-"+m);renderFin();toast(x.r.label+" : pas ce mois",function(){state.finSkip[m]=state.finSkip[m].filter(function(i){return i!==x.id});persist("fin-"+m);renderFin()})}
   else if(a==="undo"){state.fin[m]=(state.fin[m]||[]).filter(function(o){return o.id!==x.id});if(state.finSkip[m])state.finSkip[m]=state.finSkip[m].filter(function(i){return i!==x.id});persist("fin-"+m);renderFin()}
@@ -7439,7 +7439,7 @@ function pyRender(){
 function pyOpen(){payC.t=0;pyRender();dlgOpen(pyDlg)}
 $("#m2-pay").addEventListener("click",pyOpen);$("#plc-pay").addEventListener("click",pyOpen);$("#py-close").addEventListener("click",function(){dlgClose(pyDlg)});
 $("#py-ok").addEventListener("submit",function(ev){
-  ev.preventDefault();var a=num($("#py-amt").value),x=payItem();if(!(a>0)){flash("#py-amt");return}if(!x)return;var m=x.r.start,o={id:x.id,date:today(),label:x.r.label,amount:Math.round(a*100)/100,type:"in",cat:"Salaire",rec:"pay"};
+  ev.preventDefault();var a=num($("#py-amt").value),x=payItem();if(!(a>0)){flash("#py-amt");return}if(!x)return;var m=x.r.start,o={id:x.id,date:today(),label:x.r.label,amount:Math.round(a*100)/100,type:"in",cat:"Salaire",rec:"pay",at:Date.now()};
   (state.fin[m]=state.fin[m]||[]).push(o);persist("fin-"+m);dlgClose(pyDlg);renderFin();
   toast("Salaire enregistré : "+eur.format(a),function(){state.fin[m]=state.fin[m].filter(function(y){return y.id!==o.id});persist("fin-"+m);renderFin()});
 });
