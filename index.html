@@ -1370,14 +1370,21 @@ input:focus,select:focus,textarea:focus,:is(.m2-side,body.m2 .modal) input:focus
   body.m2:not(.m2f):not([data-tab="home"]) .wrap{padding-bottom:40px; padding-top:16px} body.m2f .wrap,body[data-tab="home"] .wrap{padding-top:16px; padding-bottom:16px; justify-content:center} #toast{bottom:26px}
 }
 @media (min-width:1200px){body.sbx{--sbw:264px} .cv{height:clamp(120px, calc(100vh - 560px), 420px)}}
-@media (min-width:1200px) and (max-width:1560px){.sbx .m2-hero{padding:22px 20px 22px 24px} .sbx .m2-big{font-size:54px} .sbx .m2-hero .m2-acc{padding:0 12px; font-size:.94rem}}
-@media (min-width:1200px) and (max-width:1420px){.sbx .pc,.sbx .pc-in{width:204px; height:204px} .sbx .pc-in{padding:16px} .sbx .pc .pc-lg{width:46px; height:46px} .sbx .pc .pc-ok{right:16px; top:16px; width:44px; height:44px} .sbx .pc-x strong{font-size:1.8rem} .sbx .pc.go{width:0} .sbx .pc-wrap{flex-basis:674px} .sbx .pc-empty{height:204px} .sbx .m2-hero{padding:20px 22px} .sbx .m2-big{font-size:46px}}
 @media (min-width:761px) and (max-height:940px){.sb .sb-i{height:44px} .sb .sb-u{height:38px; margin-top:2px} .sb-n{padding:14px 14px 8px} .sb-o{padding:12px 14px} .sb-i + .sb-i,.sbg{margin-top:2px}}
 @media (min-width:761px) and (max-height:800px){.sb .sb-i{height:38px} .sb .sb-u{height:32px; margin-top:1px} .sb-c{margin-bottom:4px} .sb-n{padding:10px 14px 6px} .sb-o{padding:8px 14px 10px} .sbx .sb-h{height:64px} .sbx .sb-tg{bottom:10px} .sb-h{height:112px; padding-bottom:46px} .sb .sb-tg{bottom:6px}}
 @media (min-width:1200px) and (max-width:1420px){.sbx .h-head{grid-template-columns:auto auto; justify-content:space-between} .sbx .h-head > div:first-child{grid-column:1; font-size:52px}}
 @media (prefers-reduced-motion:reduce){body,.side,.side *{transition:none!important}}
 /* police : un peu plus grasse et aérée dans les petits textes */
 body.m2{font-weight:500; letter-spacing:.012em} small,.note,.k-lbl,.sub,.m2-after,.cv-x,input,select,textarea{font-weight:500} .num,.tile b,.pc-x strong,.k-big,.m2-big,.pg-bh{letter-spacing:.005em!important} .m2-big{font-weight:600}
+/* Finances plus compact, logo du préleveur en fond de carte */
+.pc,.pc-in{width:184px; height:184px} .pc-in{padding:15px 16px; border-radius:18px} .pc .pc-adj,.pc-rail{border-radius:18px} .pc.go{width:0} .pc-empty{height:184px; font-size:1.15rem}
+.pc-wrap{padding:14px 16px 16px} @media (min-width:1200px){.pc-wrap{flex-basis:610px}} .pc-head{min-height:40px; margin-bottom:10px} .pc-head h3{font-size:1.06rem; margin-left:2px} .pc-ar{width:40px; height:40px; border-radius:12px}
+.pc .pc-lg{width:38px; height:38px; border-radius:12px; font-size:.86rem} .pc .pc-ok{right:13px; top:13px; width:38px; height:38px; border-radius:12px} .pc .pc-ok::after{content:""; position:absolute; inset:-5px} .pc .pc-ok svg{width:18px; height:18px}
+.pc-x b{font-size:.94rem} .pc-x strong{font-size:1.5rem; font-weight:600} .pc-x em{font-size:.8rem!important; padding:2px 9px!important; border-radius:8px!important; margin-top:4px} .pc-adj span{right:14px; bottom:14px; font-size:.85rem}
+.pc-in > .pc-bg{position:absolute; right:-34px; top:26px; width:146px; height:146px; border-radius:34px; overflow:hidden; display:grid; place-items:center; pointer-events:none; transform:rotate(-16deg); opacity:.34; color:rgba(255,255,255,.55); font-size:5.2rem; font-weight:700; letter-spacing:-.04em; -webkit-mask-image:linear-gradient(255deg,#000 18%,transparent 92%); mask-image:linear-gradient(255deg,#000 18%,transparent 92%); transition:transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s} .pc-bg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .4s} .pc-bg img.on{opacity:1} .pc-bg:has(img.on){color:transparent; opacity:.5} .pc:hover .pc-bg{transform:rotate(-8deg) scale(1.06)}
+.m2-hero{padding:20px 24px} .m2-hero h2{font-size:1.06rem} .m2-big,.m2-big.l{font-size:42px} .m2-after{font-size:.98rem} .m2-hero .m2-acc{min-height:44px; margin-top:14px; font-size:.92rem} .m2-curve{padding:16px 24px 12px} .cv-x{font-size:.9rem} .cv-m div{font-size:.9rem; padding:7px 13px; top:-56px} .cv-m b{font-size:1.02rem} #cv-l{stroke-width:3} .cv-m::before{left:-7px; top:-7px; width:14px; height:14px}
+@media (min-width:1200px){body.m2f .wrap{max-width:1180px} .cv{height:clamp(120px, calc(100vh - 520px), 260px)}}
+@media (prefers-reduced-motion:reduce){.pc-bg,.pc-bg img{transition:none!important}}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -2916,8 +2923,8 @@ function renderPc(){
   $("#pc-sum").textContent=todo.length?todo.length+" prélèvement"+(todo.length>1?"s":"")+" à venir":"Prélèvements";
   $("#pc-rail").hidden=!todo.length;$("#pc-empty").hidden=!!todo.length;var nv=$("#pc-wrap .pc-nav");nv.hidden=todo.length<2;nv.classList.toggle("few",todo.length<4);
   $("#pc-rail").innerHTML=todo.map(function(x,i){
-    var lt=x.date<=t,c=pcCol(x.r),k=' data-m="'+m+'" data-id="'+esc(x.id)+'"',lb=esc(x.r.label.replace(/^Échéance\s+/,""));
-    return '<article class="pc'+(lt?" late":"")+'" style="--d:'+c[0]+';--b:'+c[1]+';--i:'+i+'"><div class="pc-in"><button type="button" class="pc-adj" data-pc="adj"'+k+' aria-label="Ajuster : '+lb+'"><span>Ajuster</span></button>'+logoHTML(x.r)+
+    var lt=x.date<=t,c=pcCol(x.r),lg=logoHTML(x.r),k=' data-m="'+m+'" data-id="'+esc(x.id)+'"',lb=esc(x.r.label.replace(/^Échéance\s+/,""));
+    return '<article class="pc'+(lt?" late":"")+'" style="--d:'+c[0]+';--b:'+c[1]+';--i:'+i+'"><div class="pc-in">'+lg.replace("pc-lg","pc-bg")+'<button type="button" class="pc-adj" data-pc="adj"'+k+' aria-label="Ajuster : '+lb+'"><span>Ajuster</span></button>'+lg+
       '<button type="button" class="pc-ok" data-pc="ok"'+k+' aria-label="Marquer comme passé : '+lb+'" title="Passé"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'+
       '<div class="pc-x"><b>'+lb+'</b><strong>'+(x.r.type==="in"?"+ ":"")+eur.format(x.amount).replace(/,00(?=\s)/,"")+'</strong><em>'+(lt?dShort(x.date)+", passé ?":dShort(x.date))+'</em></div></div></article>';
   }).join("");
