@@ -1508,19 +1508,6 @@ button.mc-a{all:unset; box-sizing:border-box; cursor:pointer; min-height:200px; 
 .chip,.ghost.sm,button.primary.sm,.seg button,button.link,.b3-v button{min-height:40px} .b3-v button{box-sizing:border-box; display:grid; place-items:center} button.del{min-width:40px; min-height:40px}
 .ptl-seg span,.c-p30 .ptl-seg span{font-size:.7rem}
 }
-/* Raid */
-@media (min-width:761px){#h-raid{display:none}}
-#rd-main:not([hidden]){display:flex; flex-direction:column; gap:16px} .rd-b{padding:16px; border-radius:24px; background:var(--pan); border:1px solid rgba(255,255,255,.07); border-top-color:rgba(255,255,255,.13)} .rd-b>h3,.rd-h h3{margin:4px 6px 14px} .rd-h{display:flex; align-items:center; gap:8px; margin-bottom:12px} .rd-h h3{flex:1; margin:0 6px!important}
-.rd-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px} .rd-x{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc((100% - 28px)/3); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:-3px; padding:3px}
-.ra,button.rc{box-sizing:border-box; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; padding:10px 16px 16px; border-radius:20px; background:radial-gradient(120% 70% at 50% 0,color-mix(in srgb,var(--rc) 20%,transparent),transparent 70%),linear-gradient(170deg,#24222f,#18171f); border:1px solid rgba(255,255,255,.08); color:var(--ink)} .ra canvas{width:100%; height:170px} .ra small{color:color-mix(in srgb,var(--rc) 55%,#fff); font-weight:600; font-size:.86rem} .ra>b{font-size:1.2rem; font-weight:600; margin-top:3px} .ra>span{color:var(--muted); font-size:.92rem; margin-top:3px} .ra p{margin:10px 0 14px; font-size:.94rem; line-height:1.45} .ra p em{display:block; font-style:normal; color:var(--muted); font-size:.86rem} .ra .ghost{margin-top:auto}
-button.rc{font:inherit; cursor:pointer; scroll-snap-align:start; transition:border-color .25s,transform .15s} .rc:active{transform:scale(.985)} .rc:hover{border-color:rgba(255,255,255,.2)} .rc[aria-pressed=true]{border-color:#a48bff; box-shadow:0 0 0 2px rgba(124,92,255,.35)} .rc:focus-visible,.rz:focus-visible{outline:2px solid #fff; outline-offset:2px} .rc canvas{width:100%; height:104px} .rc>b{font-size:1.08rem; font-weight:600; overflow-wrap:anywhere} .rc>small{color:var(--muted); margin-top:2px}
-.rc-s{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; width:100%; margin:14px 0 12px} .rc-s span{display:flex; flex-direction:column; align-items:center; gap:2px} .rc-s em{font-style:normal; font-size:.76rem; color:var(--muted)} .rc-s strong{font-weight:600; font-variant-numeric:tabular-nums} .rc-s u{text-decoration:none; font-size:.84rem; font-weight:600; color:#6fdcab; font-variant-numeric:tabular-nums} .rc-s u::before{content:"→ "} .rc-d{display:flex; gap:6px; margin-top:auto} .rc-d i{width:9px; height:9px; border-radius:50%; box-sizing:border-box; border:1.5px solid rgba(255,255,255,.28)} .rc-d .ok{background:rgba(255,255,255,.55); border-color:transparent} .rc-d .up{background:#3ecf8e; border-color:transparent; box-shadow:0 0 0 3px rgba(62,207,142,.2)}
-#rd-det:not([hidden]){display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:30px; padding:22px 8px 6px} #rd-det h3{margin:0 0 12px} .rd-t{width:100%; border-collapse:collapse; margin-top:14px; font-variant-numeric:tabular-nums} .rd-t th,.rd-t td{padding:8px 4px; text-align:right; font-weight:400; border-top:1px solid rgba(255,255,255,.07)} .rd-t th:first-child{text-align:left; color:var(--muted)} .rd-t thead th{color:var(--muted); font-size:.82rem; border:0} .rd-t .m th,.rd-t .m td{color:var(--ink); font-weight:600} .rd-t td.up{color:#6fdcab} .rd-t td.dn{color:var(--muted)}
-.rd-dr{display:flex; flex-direction:column; gap:10px} .rd-r{display:flex; align-items:center; gap:13px; padding:11px 14px; border-radius:16px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.07)} .rd-r>i{flex:none; width:40px; height:40px; display:grid; place-items:center; border-radius:12px; font-style:normal; font-size:.86rem; font-weight:600; color:#fff; background:color-mix(in srgb,var(--rc) 42%,#17161d); border:1px solid color-mix(in srgb,var(--rc) 70%,transparent)} .rd-r span{flex:1; min-width:0} .rd-r b{font-weight:600} .rd-r small{display:block; color:var(--muted); font-size:.82rem; line-height:1.4} .rd-r .s{color:#d5d1e2} .rd-r>em{font-style:normal; font-size:.86rem; color:var(--muted)}
-button.rz{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; justify-content:flex-end; min-height:158px; padding:18px 20px; border-radius:20px; background:linear-gradient(170deg,#24222f,#18171f); border:1px solid rgba(255,255,255,.08); transition:border-color .25s} .rz:hover{border-color:rgba(255,255,255,.2)} .rz[aria-pressed=true]{border-color:#a48bff; box-shadow:0 0 0 2px rgba(124,92,255,.35)} .rz strong{font-size:2.1rem; font-weight:500; letter-spacing:-.02em; margin-bottom:auto} .rz b{font-weight:600} .rz small{color:var(--muted)} button.rz.up{background:linear-gradient(150deg,#7a55f5,#5232c4)} .rz.up small{color:#e2d9ff}
-#rd-list:not([hidden]){padding:22px 6px 4px} #rd-list h3{margin:0 0 10px} .rd-g{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} .rd-s{border-top:1px solid rgba(255,255,255,.08)} .rd-s summary{display:flex; justify-content:space-between; padding:14px 4px; cursor:pointer; list-style:none} .rd-s summary::-webkit-details-marker{display:none} .rd-s summary b{font-weight:600} .rd-s summary span{color:var(--muted)} .rd-k{padding:0 4px 16px} .rd-k p{margin:0 0 8px}
-.rd-e:not([hidden]){display:flex; flex-direction:column; align-items:center; gap:10px; padding:26px; text-align:center} #rd-ecv{width:220px; height:200px} .rd-e h3{margin:0} .rd-o{margin:0 0 4px; padding-left:20px; line-height:1.7}
-@media (max-width:1100px){.rd-x{grid-auto-columns:min(270px,76vw)} #rd-det:not([hidden]){grid-template-columns:1fr}} @media (max-width:760px){.rd-b{padding:12px} #rd-acts{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:78vw; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none} #rd-acts .ra{scroll-snap-align:start} #rd-sel{gap:8px} button.rz{min-height:132px; padding:13px 12px} .rz strong{font-size:1.5rem} .rz small{display:none} .rd-g{grid-template-columns:1fr} .rd-h .pl-arr{display:none} #rd-date{display:none}}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -1547,7 +1534,7 @@ button.rz{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-d
       <div class="card c-rev is-link" id="card-rev" data-go="rev" data-label="Ouvrir le bilan du mois"></div>
       <div class="card c-meds is-link" id="card-meds" data-go="meds" data-label="Ouvrir les médicaments"></div>
     </div>
-    <div class="h-foot"><span class="note" id="h-tip" hidden>Glisse les cartes pour les réorganiser (sur téléphone, avec la poignée ⠿). Touche la taille pour l'agrandir, « Visible » pour la masquer.</span><button class="ghost sm" type="button" id="h-reset" hidden>Réinitialiser</button><button type="button" class="ghost" id="h-raid" hidden>Raid</button><button class="ghost sm" type="button" id="h-open">Personnaliser l'accueil</button></div>
+    <div class="h-foot"><span class="note" id="h-tip" hidden>Glisse les cartes pour les réorganiser (sur téléphone, avec la poignée ⠿). Touche la taille pour l'agrandir, « Visible » pour la masquer.</span><button class="ghost sm" type="button" id="h-reset" hidden>Réinitialiser</button><button class="ghost sm" type="button" id="h-open">Personnaliser l'accueil</button></div>
   </section>
 
   <!-- PLANNING -->
@@ -1867,17 +1854,6 @@ button.rz{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-d
 
   <!-- RÉGLAGES -->
 
-  <section class="view" id="v-raid" aria-label="Raid">
-    <div class="ai-bar"></div>
-    <div class="phead" style="margin:0"><h2 style="text-align:left">Raid</h2><small class="note" id="rd-date" style="margin:0 14px 0 auto"></small><button type="button" class="ghost" data-rimp>Mettre à jour</button></div>
-    <div class="panel rd-e" id="rd-empty"><canvas id="rd-ecv" aria-hidden="true"></canvas><h3>Importe ton compte</h3><p class="note">Le fichier vient d'Optimizer. Il est lu sur ton appareil.</p><button type="button" class="primary" data-rimp>Importer</button></div>
-    <div id="rd-main" hidden>
-      <div class="rd-b"><h3>À faire maintenant</h3><div class="rd-3" id="rd-acts"></div></div>
-      <div class="rd-b"><div class="rd-h"><h3>Mes champions</h3><button type="button" class="pl-arr" data-rs="-1" aria-label="Champions précédents">‹</button><button type="button" class="pl-arr" data-rs="1" aria-label="Champions suivants">›</button></div><div class="rd-3 rd-x" id="rd-ch"></div><div id="rd-det" hidden></div></div>
-      <div class="rd-b"><h3>Tri des artefacts</h3><div class="rd-3" id="rd-sel"></div><div id="rd-list" hidden></div></div>
-      <p class="note" style="margin:0 8px">Stats calculées avec tes pièces, tes sets, tes maîtrises et ta Grande Salle, sans les reliques ni les bénédictions.</p>
-    </div>
-  </section>
   <section class="view" id="v-rev" aria-label="Bilan du mois">
     <button class="back" type="button" data-go="home">← Accueil</button>
     <div class="stepper">
@@ -2220,11 +2196,6 @@ button.rz{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-d
       <button class="primary" type="submit" id="f-submit">Ajouter la dépense</button>
     </form>
 </dialog>
-<dialog class="modal" id="rd-dialog" aria-labelledby="rd-dh">
-  <div class="phead"><h3 id="rd-dh">Mettre à jour ton compte</h3><button class="mclose" type="button" id="rd-close" aria-label="Fermer">×</button></div>
-  <ol class="rd-o"><li>Ouvre Optimizer dans Safari, connecté, et lance un import.</li><li>Fais <b>Option + Cmd + I</b>, onglet <b>Réseau</b>, puis recharge la page.</li><li>Clique sur <b>Account</b>, puis dans le texte à droite.</li><li>Fais <b>Cmd + S</b>, ou copie tout dans TextEdit.</li></ol>
-  <input type="file" id="rd-file" accept=".json,.rtf,.txt" hidden><button type="button" class="primary" id="rd-pick">Choisir le fichier</button><p class="note bad" id="rd-err" role="alert"></p>
-</dialog>
 <dialog class="modal" id="md-dialog" aria-labelledby="md-h">
   <div class="phead"><h3 id="md-h">Nouveau traitement</h3><button class="mclose" type="button" id="md-close" aria-label="Fermer">×</button></div>
   <form id="md-form" novalidate style="display:flex;flex-direction:column;gap:12px">
@@ -2364,6 +2335,7 @@ function loadLocal(){
   try{var r=localStorage.getItem(LS);if(r){var p=JSON.parse(r);if(p&&typeof p==="object"){state={settings:p.settings||{},fin:p.fin||{},cal:p.cal||{},rec:Array.isArray(p.rec)?p.rec:[],finSkip:p.finSkip||{},finMove:p.finMove||{},jobs:Array.isArray(p.jobs)?p.jobs:[],act:p.act&&typeof p.act==="object"?p.act:{},body:Array.isArray(p.body)?p.body:[],p30:Array.isArray(p.p30)?p.p30:[],books:Array.isArray(p.books)?p.books:[],plan:p.plan&&typeof p.plan==="object"?p.plan:{},inbox:Array.isArray(p.inbox)?p.inbox:[],subs:Array.isArray(p.subs)?p.subs:[],credits:Array.isArray(p.credits)?p.credits:[],products:[],meds:mdNorm(p.meds),shop:shNorm(p.shop),sav:savNorm(p.sav),c1:c1Norm(p.c1)}}}}catch(e){}
 
 }
+try{localStorage.removeItem("carnet-raid")}catch(e){}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -2658,9 +2630,9 @@ function openIn(sel){var el=$(sel),d=el&&el.closest("details");if(d)d.open=true;
 function setTab(t){
   if(String(t).indexOf(":")>0){var sp=String(t).split(":");t=sp[0];if(t==="fin")setFinPane(sp[1])}
   if(t==="set"&&ui.tab!=="set")setOpenFor();
-  ui.tab=t;document.body.dataset.tab=t;if(typeof viewAnim==="function")setTimeout(function(){viewAnim(t)},0);if(t==="rev")renderRev();if(t==="raid")setTimeout(rdOpen,0);if(t==="body"&&B3.need)setTimeout(renderModel,0);if(t==="cons")setTimeout(function(){cs.sel="";renderCons(true)},0);if(t==="lib"&&typeof lcCenter==="function")setTimeout(function(){lcCenter(false)},30);
+  ui.tab=t;document.body.dataset.tab=t;if(typeof viewAnim==="function")setTimeout(function(){viewAnim(t)},0);if(t==="rev")renderRev();if(t==="body"&&B3.need)setTimeout(renderModel,0);if(t==="cons")setTimeout(function(){cs.sel="";renderCons(true)},0);if(t==="lib"&&typeof lcCenter==="function")setTimeout(function(){lcCenter(false)},30);
   window.scrollTo(0,0);
-  ["home","fin","cons","shop","cal","body","meds","job","p30","lib","plan","rev","raid","set"].forEach(function(k){$("#v-"+k).classList.toggle("on",k===t)});
+  ["home","fin","cons","shop","cal","body","meds","job","p30","lib","plan","rev","set"].forEach(function(k){$("#v-"+k).classList.toggle("on",k===t)});
   var gg=grpOf(t);if(gg)ui.lastIn[gg]=t;
   document.querySelectorAll(".sbtn").forEach(function(b){b.classList.toggle("on",b.dataset.grp?b.dataset.grp===gg:b.dataset.go===t)});
   document.querySelectorAll(".gnav button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.gt===t&&!b.dataset.po&&(!b.dataset.p||b.dataset.p===(ui.finPane==="charges"?"charges":"month"))?"true":"false")});
@@ -2684,8 +2656,8 @@ window.addEventListener("popstate",function(){
   if(open.length){open.forEach(function(d){d.close()});try{history.pushState({tab:ui.tab},"",location.pathname+location.search+(ui.tab==="home"?"":"#"+ui.tab))}catch(e){}return}
   routePop=true;try{setTab(routeTab())}finally{routePop=false}
 });
-var GRP={home:["home","rev","raid"],money:["fin","cons","shop"],body:["cal","body","meds"],work:["plan","job"],know:["lib","p30"]};
-var TABN={fin:"Finances",cons:"Conseiller",shop:"Courses",meds:"Médicaments",home:"Accueil",rev:"Bilan du mois",raid:"Raid",cal:"Calories",body:"Pesée",plan:"Planning",job:"Candidatures",prod:"Fiches conseil",lib:"Bibliothèque",p30:"Projet 30"};
+var GRP={home:["home","rev"],money:["fin","cons","shop"],body:["cal","body","meds"],work:["plan","job"],know:["lib","p30"]};
+var TABN={fin:"Finances",cons:"Conseiller",shop:"Courses",meds:"Médicaments",home:"Accueil",rev:"Bilan du mois",cal:"Calories",body:"Pesée",plan:"Planning",job:"Candidatures",prod:"Fiches conseil",lib:"Bibliothèque",p30:"Projet 30"};
 ui.lastIn={};
 function grpOf(t){for(var k in GRP)if(GRP[k].indexOf(t)>=0)return k;return null}
 document.querySelectorAll(".back,.sbtn").forEach(function(b){b.addEventListener("click",function(){
@@ -7107,207 +7079,6 @@ function mdLookUi(){
 }
 $("#md-look").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.sh)mdL.s=b.dataset.sh;if(b.dataset.ca)mdL.a=b.dataset.ca;if(b.dataset.cb)mdL.b=b.dataset.cb;mdL.t=1;mdLookUi()});
 $("#md-look").addEventListener("change",function(e){if(e.target.id==="md-cut"){mdL.cut=e.target.checked?1:0;mdL.t=1;mdLookUi()}});
-/* ---------- Raid : lecture du compte, calcul des stats, conseils (tout se passe sur l'appareil) ---------- */
-var RDS={1:["Life",2,"hp%",.15],2:["Offense",2,"atk%",.15],3:["Defense",2,"def%",.15],4:["Speed",2,"spd%",.12],5:["Critical Rate",2,"cr",.12],6:["Critical Damage",2,"cd",.2],7:["Accuracy",2,"acc",40],8:["Resistance",2,"res",40],9:["Lifesteal",4],10:["Fury",4],11:["Daze",4],12:["Cursed",4],13:["Frost",4],14:["Frenzy",4],15:["Regeneration",4],16:["Immunity",4],17:["Shield",4],18:["Relentless",4],19:["Savage",4],20:["Destroy",4],21:["Stun",4],22:["Toxic",4],23:["Provoke",4],24:["Retaliation",2],25:["Avenging",4],26:["Stalwart",4],27:["Reflex",4],28:["Curing",4],29:["Cruel",2,"atk%",.15],30:["Immortal",2,"hp%",.15],31:["Divine Offense",2,"atk%",.15],32:["Divine Critical Rate",2,"cr",.12],33:["Divine Life",2,"hp%",.15],34:["Divine Speed",2,"spd%",.12],37:["Resilience",2,"hp%",.1,"def%",.1],38:["Perception",2,"acc",40,"spd%",.05],39:["Affinitybreaker",4,"cd",.3],40:["Untouchable",4,"res",40],41:["Fatal",2,"atk%",.15,"cr",.05],42:["Frostbite",2],43:["Bloodthirst",4,"cr",.12],44:["Guardian",4],45:["Fortitude",2,"res",40,"def%",.1],46:["Lethal",4,"cr",.1],49:["Killstroke",2,"cd",.2,"spd%",.05],50:["Instinct",4,"spd%",.12],51:["Bolster",4],52:["Defiant",2,"def%",.1],53:["Impulse",2,"spd%",.12],54:["Zeal",2,"cd",.2],57:["Righteous",2,"spd%",.1,"res",40]};
-/* sets variables : ce que chaque pièce ajoute ; "*" = effet à ne pas casser */
-var RDV={35:["Swift Parry","cd",.15,"spd%",.08,"cd",.15,"*spd%",.1,"hp%",.1,"*",0,"hp%",.15,"spd%",.1,"*",0],36:["Deflection","acc",20,"spd%",.1,"acc",20,"*",0,"spd%",.1,"*",0,"acc",20,"spd%",.12,"*",0],47:["Protection","res",20,"hp%",.15,"spd%",.12,"*",0,"spd%",.12,"*",0,"res",20,"spd%",.08,"*",0],48:["Stoneskin","hp%",.08,"res",40,"def%",.15,"*",0,"def%",.15,"*",0,"hp%",.08,"res",40,"*",0],58:["Supersonic","res",20,"hp%",.15,"spd%",.1,"*",0,"spd%",.1,"*",0,"res",20,"spd%",.12,"*",0],59:["Merciless","atk%",.1,"cd",.15,"spd%",.05,"*",0,"atk%",.15,"*",0,"spd%",.05,"cd",.15,"*",0],60:["Slayer","cr",.05,"cd",.15,"spd%",.05,"*",0,"cr",.1,"*",0,"cd",.15,"spd%",.05,"*",0],61:["Feral","acc",40,"spd%",.05,"acc",40,"*",0,"spd%",.05,"*",0,"acc",40,"spd%",.05,"*",0],62:["Pinpoint","acc",20,"spd%",.1,"acc",20,"*",0,"spd%",.1,"*",0,"acc",20,"spd%",.12,"*",0],63:["Stonecleaver","atk%",.1,"cd",.15,"spd%",.05,"*",0,"atk%",.15,"*",0,"spd%",.05,"cd",.15,"*",0],64:["Rebirth","res",20,"spd%",.1,"res",20,"*",0,"spd%",.1,"*",0,"res",20,"spd%",.12,"*",0],65:["Chronophage","res",20,"spd%",.1,"res",20,"*",0,"spd%",.1,"*",0,"res",20,"spd%",.12,"*",0],66:["Mercurial","res",20,"hp%",.15,"spd%",.08,"*",0,"spd%",.12,"*",0,"res",20,"spd%",.12,"*",0]};
-var RDA={1000:"Refresh",1001:"Cleansing",1002:"Bloodshield",1003:"Reaction",1004:"Revenge"},RDK=["","Casque","Plastron","Gants","Bottes","Arme","Bouclier","Anneau","Amulette","Bannière"],RDF=["","Banner Lords","High Elves","Sacred Order","Coven of Magi","Ogryn Tribes","Lizardmen","Skinwalkers","Orcs","Demonspawn","Undead Hordes","Dark Elves","Knights Revenant","Barbarians","Sylvan Watchers","Shadowkin","Dwarves","Argonites"];
-var RDB={1:["hp%","hp"],2:["atk%","atk"],3:["def%","def"],4:["spd%","spd"],5:["res","res"],6:["acc","acc"],7:["cr","cr"],8:["cd","cd"]};
-var RDM={500112:["atk",75],500113:["cr",.05],500122:["cd",.1],500164:["cd",.2],500212:["def",75],500213:["res",10],500261:["def",200],500264:["res",50],500312:["hp",810],500313:["acc",10],500361:["hp",3000],500364:["acc",50]};
-var RDG=[0,.02,.03,.04,.06,.08,.1,.12,.14,.17,.2],RDGC=[0,.02,.04,.06,.08,.1,.12,.15,.18,.21,.25],RDGA=[0,5,10,15,20,30,40,50,60,70,80];
-function rdSet(s){return RDV[s]?RDV[s][0]:RDS[s]?RDS[s][0]:RDA[s]||(s?"Set "+s:"")}
-/* le fichier d'Optimizer (JSON, ou JSON collé dans TextEdit) vers une copie compacte */
-function rdParse(t){
-  if(/^\s*\{\\rtf/.test(t)){
-    var i=t.indexOf("\\{");if(i<0)throw new Error("rtf");
-    t=t.slice(i).replace(/\\\r?\n/g,"\n").replace(/\\u(-?\d+) ?\??/g,function(m,n){return String.fromCharCode((+n+65536)%65536)}).replace(/\\'([0-9a-f]{2})/gi,function(m,h){return String.fromCharCode(parseInt(h,16))}).replace(/\\([{}\\])/g,function(m,c){return c==="{"?"\u0001":c==="}"?"\u0002":"\u0003"}).replace(/\\[a-z]+-?\d* ?/g,"").replace(/[{}]/g,"").replace(/\u0001/g,"{").replace(/\u0002/g,"}").replace(/\u0003/g,"\\");
-    t=t.slice(0,t.lastIndexOf("}")+1);
-  }
-  var d=JSON.parse(t);if(!d||!Array.isArray(d.artifacts)||!Array.isArray(d.heroes)||!Array.isArray(d.heroTypes))throw new Error("format");
-  var T={},use={},fl=function(b){return [b.kind,b.isAbsolute?1:0,Math.round(((+b.value||0)+(+b.enhancement||0)+(+b.rarityBasedPowerUpValue||0))*1000)/1000]};d.heroTypes.forEach(function(x){T[x.id]=x});
-  Object.keys(d.battlePresets||{}).forEach(function(k){(d.battlePresets[k]||[]).forEach(function(h){use[h]=(use[h]||0)+1})});
-  var A=d.artifacts.map(function(a){return [a.id,a.set||0,a.rank,a.rarity,a.kind,a.level||0,a.requiredFraction||0,fl(a.primaryBonus),(a.secondaryBonuses||[]).map(function(b){return fl(b).concat(b.level||0)}),a.ascendBonus?fl(a.ascendBonus):0]});
-  var H=d.heroes.filter(function(h){return h.grade===6&&h.level>=60&&T[h.typeId]}).map(function(h){var x=T[h.typeId],f=x.forms[0],b=f.baseStats;return [h.id,x.shortName&&x.shortName.length>3&&x.name.length>22?x.shortName:x.name,x.rarity,x.fraction,f.element,f.role,[b.health*165,b.attack*11,b.defence*11,b.speed,b.criticalChance/100,b.criticalDamage/100,b.resistance,b.accuracy],h.artifacts||[],use[h.id]||0,(h.masteries||[]).filter(function(m){return RDM[m]||m===500343})]});
-  var low=d.heroes.filter(function(h){return !(h.grade===6&&h.level>=60)&&h.artifacts}).reduce(function(s,h){return s.concat(h.artifacts)},[]);
-  return {v:1,at:String(d.createdOn||new Date().toISOString()).slice(0,19),A:A,H:H.sort(function(a,b){return b[8]-a[8]}),L:low,G:["Magic","Force","Spirit","Void"].map(function(e){var g=(d.greatHall||{})[e]||{};return ["Health","Attack","Defence","CriticalDamage","Resistance","Accuracy"].map(function(k){return g[k]||0})})};
-}
-/* une pièce, prête pour le calcul ; montée à 16 si elle ne l'est pas (moyenne des tirages) */
-var RDMAIN={6:{hp:4080,atk:265,def:265,pct:.6,cd:.8,spd:45,x:96},5:{hp:3480,atk:225,def:225,pct:.5,cd:.65,spd:40,x:78}},RDU={"hp%":.06,"atk%":.06,"def%":.06,cr:.06,cd:.06,spd:5.5,acc:10.5,res:10.5,hp:380,atk:22,def:22};
-function rdPiece(a){
-  var p={id:a[0],set:a[1],rank:a[2],rar:a[3],k:a[4],lv:a[5],fr:a[6],main:a[7],s:{},subs:[],proj:a[5]<16},st=function(b){return RDB[b[0]]?RDB[b[0]][b[1]]:null};
-  var m=st(a[7]),v=a[7][2];p.m=m;
-  if(p.proj&&RDMAIN[p.rank]){var M=RDMAIN[p.rank],q=/%$/.test(m)||m==="cr"?M.pct:m==="cd"?M.cd:m==="spd"?M.spd:m==="acc"||m==="res"?M.x:M[m];if(p.k===8&&m==="cd")q=M.cd/2;if(p.k===9&&/^(hp|atk|def)$/.test(m))q*=1.5;v=Math.max(v,q)}
-  p.mv=v;if(m)p.s[m]=v;
-  var n=a[8].length,rem=0;for(var i=4;i<=16;i+=4)if(a[5]<i)rem++;var up=Math.max(0,rem-Math.max(0,4-n)),sc=p.rank===6?1:p.rank===5?.82:.6;
-  a[8].forEach(function(b){var k=st(b);if(!k)return;var w=b[2]+(n?up/Math.max(n,4)*RDU[k]*sc:0);p.s[k]=(p.s[k]||0)+w;p.subs.push([k,b[2],b[3]])});
-  if(a[9]){var c=st(a[9]);if(c){p.s[c]=(p.s[c]||0)+a[9][2];p.asc=[c,a[9][2]]}}
-  return p;
-}
-function rdSets(P){ // bonus des sets et effets actifs
-  var n={},b={},fx=[];P.forEach(function(p){if(p&&p.set&&p.set<1000)n[p.set]=(n[p.set]||0)+1});
-  Object.keys(n).forEach(function(s){var c=n[s],V=RDV[s],D=RDS[s];
-    if(V){for(var i=1;i<=c&&i<=9;i++){var k=V[i*2-1],v=V[i*2];if(k.charAt(0)==="*"){fx.push(s+":"+i);k=k.slice(1)}if(k)b[k]=(b[k]||0)+v}}
-    else if(D){var a=0;P.forEach(function(p){if(p&&p.set===+s&&p.k<7)a++});var t=Math.floor(a/D[1]);if(t){for(var j=2;j<D.length;j+=2)b[D[j]]=(b[D[j]]||0)+D[j+1]*t;if(D[1]===4||D.length===2)fx.push(s+":"+t)}}});
-  P.forEach(function(p){if(p&&p.set>=1000)fx.push(String(p.set))});return {b:b,fx:fx};
-}
-function rdStats(h,P,G){
-  var B=h[6],g=G[h[4]-1]||[0,0,0,0,0,0],S=rdSets(P),x={};P.forEach(function(p){if(p)for(var k in p.s)x[k]=(x[k]||0)+p.s[k]});var lo=h[9].indexOf(500343)>=0?1.15:1;for(var k in S.b)x[k]=(x[k]||0)+S.b[k]*lo;
-  h[9].forEach(function(m){var q=RDM[m];if(q)x[q[0]]=(x[q[0]]||0)+q[1]});var v=function(k){return x[k]||0};
-  return {hp:B[0]*(1+v("hp%")+RDG[g[0]])+v("hp"),atk:B[1]*(1+v("atk%")+RDG[g[1]])+v("atk"),def:B[2]*(1+v("def%")+RDG[g[2]])+v("def"),spd:B[3]*(1+v("spd%"))+v("spd"),cr:B[4]+v("cr"),cd:B[5]+v("cd")+RDGC[g[3]],res:B[6]+v("res")+RDGA[g[4]],acc:B[7]+v("acc")+RDGA[g[5]],fx:S.fx};
-}
-/* style de jeu : lu dans l'équipement déjà choisi, modifiable */
-var RDP={atk:["Dégâts, attaque","atk","cr","cd","spd"],hp:["Dégâts, PV","hp","cr","cd","spd"],def:["Dégâts, défense","def","cr","cd","spd"],ctl:["Contrôle","acc","spd","hp"],sup:["Soutien","spd","hp","def"]};
-function rdStyle(h,s){var B=h[6],r=[s.hp/B[0],s.atk/B[1],s.def/B[2]],k=["hp","atk","def"][r.indexOf(Math.max.apply(null,r))];if(h[7].length<6)return h[5]===0?"atk":h[5]===3?"sup":h[5]===1?"def":"hp";if(s.acc>=400)return "ctl";if(s.cr>=.7&&s.cd>=1.1||h[5]===0&&r[1]>=3)return h[5]===0&&r[1]>r[0]*.72?"atk":h[5]===1&&r[2]>r[0]*.72?"def":k;return s.acc>=200?"ctl":"sup"}
-function rdScore(s,y){
-  var L=Math.log,e=L(s.hp)+L(1+s.def/1500);
-  if(y==="ctl")return 1.1*L(s.spd)+.9*L(80+s.acc)+.4*e+.12*L(80+s.res);if(y==="sup")return 1.2*L(s.spd)+.6*e+.25*L(80+s.res);
-  return L(s[y])+L(1+Math.min(1,s.cr)*s.cd)+.6*L(s.spd)+.2*e+.08*L(80+s.acc)-Math.max(0,s.cr-1)*.4;
-}
-function rdPrep(R){
-  var X={P:{},own:{},H:R.H,G:R.G};R.A.forEach(function(a){X.P[a[0]]=rdPiece(a)});R.H.forEach(function(h){h[7].forEach(function(i){X.own[i]=h[0]})});R.L.forEach(function(i){X.own[i]=-1});
-  X.free=[[],[],[],[],[],[],[],[],[],[]];Object.keys(X.P).forEach(function(i){if(!X.own[i])X.free[X.P[i].k].push(X.P[i])});return X;
-}
-function rdWear(X,h){var P=[];h[7].forEach(function(i){var p=X.P[i];if(p)P[p.k]=p});for(var k=1;k<=9;k++)P[k]=P[k]||null;P[0]=null;return P}
-/* pièces que rien ne remplace gratuitement : on n'échange que sans casser un effet de set ni perdre de vitesse */
-function rdBetter(X,h,y,opt){
-  opt=opt||{};var cur=rdWear(X,h),real=cur.map(function(p){return p&&p.proj&&!opt.grow?rdNow(p,X):p}),P=real.slice(),s0=rdStats(h,real,X.G),fx0=s0.fx,j0=rdScore(s0,y),sw=[],taken=opt.taken||{};
-  for(var pass=0;pass<(opt.max||9);pass++){var best=null,sj=rdStats(h,P,X.G),jb=rdScore(sj,y);
-    for(var k=1;k<=9;k++)X.free[k].forEach(function(p){
-      if(taken[p.id]||(!opt.grow&&p.proj)||(p.k>6&&p.fr&&p.fr!==h[3])||p.rank<5)return;var o=P[k];P[k]=p;var s=rdStats(h,P,X.G);P[k]=o;var g=rdScore(s,y)-jb;if(g<.004||best&&g<=best.g)return;
-      if(s.spd<s0.spd-4||(y==="ctl"&&s.acc<s0.acc-10)||s.cr<Math.min(1,s0.cr)-.0001&&/atk|hp|def/.test(y))return;for(var i=0;i<fx0.length;i++)if(s.fx.indexOf(fx0[i])<0)return;best={g:g,k:k,p:p}});
-    if(!best)break;sw=sw.filter(function(q){return q.k!==best.k});sw.push({k:best.k,p:best.p,o:real[best.k],g:best.g});P[best.k]=best.p;taken[best.p.id]=1}
-  return {s0:s0,s1:rdStats(h,P,X.G),sw:sw.sort(function(a,b){return b.g-a.g}),gain:rdScore(rdStats(h,P,X.G),y)-j0,P:cur};
-}
-function rdNow(p){ // la pièce telle qu'elle est, sans la monter
-  if(!p.proj)return p;var q=Object.assign({},p,{s:{}});if(p.m)q.s[p.m]=p.main[2];p.subs.forEach(function(b){q.s[b[0]]=(q.s[b[0]]||0)+b[1]});return q;
-}
-/* tri : valeur d'une pièce pour son meilleur usage possible */
-var RDW={atk:{"atk%":1,cr:1,cd:1,spd:1.1,acc:.25,"hp%":.25,"def%":.2,atk:.35},hp:{"hp%":1,cr:1,cd:1,spd:1.1,acc:.25,"def%":.35,hp:.4},def:{"def%":1,cr:1,cd:1,spd:1.1,acc:.25,"hp%":.35,def:.35},ctl:{spd:1.3,acc:1,"hp%":.7,"def%":.65,res:.3,hp:.25,def:.2},sup:{spd:1.3,"hp%":.9,"def%":.75,res:.7,acc:.2,hp:.3,def:.25}};
-function rdValue(p){
-  var b=-9,by="";for(var y in RDW){var W=RDW[y],v=0;for(var k in p.s)if(k!==p.m)v+=(W[k]||0)*p.s[k]/RDU[k];else v+=(W[k]||0)*(p.s[k]-p.mv)/RDU[k];
-    if(/^[2348]$|^9$/.test(p.k)){var w=W[p.m]||0;v+=w>=.6?3:w>=.3?0:-2.5;if(p.m==="spd")v+=1.5}if(v>b){b=v;by=y}}
-  if(RDV[p.set])b+=1;else if(/^(4|34|38|46|50|53|54|57|19|18|40|51)$/.test(p.set))b+=.8;else if(p.set>=1000)b+=2;if(p.rar===6&&p.rank===6)b+=1;return [b,by];
-}
-function rdSort(X){
-  var by={},out={sell:[],up:[],keep:[]};Object.keys(X.P).forEach(function(i){var p=X.P[i],v=rdValue(p);p.v=v[0];p.y=v[1];var g=p.k<7?p.k:p.k+"-"+p.fr;(by[g]=by[g]||[]).push(p)});
-  Object.keys(by).forEach(function(g){var L=by[g].sort(function(a,b){return b.v-a.v}),acc=/-/.test(g),worn=L.filter(function(p){return X.own[p.id]>0}).map(function(p){return p.v}),med=worn.length?worn[Math.floor(worn.length*.35)]:99;
-    L.forEach(function(p,i){p.pos=i+1;p.of=L.length;if(X.own[p.id])return;p.flat=p.k>1&&p.k<5&&/^(hp|atk|def)$/.test(p.m);
-      if(p.lv<16&&p.v>=med&&i<(acc?2:25)){out.up.push(p);return}
-      if(!(p.rar===6&&p.rank===6)&&p.lv<16&&(p.flat||p.rank<5||i>=(acc?5:150)&&!(p.rank===6&&p.rar>=5&&p.s.spd))){out.sell.push(p);return}out.keep.push(p)})});
-  out.up.sort(function(a,b){return b.v-a.v});out.sell.sort(function(a,b){return a.v-b.v});return out;
-}
-
-/* donjon à faire : là où les champions les plus joués portent les pièces les plus faibles */
-function rdFarm(X){
-  var top={},gap={},fr={};Object.keys(X.P).forEach(function(i){var p=X.P[i];(top[p.k]=top[p.k]||[]).push(p.v)});for(var k in top){top[k].sort(function(a,b){return b-a});top[k]=top[k][Math.min(30,top[k].length-1)]}
-  X.H.slice(0,20).forEach(function(h){var P=rdWear(X,h);for(var k=1;k<=9;k++){var g=Math.max(0,top[k]-(P[k]?P[k].v:0));gap[k]=(gap[k]||0)+g;if(k>6)fr[h[3]]=(fr[h[3]]||0)+g}});
-  var a=0,b=0;for(var k2=1;k2<=9;k2++)if(k2<7)a+=gap[k2]/6;else b+=gap[k2]/3;var w=[1,2,3,4,5,6].sort(function(x,y){return gap[y]-gap[x]});
-  return {acc:b>=a,ratio:b/a,gap:gap,slots:w.slice(0,2),fr:Object.keys(fr).sort(function(x,y){return fr[y]-fr[x]}).slice(0,3).map(Number)};
-}
-/* ---------- objets 3D : neuf pièces d'équipement et une gemme ---------- */
-var R3={cv:null,g:null,u:{},fail:false,it:{},raf:0};
-var R3F="precision highp float;uniform vec2 rs;uniform mat3 m;uniform vec3 ca,cb;uniform float sh,y;vec2 mn(vec2 a,vec2 b){return a.x<b.x?a:b;}float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}float el(vec3 p,vec3 r){float k=length(p/r);return k*(k-1.)/length(p/(r*r));}float cp(vec3 p,vec3 a,vec3 b,float r){vec3 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r;}float bx(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}float to(vec3 p,float R,float r){return length(vec2(length(p.xy)-R,p.z))-r;}float oc(vec3 p,float s){p=abs(p);return (p.x+p.y+p.z-s)*.577;}"+
-"vec2 bd(vec3 p){if(sh<.5){vec3 q=p;q.y*=.78;q=abs(q);float d=max((q.x+q.y+q.z*.9-.95)*.58,max(q.x*.92+q.z*.4,q.z*.92+q.x*.4)-.6);return vec2(max(d,q.y-.62),2.);}"+
-"if(sh<1.5){float d=abs(length(p*vec3(1.,.9,.95))-.72)-.045;d=max(d,-p.y-.62);d=max(d,-bx(p-vec3(0.,-.3,.7),vec3(.1,.42,.4),.04));d=max(d,-bx(p-vec3(0.,.02,.7),vec3(.42,.095,.45),.05));float c=max(abs(length(p.yz*vec2(.86,.95)-vec2(.02,0.))-.84)-.1,abs(p.x)-.05);c=max(c,-p.y+.05);float in_=length(p*vec3(1.,.9,.95))<.695?4.:1.;return mn(vec2(d*.85,in_),mn(vec2(c*.85,3.),vec2(to((p-vec3(0.,-.6,0.)).xzy*vec3(1.,1.05,1.),.47,.06)*.9,3.)));}"+
-"if(sh<2.5){float d=el(p-vec3(0.,-.02,0.),vec3(.66,.88,.42));vec3 q=p;q.x=abs(q.x);d=sm(d,el(q-vec3(.26,.24,.26),vec3(.31,.27,.2)),.09);d=max(d,-(length(p-vec3(0.,1.,.05))-.4));d=max(d,-(length(q-vec3(.86,.34,0.))-.33));d=max(d,-p.y-.72);float s=el(q-vec3(.66,.52,0.),vec3(.27,.2,.3));float b=max(abs(el(p-vec3(0.,-.02,0.),vec3(.7,.9,.46)))-.02,abs(p.y+.56)-.075);return mn(vec2(d*.8,1.),mn(vec2(s*.7,3.),mn(vec2(b*.8,3.),vec2(oc(p-vec3(0.,.12,.46),.15),2.))));}"+
-"if(sh<3.5){float t=clamp((-p.y-.1)/.8,0.,1.);float c=max(length(p.xz)-(.27+.17*t),abs(p.y+.5)-.36)*.85;float d=bx(p-vec3(0.,.12,0.),vec3(.33,.27,.15),.12);for(int i=0;i<4;i++){float f=float(i);float x=-.25+f*.165;d=sm(d,cp(p,vec3(x,.34,0.),vec3(x*1.12,.78-.1*abs(f-1.4),.1),.085),.05);}d=sm(d,cp(p,vec3(.3,-.02,.04),vec3(.56,.32,.14),.09),.08);float b=max(length(p.xz)-.36,abs(p.y+.17)-.06)*.9;b=min(b,max(length(p.xz)-.49,abs(p.y+.84)-.055)*.9);return mn(vec2(sm(c,d,.05),1.),vec2(b,3.));}"+
-"if(sh<4.5){float t=clamp((p.y+.4)/1.2,0.,1.);float l=max(length(p.xz-vec2(-.16,0.))-(.25+.1*t),abs(p.y-.18)-.62)*.85;float f=sm(el(p-vec3(.16,-.52,0.),vec3(.56,.26,.25)),el(p-vec3(-.17,-.4,0.),vec3(.3,.32,.27)),.14);f=max(f,-p.y-.7);float s=bx(p-vec3(.15,-.74,0.),vec3(.58,.06,.24),.05);float b=max(length(p.xz-vec2(-.16,0.))-.41,abs(p.y-.76)-.075)*.9;b=min(b,max(length(p.xz-vec2(-.16,0.))-.33,abs(p.y+.12)-.045)*.9);return mn(vec2(sm(l,f,.12)*.85,1.),vec2(min(b,s),3.));}"+
-"if(sh<5.5){p.xy=mat2(.79,.61,-.61,.79)*p.xy;float w=.17*smoothstep(1.32,.92,p.y)+.004;float b=max((abs(p.x)/max(w,.01)+abs(p.z)/.055-1.)*.045,max(p.y-1.3,-p.y-.34));b=max(b,(abs(p.x)+(p.y-1.3)*.55)*.8);float g=cp(p,vec3(-.38,-.32,0.),vec3(.38,-.32,0.),.075);g=min(g,length(vec3(abs(p.x)-.41,p.y+.32,p.z))-.105);float h=cp(p,vec3(0.,-.4,0.),vec3(0.,-.86,0.),.062);return mn(vec2(b*.75,1.),mn(vec2(min(g,length(p-vec3(0.,-.97,0.))-.12),3.),mn(vec2(h,4.),vec2(oc(p-vec3(0.,-.32,.09),.13),2.))));}"+
-"if(sh<6.5){vec3 q=p;q.z+=.22*dot(q.xy,q.xy);float a=length(vec2(abs(q.x)+.62,min(q.y-.12,0.)*.92))-1.32;a=max(a,q.y-.74-.12*abs(q.x));float d=max(a,abs(q.z)-.06);float r=max(abs(a+.05)-.055,abs(q.z)-.1);float e=max(min(abs(q.x)-.05,abs(q.y-.16)-.05),max(a,abs(q.z)-.085));return mn(vec2(d*.7,1.),mn(vec2(min(r,e)*.7,3.),vec2(length(q-vec3(0.,.16,.05))-.17,2.)));}"+
-"if(sh<7.5){float r=to(p-vec3(0.,-.18,0.),.56,.095);r=sm(r,length(p-vec3(0.,.42,0.))-.17,.12);return mn(vec2(r,3.),vec2(max(oc((p-vec3(0.,.66,0.))*vec3(1.,.9,1.),.36),abs(p.y-.66)-.24),2.));}"+
-"if(sh<8.5){vec3 q=p-vec3(0.,.42,0.);q.x*=.86;float c=to(q,.56,.035+.012*sin(atan(q.y,q.x)*34.));float s=to(p-vec3(0.,-.46,0.),.31,.065);return mn(vec2(min(c*.8,s),3.),mn(vec2(max(oc((p-vec3(0.,-.46,0.))*vec3(1.,1.,1.5),.42),abs(p.z)-.13),2.),vec2(length(p-vec3(0.,-.12,0.))-.075,3.)));}"+
-"vec3 q=p;q.z-=.07*sin(q.x*6.+1.);float f=bx(q-vec3(.02,.1,0.),vec3(.46,.62,.03),.02);f=max(f,-(abs(q.x-.02)*.75-(q.y+.2))*.8*-1.-.72);float k=max(bx(q-vec3(.02,.1,0.),vec3(.47,.63,.045),.02),abs(q.y-.62)-.06);float o=min(cp(p,vec3(-.56,.76,0.),vec3(.6,.76,0.),.045),cp(p,vec3(0.,.76,-.06),vec3(0.,-1.,-.06),.04));o=min(o,min(length(p-vec3(-.6,.76,0.))-.08,length(p-vec3(.64,.76,0.))-.08));return mn(vec2(f*.8,5.),mn(vec2(min(o,k*.8),3.),vec2(oc((q-vec3(.02,.1,.03))*vec3(1.,.8,1.),.22),3.)));}"+
-"vec2 mp(vec3 p){return bd(m*(p-vec3(0.,y,0.)));}vec3 nr(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*mp(p+e.xyy).x+e.yyx*mp(p+e.yyx).x+e.yxy*mp(p+e.yxy).x+e.xxx*mp(p+e.xxx).x);}vec3 sky(vec3 r){float t=r.y*.5+.5;vec3 c=mix(vec3(.05,.04,.1),vec3(.34,.33,.46),t*t);c+=vec3(1.5,1.42,1.35)*smoothstep(.72,.95,dot(r,normalize(vec3(-.5,.75,.55))));c+=vec3(.5,.34,1.3)*smoothstep(.6,.98,dot(r,normalize(vec3(.95,.05,-.1))));return c+vec3(.35)*smoothstep(.06,0.,abs(r.y-.18))*.5;}"+
-"void main(){vec2 v=(gl_FragCoord.xy*2.-rs)/rs.y;vec3 f=normalize(vec3(0.,-.2,-1.)),o=-f*5.,u=cross(vec3(1.,0.,0.),f),d=normalize(f*3.5+vec3(v.x,0.,0.)+u*v.y),L=normalize(vec3(-.5,.9,.6));float t=2.8;vec2 h;bool ok=false;for(int i=0;i<90;i++){h=mp(o+d*t);if(h.x<.0015){ok=true;break;}t+=h.x*.9;if(t>7.5)break;}vec4 c=vec4(0.);"+
-"if(ok){vec3 p=o+d*t,n=nr(p),r=reflect(d,n);float a=clamp(mp(p+n*.14).x/.14,0.,1.)*.5+.5,fr=pow(1.-max(0.,-dot(n,d)),4.),df=max(0.,dot(n,L)*.6+.4);vec3 x;if(h.y>4.5){x=cb*cb*(.25+1.1*df)*a+fr*.12;}else if(h.y>3.5){x=vec3(.09,.05,.05)*(.4+df)+pow(max(0.,dot(r,L)),16.)*.15;}else if(h.y>2.5){vec3 g=mix(vec3(1.,.74,.36),cb,.25);x=g*(sky(r)*1.05+.16*df)*a;}else if(h.y>1.5){vec3 g=cb*cb;x=g*(.35+.9*df)+sky(r)*(.18+.8*fr)+g*pow(max(0.,dot(-n,L)*.5+.5),2.)*.9+pow(max(0.,dot(r,L)),60.)*.9;}else{x=ca*(sky(r)*.95+.2*df)*a+cb*fr*.35;}x=x/(x*.45+.8);c=vec4(pow(x,vec3(.4545)),1.);}"+
-"else{float k=(-1.06-o.y)/d.y;vec3 p=o+d*k;float l=length(p.xz*vec2(.75,1.)),e=smoothstep(1.5,.1,l);c=vec4(cb*cb*e*e*.42,e*e*.16);float s=clamp(mp(p+vec3(0.,.1,0.)).x/.5,0.,1.);c.rgb*=.35+.65*s;c.a=max(c.a,(1.-s)*.45*e);}gl_FragColor=c;}";
-function r3Init(){
-  if(R3.g||R3.fail)return !!R3.g;try{var cv=document.createElement("canvas"),g=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});if(!g)throw 0;var p=g.createProgram();
-    [["attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",g.VERTEX_SHADER],[R3F,g.FRAGMENT_SHADER]].forEach(function(x){var s=g.createShader(x[1]);g.shaderSource(s,x[0]);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(s));g.attachShader(p,s)});
-    g.bindAttribLocation(p,0,"a");g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);["rs","m","ca","cb","sh","y"].forEach(function(k){R3.u[k]=g.getUniformLocation(p,k)});
-    cv.addEventListener("webglcontextlost",function(){R3.g=null;R3.cv=null});R3.cv=cv;R3.g=g;return true}catch(e){R3.fail=true;if(window.console)console.warn("3D",e&&e.message);return false}
-}
-function r3Put(k,cv,sh,col){if(!r3Init()){cv.hidden=true;return}var I=R3.it[k]=R3.it[k]||{t:Object.keys(R3.it).length*1.3};I.cv=cv;I.sh=sh;I.col=col;I.d=true;if(!R3.raf)R3.raf=requestAnimationFrame(r3Loop)}
-function r3Loop(now){
-  var any=false,dt=Math.min(60,now-(R3.last||now));R3.last=now;
-  Object.keys(R3.it).forEach(function(k){var I=R3.it[k],cv=I.cv;if(!cv.isConnected){delete R3.it[k];return}any=true;if(!cv.offsetParent||document.hidden||RM&&!I.d)return;var b=cv.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight||b.right<0||b.left>innerWidth)return;
-    if(!r3Init())return;I.d=false;I.t+=dt/1000;var w=cv.clientWidth,h=cv.clientHeight,r=Math.min(2,Math.max(1.5,window.devicePixelRatio||1)),W=Math.round(w*r),H=Math.round(h*r),g=R3.g;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}if(R3.cv.width<W||R3.cv.height<H){R3.cv.width=Math.max(R3.cv.width,W);R3.cv.height=Math.max(R3.cv.height,H)}
-    var a=I.sh===0?I.t*.7:Math.sin(I.t*.75)*.62+(I.sh===4?-.35:.12),c=Math.cos(a),s=Math.sin(a);g.viewport(0,0,W,H);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(R3.u.rs,W,H);g.uniformMatrix3fv(R3.u.m,false,new Float32Array([c,0,s,0,1,0,-s,0,c]));g.uniform3fv(R3.u.ca,[.86,.88,.96]);g.uniform3fv(R3.u.cb,p3Rgb(I.col));g.uniform1f(R3.u.sh,I.sh);g.uniform1f(R3.u.y,RM?0:.035*Math.sin(I.t*1.4));g.drawArrays(g.TRIANGLES,0,3);
-    var X=cv.getContext("2d");X.clearRect(0,0,W,H);X.drawImage(R3.cv,0,R3.cv.height-H,W,H,0,0,W,H)});
-  R3.raf=any?requestAnimationFrame(r3Loop):0;
-}
-/* ---------- page Raid ---------- */
-var RDLS="carnet-raid",RD={R:null,X:null,S:null,sel:0,tri:"",tk:{},busy:false},RDC=["#9aa0ad","#9aa0ad","#5fbf7a","#4f9be8","#a56bff","#f2a93b","#ef4a52"],RDE=["","#3d8bff","#ff4b4b","#3ecf8e","#a855f7"],RDRN=["","commune","peu commune","rare","épique","légendaire","mythique"];
-var RDL={hp:"PV",atk:"Attaque",def:"Défense",spd:"Vitesse",cr:"Taux critique",cd:"Dégâts critiques",res:"Résistance",acc:"Précision"},RDN={"hp%":"PV","atk%":"attaque","def%":"défense",hp:"PV",atk:"attaque",def:"défense",spd:"vitesse",cr:"taux critique",cd:"dégâts critiques",res:"résistance",acc:"précision"};
-function rdOn(){return state.settings.raid&&typeof state.settings.raid==="object"}
-function rdCfg(){return state.settings.raid=rdOn()?state.settings.raid:{}}
-function rdVal(k,v){return k==="cr"||k==="cd"||/%$/.test(k)?Math.round(v*100)+" %":k==="hp"&&v>=1000?nf1.format(v/1000)+" k":intf.format(Math.round(v))}
-function rdLoad(R){RD.R=R;if(!R){RD.X=null;return}RD.X=rdPrep(R);RD.S=rdSort(RD.X);RD.farm=rdFarm(RD.X);RD.b={};RD.tk={};RD.X.H.slice(0,30).forEach(rdBest)}
-function rdSty(h){var c=rdCfg().st||{};if(c[h[0]])return c[h[0]];return rdStyle(h,rdStats(h,rdWear(RD.X,h).map(function(p){return p&&rdNow(p)}),RD.X.G))}
-function rdBest(h){if(!RD.b[h[0]])RD.b[h[0]]=rdBetter(RD.X,h,rdSty(h),{taken:RD.tk});return RD.b[h[0]]}
-function rdOpen(){ // copie de l'appareil, puis version en ligne si elle est plus récente
-  if(!RD.R){var l=lsGet(RDLS);if(l&&l.v===1)rdLoad(l)}renderRaid();
-  var at=rdCfg().at;if(at&&session&&hasCfg()&&!RD.busy&&(!RD.R||RD.R.at!==at)){RD.busy=true;authFetch("/rest/v1/carnet_docs?select=body&key=eq.raid",{method:"GET"}).then(function(r){RD.busy=false;if(r&&r[0]&&r[0].body&&r[0].body.v===1){lsSet(RDLS,r[0].body);rdLoad(r[0].body);renderRaid()}},function(){RD.busy=false})}
-}
-function rdSend(){if(!session||!hasCfg()||!RD.R)return;authFetch("/rest/v1/carnet_docs?on_conflict=user_id,key",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{key:"raid",body:RD.R,updated_at:new Date().toISOString()}])}).catch(function(){toast("Compte Raid gardé sur cet appareil seulement : l'envoi en ligne a échoué.")})}
-function rdFile(f){
-  var E=$("#rd-err");E.textContent="";if(!f)return;if(f.size>4e7){E.textContent="Ce fichier est trop gros.";return}$("#rd-pick").textContent="Lecture…";
-  f.text().then(function(t){var R=rdParse(t);if(!R.H.length)throw new Error("vide");rdLoad(R);lsSet(RDLS,R);var c=rdCfg();c.at=R.at;delete c.done;RD.sel=0;persist("settings");rdSend();dlgClose($("#rd-dialog"));renderRaid();applyMods();toast("Compte mis à jour : "+intf.format(R.A.length)+" pièces.")}).catch(function(e){
-    E.textContent=/har/i.test(f.name)?"C'est un fichier HAR : il peut contenir ton accès à HellHades. Enregistre plutôt la réponse « Account ».":"Je ne trouve pas tes artefacts dans ce fichier. Vérifie que tu as enregistré la réponse « Account » en entier."}).then(function(){$("#rd-pick").textContent="Choisir le fichier";$("#rd-file").value=""});
-}
-function rdPN(p){return RDK[p.k]+(p.set?" "+rdSet(p.set):"")}
-function rdDiff(a,b,y){ // ce qui change vraiment
-  var L=[];["spd","acc","cr","cd","hp","atk","def","res"].forEach(function(k){var x=k==="cr"?Math.min(1,a.cr):a[k],z=k==="cr"?Math.min(1,b.cr):b[k],d=z-x,r=d/(k==="cr"||k==="cd"?1.5:k==="acc"||k==="res"?250:Math.max(1,x));if(Math.abs(d)>(k==="cr"||k==="cd"?.015:k==="hp"||k==="atk"||k==="def"?x*.015:1.5))L.push([k,d,r*(RDP[y].indexOf(k)>0?2:1)])});
-  return L.sort(function(p,q){return q[2]-p[2]});
-}
-function rdSg(k,d){return (d>0?"+":"−")+rdVal(k,Math.abs(d))+" "+RDN[k]}
-function rdOne(h,q){var B=rdBest(h),P=B.P.map(function(p){return p&&rdNow(p)}),a=rdStats(h,P,RD.X.G);P[q.k]=q.p;return [a,rdStats(h,P,RD.X.G)]}
-function rdActs(){
-  var D=rdCfg().done||[],E=[],out=[];RD.X.H.slice(0,22).forEach(function(h,i){if(h[7].length<6)return;rdBetter(RD.X,h,rdSty(h),{max:1,taken:D.reduce(function(o,x){o[x]=1;return o},{})}).sw.forEach(function(q){if(D.indexOf(q.p.id)<0)E.push({h:h,q:q,g:q.g*(1-i*.02)})})});E.sort(function(a,b){return b.g-a.g});
-  var e=E[0];if(e){var s=rdOne(e.h,e.q),L=rdDiff(s[0],s[1],rdSty(e.h)),up=L.filter(function(x){return x[1]>0}).slice(0,2),dn=L.filter(function(x){return x[1]<0}).slice(-1);out.push({k:e.q.k,c:RDC[e.q.p.rar],t:"Équiper",h:rdPN(e.q.p),s:"sur "+e.h[1],e:up.map(function(x){return rdSg(x[0],x[1])}).join(", "),n:dn.length?rdSg(dn[0][0],dn[0][1]):"",id:e.q.p.id,hid:e.h[0]})}
-  var u=RD.S.up.filter(function(p){return D.indexOf(p.id)<0})[0];if(u){var w=u.k>6&&u.fr?RD.X.H.filter(function(h){return h[3]===u.fr})[0]:null,b=u.subs.slice().sort(function(x,y){return y[1]/RDU[y[0]]-x[1]/RDU[x[0]]})[0];out.push({k:u.k,c:RDC[u.rar],t:"Monter à +16",h:rdPN(u),s:u.k>6&&u.fr?RDF[u.fr]+(w?", pour "+w[1]:""):u.rank+" étoiles, "+RDRN[u.rar],e:b?"déjà +"+rdVal(b[0],b[1])+" "+RDN[b[0]]+" au niveau "+u.lv:"",id:u.id,p:u})}
-  var f=RD.farm;out.push(f.acc?{k:8,c:"#7c5cff",t:"Farmer",h:"Spider's Den",s:"tes accessoires sont le point faible",e:"priorité : "+f.fr.map(function(x){return RDF[x]}).join(", ")}:{k:f.slots[0],c:"#7c5cff",t:"Farmer",h:"Dragon's Lair",s:"pour les sets Speed et Accuracy",e:"priorité : "+f.slots.map(function(x){return RDK[x].toLowerCase()}).join(", ")});
-  return out;
-}
-function rdChamp(h,i){
-  var y=rdSty(h),B=rdBest(h),W=B.P,bk={};B.sw.forEach(function(q){bk[q.k]=1});var K=RDP[y].slice(1,4),dots="";for(var k=1;k<=9;k++)dots+='<i class="'+(bk[k]?"up":W[k]?"ok":"")+'"></i>';
-  return '<button type="button" class="rc" data-rc="'+h[0]+'" aria-pressed="'+(RD.sel===h[0])+'" style="--rc:'+RDE[h[4]]+'"><canvas aria-hidden="true"></canvas><b>'+esc(h[1])+'</b><small>'+esc(RDP[y][0])+'</small><span class="rc-s">'+K.map(function(k){var a=B.s0[k],b=B.s1[k];if(k==="cr"){a=Math.min(1,a);b=Math.min(1,b)}var up=b-a>(k==="cr"||k==="cd"?.01:a*.01);return '<span><em>'+RDL[k].replace("Dégâts critiques","Dég. crit.").replace("Taux critique","Taux crit.")+'</em><strong>'+rdVal(k,a)+'</strong>'+(up?'<u>'+rdVal(k,b)+'</u>':"")+'</span>'}).join("")+'</span><span class="rc-d" role="img" aria-label="'+(B.sw.length?B.sw.length+" pièces à changer":"rien à changer")+'">'+dots+'</span></button>';
-}
-function rdDetail(){
-  var h=RD.X.H.filter(function(x){return x[0]===RD.sel})[0],E=$("#rd-det");E.hidden=!h;if(!h)return;var y=rdSty(h),B=rdBest(h);
-  E.innerHTML='<div class="rd-dl"><h3>'+esc(h[1])+'</h3><label for="rd-sty">Style de jeu<select id="rd-sty">'+Object.keys(RDP).map(function(k){return '<option value="'+k+'"'+(k===y?" selected":"")+'>'+RDP[k][0]+'</option>'}).join("")+'</select></label><table class="rd-t"><thead><tr><th scope="col">Stat</th><th scope="col">Actuel</th><th scope="col">Objectif</th></tr></thead><tbody>'+Object.keys(RDL).map(function(k){var a=B.s0[k],b=B.s1[k],d=b-a,t=k==="cr"||k==="cd"?.01:Math.max(1,a*.01),m=RDP[y].indexOf(k)>0;return '<tr'+(m?' class="m"':"")+'><th scope="row">'+RDL[k]+'</th><td>'+rdVal(k,a)+'</td><td class="'+(d>t?"up":d<-t?"dn":"")+'">'+rdVal(k,b)+'</td></tr>'}).join("")+'</tbody></table></div>'+
-    '<div class="rd-dr"><h3>'+(B.sw.length?B.sw.length+" pièce"+(B.sw.length>1?"s":"")+" à changer":"Rien à changer")+'</h3>'+(B.sw.length?B.sw.map(function(q){return rdRow(q.p,q.o?"remplace "+(q.o.set?rdSet(q.o.set):"la pièce actuelle"):"emplacement vide")}).join(""):'<p class="note">Avec tes pièces libres à +16, tu ne peux pas faire mieux sans perdre un bonus de set ou de la vitesse.</p>')+'</div>';
-}
-function rdRow(p,t){return '<div class="rd-r" style="--rc:'+RDC[p.rar]+'"><i>'+p.rank+'★</i><span><b>'+esc(rdPN(p))+'</b><small>'+esc((p.m?RDN[p.m]+" en principal":"")+(t?" · "+t:"")+(p.k>6&&p.fr?" · "+RDF[p.fr]:""))+'</small><small class="s">'+p.subs.map(function(b){return esc(RDN[b[0]]+" "+rdVal(b[0],b[1])+(b[2]?" ("+b[2]+")":""))}).join("  ·  ")+'</small></span><em>+'+p.lv+'</em></div>'}
-function rdTri(){
-  var E=$("#rd-list"),S=RD.S,t=RD.tri;E.hidden=!t;if(!t)return;var h="";
-  if(t==="up")h='<h3>À monter, dans cet ordre</h3><div class="rd-g">'+S.up.slice(0,12).map(function(p){return rdRow(p,"")}).join("")+'</div>';
-  else{ // par set puis par emplacement, comme les filtres du jeu
-    var G={};S.sell.forEach(function(p){var g=G[p.set]=G[p.set]||{n:0,k:{}};g.n++;g.k[p.k]=(g.k[p.k]||0)+1});var stay={};S.up.concat(S.keep).forEach(function(p){(stay[p.set+"-"+p.k]=stay[p.set+"-"+p.k]||[]).push(p)});
-    var L=Object.keys(G).sort(function(a,b){return G[b].n-G[a].n});
-    h=t==="sell"?'<h3>À vendre, set par set</h3><p class="note">Dans le jeu, filtre par set et par emplacement. Vends tout sauf les pièces indiquées et celles que tes champions portent.</p>'+L.map(function(s){return '<details class="rd-s"><summary><b>'+esc(+s?rdSet(+s):"Accessoires sans set")+'</b><span>'+G[s].n+'</span></summary>'+Object.keys(G[s].k).map(function(k){var K=(stay[s+"-"+k]||[]).sort(function(a,b){return b.v-a.v});return '<div class="rd-k"><p><b>'+RDK[k]+'</b> : '+G[s].k[k]+' à vendre'+(K.length?", garde "+(K.length>1?"ces "+K.length+" pièces":"celle-ci"):", tout ce qui est libre")+'</p>'+(K.length?'<div class="rd-g">'+K.map(function(p){return rdRow(p,"")}).join("")+'</div>':"")+'</div>'}).join("")+'</details>'}).join(""):
-      '<h3>Tes meilleures pièces libres</h3><div class="rd-g">'+S.keep.filter(function(p){return p.lv===16}).sort(function(a,b){return b.v-a.v}).slice(0,12).map(function(p){return rdRow(p,"")}).join("")+'</div>';
-  }E.innerHTML=h;
-}
-function renderRaid(){
-  if(!$("#v-raid"))return;var R=RD.R;$("#rd-empty").hidden=!!R;$("#rd-main").hidden=!R;$("#rd-date").textContent=R?"Compte du "+parseYmd(R.at.slice(0,10)).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"";if(!R){r3Put("e",$("#rd-ecv"),5,"#7c5cff");return}
-  var A=rdActs();$("#rd-acts").innerHTML=A.map(function(a,i){return '<article class="ra" style="--rc:'+a.c+'"><canvas aria-hidden="true"></canvas><small>'+a.t+'</small><b>'+esc(a.h)+'</b><span>'+esc(a.s)+'</span><p>'+esc(a.e)+(a.n?'<em>'+esc(a.n)+'</em>':"")+'</p>'+(a.id?'<button type="button" class="ghost sm" data-rdone="'+a.id+'">C\'est fait</button>':"")+'</article>'}).join("");
-  A.forEach(function(a,i){r3Put("a"+i,$("#rd-acts").children[i].firstChild,a.k,a.c)});
-  var B=$("#rd-ch"),sx=B.scrollLeft;B.innerHTML=RD.X.H.slice(0,30).map(rdChamp).join("");B.scrollLeft=sx;RD.X.H.slice(0,30).forEach(function(h,i){r3Put("c"+i,B.children[i].firstChild,0,RDE[h[4]])});
-  $("#rd-sel").innerHTML=[["sell",RD.S.sell.length,"À vendre","trop faibles pour servir"],["up",RD.S.up.length,"À monter","mieux que ce que tu portes"],["keep",RD.S.keep.length,"À garder","utiles ou en réserve"]].map(function(x){return '<button type="button" class="rz '+x[0]+'" data-rt="'+x[0]+'" aria-pressed="'+(RD.tri===x[0])+'"><strong>'+intf.format(x[1])+'</strong><b>'+x[2]+'</b><small>'+x[3]+'</small></button>'}).join("");
-  rdDetail();rdTri();
-}
-$("#v-raid").addEventListener("click",function(e){
-  var b=e.target.closest("button");if(!b)return;
-  if(b.matches("[data-rimp]")){$("#rd-err").textContent="";dlgOpen($("#rd-dialog"));return}
-  if(b.dataset.rdone){var c=rdCfg(),id=+b.dataset.rdone;c.done=(c.done||[]).concat(id).slice(-200);persist("settings");renderRaid();toast("Noté. Voici la suite.",function(){c.done=c.done.filter(function(x){return x!==id});persist("settings");renderRaid()});return}
-  if(b.dataset.rc){var i=+b.dataset.rc;RD.sel=RD.sel===i?0:i;document.querySelectorAll("#rd-ch .rc").forEach(function(x){x.setAttribute("aria-pressed",String(+x.dataset.rc===RD.sel))});rdDetail();return}
-  if(b.dataset.rs){var W=$("#rd-ch");W.scrollBy({left:+b.dataset.rs*W.clientWidth,behavior:RM?"auto":"smooth"});return}
-  if(b.dataset.rt){RD.tri=RD.tri===b.dataset.rt?"":b.dataset.rt;document.querySelectorAll("#rd-sel .rz").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.rt===RD.tri))});rdTri()}
-});
-$("#v-raid").addEventListener("change",function(e){if(e.target.id!=="rd-sty")return;var c=rdCfg();c.st=c.st||{};c.st[RD.sel]=e.target.value;persist("settings");RD.b={};RD.tk={};RD.X.H.slice(0,30).forEach(rdBest);renderRaid();$("#rd-sty").focus({preventScroll:true})});
-$("#rd-pick").addEventListener("click",function(){$("#rd-file").click()});$("#rd-file").addEventListener("change",function(e){rdFile(e.target.files[0])});$("#rd-close").addEventListener("click",function(){dlgClose($("#rd-dialog"))});
-$("#h-raid").addEventListener("click",function(){navTo("raid")});
 // fenêtre ajout / modification
 var mdDlg=$("#md-dialog"),mdEdit=null;
 function mdOpen(m){
@@ -7718,7 +7489,7 @@ function sbSet(on,keep){
       if(!c.s)return item('data-sg="'+c.g+'" data-sgo="'+c.go+'"',ic(c.g),c.l)+'</button>';
       return '<div class="sbg" data-g="'+c.g+'">'+item('data-sg="'+c.g+'" aria-expanded="false" aria-controls="sb-'+c.g+'"',ic(c.g),c.l)+'<em class="sb-n1" hidden></em>'+sv('<path d="M7 14l5-5 5 5"/>').replace("<svg",'<svg class="sb-ch"')+'</button><div class="sb-s" id="sb-'+c.g+'"><div>'+
         c.s.map(function(x,i){return '<button type="button" class="sb-u" data-st="'+x[0]+'"'+(x[2]!=null?' data-sp="'+x[2]+'"':'')+' data-tip="'+x[1]+'"><i style="background:'+SBC[i]+'"></i><span class="sb-t">'+x[1]+'</span><em class="sb-n1" hidden></em></button>'}).join("")+'</div></div></div>'}).join("")+'</div>'+
-    '<div class="sb-o"><p class="sb-c">Autre</p>'+item('data-sgo="rev"',sv('<path d="M5 20V11M12 20V4M19 20v-6"/>'),"Bilan du mois")+'</button>'+item('data-sgo="raid"',sv('<path d="M19 4l-9.500 9.500M19 4h-4M19 4v4M6 12l6 6M8.500 15.500L4.500 19.500"/>'),"Raid")+'</button>'+item('data-sai="1"',sv('<path d="M12 3l1.9 5.6L19.5 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900Z"/><path d="M19 16v4M17 18h4"/>'),"Demander à Claude")+'</button>'+item('data-sgo="set"',ic("set"),"Réglages")+'</button></div>';
+    '<div class="sb-o"><p class="sb-c">Autre</p>'+item('data-sgo="rev"',sv('<path d="M5 20V11M12 20V4M19 20v-6"/>'),"Bilan du mois")+'</button>'+item('data-sai="1"',sv('<path d="M12 3l1.9 5.6L19.5 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900Z"/><path d="M19 16v4M17 18h4"/>'),"Demander à Claude")+'</button>'+item('data-sgo="set"',ic("set"),"Réglages")+'</button></div>';
   $("#sb").addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b)return;sbTip(null);
     if(b.id==="sb-tg"){sbSet(!sbIsOpen(),true);return}
@@ -7745,10 +7516,10 @@ function sbTip(b){
 }
 /* page ouverte, catégorie dépliée et pastilles de ce qui attend */
 function sbSync(nav){
-  var B=$("#sb");if(!B||!B.firstChild)return;var g=grpOf(ui.tab);if(ui.tab==="rev"||ui.tab==="raid")g=null;
+  var B=$("#sb");if(!B||!B.firstChild)return;var g=grpOf(ui.tab);if(ui.tab==="rev")g=null;
   if(nav===true||sbCat==null)sbCat=g&&g!=="home"?g:"";
   var N={fin:document.querySelectorAll("#pc-rail .pc.late").length,meds:mdSlots(today()).filter(function(s){return /late|now/.test(mdState(today(),s).k)}).length,job:state.jobs.filter(jDue).length},P=ui.tab==="fin"?(ui.finPane==="charges"?"charges":m2D==="acc"||m2D==="arch"?"":m2D):null;
-  B.querySelectorAll("[data-sgo]").forEach(function(b){var on=b.dataset.sgo===ui.tab;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");b.hidden=/^(rev|raid)$/.test(b.dataset.sgo)&&!modOn(b.dataset.sgo)});
+  B.querySelectorAll("[data-sgo]").forEach(function(b){var on=b.dataset.sgo===ui.tab;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");b.hidden=b.dataset.sgo==="rev"&&!modOn("rev")});
   B.querySelectorAll(".sbg").forEach(function(G){
     var k=G.dataset.g,op=sbCat===k,tot=0,vis=0;G.classList.toggle("sbo",op);G.classList.toggle("sbk",g===k);G.firstChild.setAttribute("aria-expanded",String(op));
     G.querySelectorAll(".sb-u").forEach(function(u){
@@ -7762,16 +7533,16 @@ sbSync(true);
 /* ---------- fond fixe (par appareil) ---------- */
 (function(){var cb=$("#calm-mode");if(!cb)return;cb.checked=document.body.classList.contains("calm");cb.addEventListener("change",function(){document.body.classList.toggle("calm",cb.checked);try{localStorage.setItem("carnet-calm",cb.checked?"1":"0")}catch(e){}})})();
 /* ---------- modules affichés (par compte) ---------- */
-var MODS=[["fin","Finances : budget, épargne, crédits, abonnements"],["shop","Courses : liste et recettes"],["cal","Calories"],["body","Pesée"],["meds","Médicaments"],["plan","Planning"],["job","Candidatures"],["lib","Bibliothèque"],["p30","Projet 30"],["rev","Bilan du mois"],["raid","Raid Shadow Legends"]];
+var MODS=[["fin","Finances : budget, épargne, crédits, abonnements"],["shop","Courses : liste et recettes"],["cal","Calories"],["body","Pesée"],["meds","Médicaments"],["plan","Planning"],["job","Candidatures"],["lib","Bibliothèque"],["p30","Projet 30"],["rev","Bilan du mois"]];
 var HMOD={fin:"fin",cal:"cal",body:"body",meds:"meds",date:"plan",job:"job",lib:"lib",p30:"p30",rev:"rev"};
-function modOn(t){if(!t)return true;if(t==="cons")t="fin";if(t==="raid")return !!rdOn();var H=state.settings.hiddenMods;return !(Array.isArray(H)&&H.indexOf(t)>=0)}
+function modOn(t){if(!t)return true;if(t==="cons")t="fin";var H=state.settings.hiddenMods;return !(Array.isArray(H)&&H.indexOf(t)>=0)}
 function grpFirst(g){var T=GRP[g].filter(modOn);return T[0]||GRP[g][0]}
 function myName(){return String(state.settings.name||(session&&session.email&&/^joseph/i.test(session.email)?"Joseph":"")).trim()}
 function applyMods(){
   document.querySelectorAll(".sbtn[data-grp]").forEach(function(b){var g=b.dataset.grp;b.hidden=g!=="home"&&!GRP[g].some(modOn)});
   document.querySelectorAll(".gnav").forEach(function(w){var vis=0;w.querySelectorAll("[data-gt]").forEach(function(b){var on=modOn(b.dataset.gt);b.hidden=!on;if(on)vis++});w.hidden=vis<2;w.style.gridTemplateColumns="repeat("+Math.max(1,vis)+",1fr)"});
   if(ui.tab!=="home"&&ui.tab!=="set"&&!modOn(ui.tab))setTab("home");
-  $("#h-raid").hidden=!modOn("raid");$("#l-seed").hidden=$("#l-seed").hidden||!modOn("p30");
+  $("#l-seed").hidden=$("#l-seed").hidden||!modOn("p30");
   if(typeof sbSync==="function")sbSync();
 }
 function renderModsSet(){
@@ -7779,7 +7550,7 @@ function renderModsSet(){
   el.innerHTML=MODS.map(function(m){return '<label class="check" for="mod-'+m[0]+'"><input type="checkbox" id="mod-'+m[0]+'" data-mod="'+m[0]+'"'+(modOn(m[0])?" checked":"")+'> '+esc(m[1])+'</label>'}).join("");
 }
 $("#mods-box").addEventListener("change",function(e){
-  var k=e.target.dataset.mod;if(!k)return;if(k==="raid"){if(e.target.checked)rdCfg();else delete state.settings.raid;persist("settings");applyMods();return}var H=Array.isArray(state.settings.hiddenMods)?state.settings.hiddenMods.slice():[];
+  var k=e.target.dataset.mod;if(!k)return;var H=Array.isArray(state.settings.hiddenMods)?state.settings.hiddenMods.slice():[];
   var i=H.indexOf(k);if(e.target.checked){if(i>=0)H.splice(i,1)}else if(i<0)H.push(k);
   if(H.length)state.settings.hiddenMods=H;else delete state.settings.hiddenMods;
   persist("settings");applyHome();applyMods();renderHome();
