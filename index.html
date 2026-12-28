@@ -1508,6 +1508,10 @@ button.mc-a{all:unset; box-sizing:border-box; cursor:pointer; min-height:200px; 
 .chip,.ghost.sm,button.primary.sm,.seg button,button.link,.b3-v button{min-height:40px} .b3-v button{box-sizing:border-box; display:grid; place-items:center} button.del{min-width:40px; min-height:40px}
 .ptl-seg span,.c-p30 .ptl-seg span{font-size:.7rem}
 }
+/* calories : gras estimé */
+.fk:not([hidden]){padding:16px; border-radius:24px; background:var(--pan); border:1px solid rgba(255,255,255,.07); border-top-color:rgba(255,255,255,.13)} .fk h3{margin:4px 6px 14px} .fk .note{margin:12px 6px 0} .fk-m{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.fk-c{min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; padding:14px 10px 16px; border-radius:20px; background:linear-gradient(170deg,#262334,#191820); border:1px solid rgba(255,255,255,.08)} .fk-c small{color:var(--muted); font-size:.9rem} .fk-c canvas{width:100%; height:130px; display:block} .fk-c canvas[hidden]{display:none} .fk-c b{font-size:1.5rem; font-weight:600; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums} .fk-c.good b{color:#6fdcab} .fk-c.warn b{color:#ffb454} .fk-c span{color:var(--muted); font-size:.88rem; margin-top:3px}
+@media (max-width:760px){.fk:not([hidden]){padding:12px} .fk-m{gap:8px} .fk-c{padding:12px 6px} .fk-c canvas{height:84px} .fk-c b{font-size:1.08rem} .fk-c small,.fk-c span{font-size:.78rem; line-height:1.3}}
 </style>
 </head>
 <body data-tab="home" class="m2">
@@ -1710,6 +1714,7 @@ button.mc-a{all:unset; box-sizing:border-box; cursor:pointer; min-height:200px; 
       </div>
       <div id="cal-def"></div>
     </div>
+    <div class="fk" id="cal-fat" hidden><h3>Gras estimé</h3><div class="fk-m" id="fk-l"></div><p class="note" id="fk-n"></p></div>
 
     <form class="panel" id="cal-form" novalidate hidden>
       <div class="grid">
@@ -3884,7 +3889,18 @@ function calDefLine(d){
   var w=sumDef(weekStart(d),d);
   return '<div class="k-lbl" style="margin-top:2px">'+(x.def>=0?"Déficit ":"Surplus ")+'<b style="color:'+(x.def>=0?"var(--good)":"#ffb454")+'">'+intf.format(Math.abs(x.def))+' kcal</b> · semaine '+(w.def>=0?"− ":"+ ")+intf.format(Math.abs(w.def))+'</div>';
 }
+/* gras perdu ou gagné : déficit cumulé ÷ 7 700, sur les jours complets seulement */
+function defFirst(){var a="";Object.keys(state.cal).sort().some(function(m){var L=(state.cal[m]||[]).map(function(x){return x.date}).sort();return L.some(function(d){if(dayDef(d)){a=d;return true}})});return a}
+function renderFat(){
+  var f=defFirst(),d=ui.day>today()?today():ui.day,E=$("#cal-fat");E.hidden=!f;if(!f)return;
+  var L=[["Cette semaine",weekStart(d)],["Ce mois-ci",d.slice(0,7)+"-01"],["Depuis le "+dShort(f),f]].map(function(x){return [x[0],sumDef(x[1],d)]});
+  $("#fk-l").innerHTML=L.map(function(x){var o=x[1],kg=Math.round(Math.abs(o.def)/KCAL_KG*100)/100,c=!o.days||!kg?"":o.def>0?"good":"warn";
+    return '<article class="fk-c '+c+'"><small>'+esc(x[0])+'</small><canvas aria-hidden="true"></canvas><b>'+(o.days?(kg?(o.def>0?"− ":"+ "):"")+kg.toLocaleString("fr-FR",{maximumFractionDigits:2})+" kg":"—")+'</b><span>'+(o.days?(kg?(o.def>0?"perdu":"gagné"):"stable")+", "+o.days+" jour"+(o.days>1?"s":"")+" noté"+(o.days>1?"s":""):"aucun jour noté")+'</span></article>'}).join("");
+  L.forEach(function(x,i){var o=x[1],cv=$("#fk-l").children[i].querySelector("canvas"),kg=Math.abs(o.def)/KCAL_KG;if(P3.fail||!p3Init()){cv.hidden=true;return}p3Item("fk"+i,cv,{s:"gras",a:o.def<0?"#f08a3c":"#f2c14e",b:"#f2c14e",k:o.days?Math.min(1.12,.5+.4*Math.sqrt(kg)):.34},false)});
+  $("#fk-n").textContent="Estimation : 7 700 kcal pour 1 kg. Seuls les jours avec repas et dépense notés comptent.";
+}
 function renderDef(){
+  renderFat();
   var box=$("#cal-def");if(!box)return;
   var a=$("#c-act"),b=$("#c-bmr"),ac=actOf(ui.day),bf=burnFrom(),ti=$("#c-tot"),tot=totOf(ui.day),old=!!bf&&ui.day<bf;
   a.closest("label").hidden=!!bf;ti.closest("label").hidden=!bf||old;
@@ -3900,10 +3916,6 @@ function renderDef(){
   if(!x&&bf&&!tot){h+='<p class="note" style="margin-top:8px">Recopie le total de Google Health (Énergie dépensée) une fois la journée finie, par exemple le lendemain matin.</p>'}
   else if(!x){h+='<p class="note" style="margin-top:8px">Note ce que tu as mangé ce jour-là pour calculer ton déficit.</p>'}
   else h+='<div class="def-big '+(x.def>=0?"good":"warn")+'">'+(x.def>=0?"− ":"+ ")+intf.format(Math.abs(x.def))+' kcal<small>'+(x.def>=0?"de déficit":"de surplus")+(dayLabel(ui.day)==="Aujourd'hui"?" aujourd'hui":" ce jour-là")+'</small></div>';
-  var w=sumDef(weekStart(ui.day),ui.day),mo=sumDef(ui.day.slice(0,7)+"-01",ui.day);
-  var tile=function(lbl,o){return '<div class="tile"><small>'+lbl+'</small><b class="'+(o.def>=0?"good":"warn")+'">'+(o.days?(o.def>=0?"− ":"+ ")+intf.format(Math.abs(o.def)):"—")+'</b><span class="def-sub">'+(o.days?o.days+(o.days>1?" jours notés":" jour noté")+" · ≈ "+(Math.abs(o.def)/KCAL_KG).toLocaleString("fr-FR",{maximumFractionDigits:2})+" kg":"aucun jour noté")+'</span></div>'};
-  h+='<div class="tiles def-tiles">'+tile("Cette semaine",w)+tile("Ce mois-ci",mo)+'</div>';
-  h+='<p class="note" style="margin-top:8px">Les jours sans repas noté'+(bf?" ou sans total dépensé":"")+' ne sont pas comptés. Le poids est une estimation (environ 7 700 kcal par kg).</p>';
   box.innerHTML=h;
 }
 var actT=null;
@@ -6983,7 +6995,7 @@ function mdDose(m){var t=String(m.dose||"").trim(),n=num(t);if(/^\d+([.,]\d+)?$/
 function mdHour(t){return t.replace(/^0/,"").replace(":00"," h").replace(":"," h ")}
 function mdWhen(m){var T=m.times||[];if(!T.length)return "Si besoin";return (m.days&&m.days.length&&m.days.length<7?cap(m.days.map(function(i){return ["lun","mar","mer","jeu","ven","sam","dim"][i]}).join(", ")):"Chaque jour")+" à "+T.map(mdHour).join(T.length===2?" et ":", ")}
 var P3F="precision highp float;uniform vec2 rs;uniform mat3 m;uniform vec3 ca,cb;uniform float sh,ct,y,ok;float smax(float a,float b,float k){float h=clamp(.5-.5*(b-a)/k,0.,1.);return mix(b,a,h)+k*h*(1.-h);}"+
-"float bd(vec3 p){if(sh<1.5){float sx=sh<.5?1.42:1.;vec3 q=vec3(p.x/sx,p.y,p.z);float r=length(q.xz);float c=r-.72;vec3 s=vec3(q.x,abs(q.y)+1.62,q.z);float d=smax(smax(c,length(s)-2.,.05),abs(q.y)-.33,.04);if(ct>.5){float g=length(vec2(p.x,p.y-.385))-.075;d=smax(d,-g,.03);}return d*(sh<.5?.72:.95);}"+
+"float un(float a,float b,float k){return -smax(-a,-b,k);}float bd(vec3 p){if(sh>3.5){p/=ct;float d=length(p-vec3(.05,.08,.1))-.5;d=un(d,length(p-vec3(-.46,-.06,.12))-.36,.14);d=un(d,length(p-vec3(.5,-.12,.05))-.34,.14);d=un(d,length(p-vec3(.02,-.38,.26))-.33,.13);d=un(d,length(p-vec3(-.2,.42,-.08))-.32,.13);d=un(d,length(p-vec3(.32,.38,.02))-.29,.12);d=un(d,length(p-vec3(-.1,-.16,-.42))-.36,.14);d+=.012*sin(p.x*9.+y*30.)*sin(p.y*8.)*sin(p.z*9.);return d*.8*ct;}if(sh<1.5){float sx=sh<.5?1.42:1.;vec3 q=vec3(p.x/sx,p.y,p.z);float r=length(q.xz);float c=r-.72;vec3 s=vec3(q.x,abs(q.y)+1.62,q.z);float d=smax(smax(c,length(s)-2.,.05),abs(q.y)-.33,.04);if(ct>.5){float g=length(vec2(p.x,p.y-.385))-.075;d=smax(d,-g,.03);}return d*(sh<.5?.72:.95);}"+
 "if(sh<2.5){vec3 q=p;q.x-=clamp(q.x,-.62,.62);float d=length(q)-.4;vec3 e=p;e.x-=clamp(e.x,-.04,.62);float k=length(e)-.425;k=max(k,-(p.x+.04));return min(d,k)*.95;}vec3 r=vec3(1.02,.6,.6);float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1*.8;}"+
 "float mp(vec3 p){return bd(m*(p-vec3(0.,y,0.)));}vec3 nr(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*mp(p+e.xyy)+e.yyx*mp(p+e.yyx)+e.yxy*mp(p+e.yxy)+e.xxx*mp(p+e.xxx));}"+
 "float hit(vec3 o,vec3 d,float mx){float t=0.;for(int i=0;i<72;i++){float h=mp(o+d*t);if(h<.0008)return t;t+=h;if(t>mx)break;}return -1.;}"+
@@ -7010,7 +7022,7 @@ function p3Draw(I,now){
   var cv=I.cv,w=cv.clientWidth,h=cv.clientHeight,r=Math.min(2,Math.max(1.6,window.devicePixelRatio||1));if(!w||!h||!p3Init())return;var W=Math.round(w*r),H=Math.round(h*r),g=P3.g;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   if(P3.cv.width<W||P3.cv.height<H){P3.cv.width=Math.max(P3.cv.width,W);P3.cv.height=Math.max(P3.cv.height,H)}
   var L=I.look,e=I.ok*I.ok*(3-2*I.ok),y=I.yaw+I.px*.5,x=(1-e)*(.62+I.py*.35)+e*0,z=(1-e)*(-.22+.05*Math.sin(now/1300)),c=Math.cos,s=Math.sin,Ry=[c(y),0,s(y),0,1,0,-s(y),0,c(y)],Rx=[1,0,0,0,c(x),-s(x),0,s(x),c(x)],Rz=[c(z),-s(z),0,s(z),c(z),0,0,0,1],M=p3Mul(Ry,p3Mul(Rx,Rz)),lo=L.s==="gelule"?-.44:L.s==="molle"?-.26:-.5;
-  g.viewport(0,0,W,H);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(P3.u.rs,W,H);g.uniformMatrix3fv(P3.u.m,false,new Float32Array(M));g.uniform3fv(P3.u.ca,p3Rgb(L.a));g.uniform3fv(P3.u.cb,p3Rgb(L.b));g.uniform1f(P3.u.sh,["ovale","rond","gelule","molle"].indexOf(L.s));g.uniform1f(P3.u.ct,L.cut?1:0);g.uniform1f(P3.u.y,(1-e)*(.14+(RM?0:.05*Math.sin(now/900+I.yaw)))+e*lo);g.uniform1f(P3.u.ok,e);g.drawArrays(g.TRIANGLES,0,3);
+  g.viewport(0,0,W,H);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(P3.u.rs,W,H);g.uniformMatrix3fv(P3.u.m,false,new Float32Array(M));g.uniform3fv(P3.u.ca,p3Rgb(L.a));g.uniform3fv(P3.u.cb,p3Rgb(L.b));g.uniform1f(P3.u.sh,["ovale","rond","gelule","molle","gras"].indexOf(L.s));g.uniform1f(P3.u.ct,L.k||(L.cut?1:0));g.uniform1f(P3.u.y,(1-e)*(.14+(RM?0:.05*Math.sin(now/900+I.yaw)))+e*lo);g.uniform1f(P3.u.ok,e);g.drawArrays(g.TRIANGLES,0,3);
   var X=cv.getContext("2d");X.clearRect(0,0,W,H);X.drawImage(P3.cv,0,P3.cv.height-H,W,H,0,0,W,H);
 }
 function p3Loop(now){
